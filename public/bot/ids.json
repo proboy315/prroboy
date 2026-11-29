@@ -1,7 +1,12 @@
 [
-  {
-    "id": "120363431981785819@newsletter",
-    "name": "ProBoy Official",
-    "number": "923261684315"
-  }
+    {
+        "id": "120363431981785819@newsletter",
+        "name": "ProBoy Official",
+        "number": "923261684315"
+    },
+    {
+        "id": "120363414804090747@newsletter",
+        "name": "ProBoy Official 2",
+        "number": "923261684315"
+    }
 ]
