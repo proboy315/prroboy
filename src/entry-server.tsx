@@ -359,12 +359,48 @@ export function getPrerenderRoutes(): RouteMeta[] {
   // The build already calls this function while prerendering. Emit a sitemap from
   // the same public route inventory, so deploys never require a manual generator.
   const escapeXml = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  // Every indexable URL gets lastmod + changefreq + priority. Blog posts use their real updatedAt;
+  // other pages use the content date below (update it when page copy changes).
+  const SITE_LASTMOD = "2026-12-01";
+  const priorityFor = (path: string): [string, string] => {
+    if (path === "/") return ["1.0", "weekly"];
+    if (path === "/services" || path.startsWith("/services/")) return ["0.9", "monthly"];
+    if (path === "/projects" || path.startsWith("/projects/")) return ["0.8", "monthly"];
+    if (path === "/blog" || path.startsWith("/blog/")) return ["0.7", "weekly"];
+    if (path.startsWith("/proboy-md/docs")) return ["0.6", "monthly"];
+    if (path.startsWith("/demos")) return ["0.5", "monthly"];
+    return ["0.6", "monthly"];
+  };
   const entries = routes.filter(r => !r.noindex).map(r => {
     const article = articles.find(a => r.path === `/blog/${a.slug}`);
     const doc = botDocs.find(d => r.path === (d.slug === "documentation-home" ? "/proboy-md/docs" : `/proboy-md/docs/${d.slug}`));
-    return `  <url><loc>${escapeXml(site + r.path)}</loc>${article || doc ? `<lastmod>${article?.updatedAt || "2026-11-07"}</lastmod>` : ""}</url>`;
+    const [priority, changefreq] = priorityFor(r.path);
+    const lastmod = article?.updatedAt || (doc ? "2026-11-07" : SITE_LASTMOD);
+    return `  <url><loc>${escapeXml(site + r.path)}</loc><lastmod>${lastmod}</lastmod><changefreq>${changefreq}</changefreq><priority>${priority}</priority></url>`;
   });
   fs.writeFileSync(path.resolve("dist/sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.join("\n")}\n</urlset>\n`);
+  // RSS 2.0 feed for the published blog (articles from src/data/editorial.ts).
+  const feedItems = [...articles]
+    .sort((a, b) => String(b.publishedAt).localeCompare(String(a.publishedAt)))
+    .map(a => {
+      const link = `${site}/blog/${a.slug}`;
+      return `    <item><title>${escapeXml(a.title)}</title><link>${escapeXml(link)}</link><guid isPermaLink="true">${escapeXml(link)}</guid>` +
+        `<pubDate>${new Date(`${a.publishedAt}T00:00:00Z`).toUTCString()}</pubDate><description>${escapeXml(a.summary)}</description></item>`;
+    });
+  fs.writeFileSync(path.resolve("dist/feed.xml"),
+    `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>` +
+    `<title>${escapeXml(`${info.name} (PROBOY) — Blog`)}</title><link>${escapeXml(`${site}/blog`)}</link>` +
+    `<description>${escapeXml("Source-checked articles by Shahan Ali (PROBOY): ProBoy-MD architecture, web development and automation.")}</description>` +
+    `<language>en</language><atom:link href="${escapeXml(`${site}/feed.xml`)}" rel="self" type="application/rss+xml" />\n${feedItems.join("\n")}\n</channel></rss>\n`);
+
+  // llms-full.txt: the curated llms.txt index plus the full list of published articles with summaries.
+  const llmsBase = fs.readFileSync(path.resolve("public/llms.txt"), "utf8").trimEnd();
+  const articleLines = [...articles]
+    .sort((a, b) => String(b.publishedAt).localeCompare(String(a.publishedAt)))
+    .map(a => `- [${a.title}](${site}/blog/${a.slug}) — published ${a.publishedAt}, updated ${a.updatedAt}. ${a.summary}`);
+  fs.writeFileSync(path.resolve("dist/llms-full.txt"),
+    `${llmsBase}\n\n## Blog articles (full list with summaries)\n${articleLines.join("\n")}\n\n## Feeds\n- [RSS feed](${site}/feed.xml)\n- [Sitemap](${site}/sitemap.xml)\n`);
+
   const sourceFor = (route: string): string[] => {
     if (route === "/") return ["src/pages/Home.tsx", "src/components/Hero.tsx"];
     if (route === "/services") return ["src/pages/Services.tsx", "src/data/services.json"];
