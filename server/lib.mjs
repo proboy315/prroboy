@@ -148,6 +148,7 @@ export const isSecureRequest = (request) => {
 
 export function clientIp(request) {
   return (
+    request.headers.get("cf-connecting-ip") ||
     request.headers.get("x-nf-client-connection-ip") ||
     request.headers.get("x-vercel-forwarded-for") ||
     (request.headers.get("x-forwarded-for") || "").split(",")[0].trim() ||
