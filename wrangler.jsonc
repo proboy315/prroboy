@@ -1,0 +1,23 @@
+{
+  // Cloudflare Workers + Static Assets configuration.
+  // Deploy via Git ("Workers & Pages -> Create -> Import a repository") or CLI (`npm run cf:deploy`).
+  // Static files in ./dist (all 88 prerendered pages, /bot/ids.json, /connect/*, images, fonts)
+  // are served directly from Cloudflare's global edge CDN; only /api/* runs the Worker.
+  "name": "proboy",
+  "main": "./worker/index.mjs",
+  "compatibility_date": "2026-04-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "build": {
+    "command": "npm run build"
+  },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": {
+    "enabled": true
+  }
+}
