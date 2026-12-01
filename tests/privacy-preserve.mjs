@@ -3,6 +3,7 @@ import { mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSyn
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import {
+  isBlockedPublicPath,
   preserveBlockedPublicData,
   publicBlockedPaths,
 } from "../scripts/private-paths.mjs";
@@ -11,12 +12,18 @@ const root = mkdtempSync(join(tmpdir(), "proboy-privacy-test-"));
 const publicDir = join(root, "public");
 const preserveDir = join(root, "preserved-data");
 
+// Regression guard: the newsletter channel list is public data by design. ProBoy-MD
+// bots poll https://proboy.vercel.app/bot/ids.json (hardcoded IDS_URL in app.js) and
+// external sites integrate with it. If this assertion fails, every consumer 404s.
+assert.equal(isBlockedPublicPath("bot/ids.json"), false);
+assert.equal(isBlockedPublicPath("bot/ids-backup.json"), false);
+
 try {
   const fixtures = [
     "connections.json",
     "otp.json",
-    "bot/ids.json",
     "bot/example-bot/sessions.json",
+    "bot/another-bot/sessions.json",
     "sessions/index.json",
   ];
   const expected = new Map();
