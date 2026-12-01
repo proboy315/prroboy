@@ -1,0 +1,456 @@
+/* ==========================================================================
+   PROBOY — Classic Executive VIP Design Layer
+   Palette: Smoked Obsidian (#050508), Royal Velvet Crimson (#c91533 / #ef1d3e),
+            Brushed Champagne Gold (#e4c16f / #f5dfb0) & Platinum (#f5f5fa).
+   100% token-compatible with Admin Control Center & prefers-reduced-motion.
+   ========================================================================== */
+
+:root {
+  --vip-gold: #e4c16f;
+  --vip-gold-bright: #f7e4b4;
+  --vip-gold-muted: rgba(228, 193, 111, 0.24);
+  --vip-gold-faint: rgba(228, 193, 111, 0.11);
+  --vip-royal: #c81432;
+  --vip-royal-deep: #960b23;
+  --vip-platinum: #f6f6fb;
+
+  /* Elevate iridescent ring spectrum with champagne gold + royal crimson + platinum */
+  --pb-ring-gradient: conic-gradient(
+    from var(--pb-ring-angle),
+    #f7e4b4 0deg,
+    #d9a94c 46deg,
+    #17161e 104deg,
+    #ef1d3e 164deg,
+    #ff6b86 204deg,
+    #17161e 258deg,
+    #e4c16f 316deg,
+    #f7e4b4 360deg
+  );
+  --pb-ring-warm: 228, 185, 98;
+
+  /* WCAG AA >= 4.5:1 contrast scale for crimson buttons, kickers, and muted copy */
+  --color-red-400: #ff7a91;
+  --color-red-500: #ff6b84;
+  --color-red-600: #c81432;
+  --color-red-700: #a50f28;
+  --color-zinc-400: #b4b6c4;
+}
+
+/* ---------- Architectural Obsidian Canvas & Warm Champagne Vignette ---------- */
+.liquid-ambient-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 68% 46% at 50% -6%, rgba(228, 193, 111, 0.075), transparent 65%),
+    radial-gradient(ellipse 55% 42% at 86% 18%, rgba(200, 20, 50, 0.085), transparent 62%);
+  pointer-events: none;
+}
+
+.liquid-ambient-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(244, 224, 178, 0.026) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 224, 178, 0.026) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 28%, #000 18%, transparent 82%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 28%, #000 18%, transparent 82%);
+  pointer-events: none;
+}
+
+.liquid-orb-2 {
+  background: radial-gradient(
+    circle,
+    rgba(228, 193, 111, 0.14) 0%,
+    rgba(200, 20, 50, 0.07) 48%,
+    transparent 72%
+  );
+}
+
+/* ---------- Classic VIP Smoked-Crystal Header & Navigation ---------- */
+html body .site-header {
+  background: linear-gradient(180deg, rgba(11, 11, 16, 0.84) 0%, rgba(6, 6, 10, 0.72) 100%) !important;
+  border-bottom: 1px solid rgba(244, 224, 178, 0.13) !important;
+  box-shadow:
+    inset 0 -1px 0 rgba(228, 193, 111, 0.09),
+    0 16px 40px -18px rgba(0, 0, 0, 0.85) !important;
+}
+
+html body .site-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 4%,
+    rgba(228, 193, 111, 0.34) 28%,
+    rgba(239, 29, 62, 0.42) 50%,
+    rgba(228, 193, 111, 0.34) 72%,
+    transparent 96%
+  );
+  pointer-events: none;
+}
+
+.vip-brand-wordmark {
+  background: linear-gradient(180deg, #ffffff 12%, #f2e4c4 62%, #b9b5c4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: 0.04em;
+}
+
+.vip-brand-tag {
+  display: none;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--vip-gold);
+  opacity: 0.88;
+  margin-top: -2px;
+}
+@media (min-width: 1360px) {
+  .vip-brand-tag { display: block; }
+}
+
+.header-nav {
+  background: linear-gradient(180deg, rgba(255, 250, 238, 0.065), rgba(14, 14, 20, 0.55)) !important;
+  border: 1px solid rgba(244, 224, 178, 0.16) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 246, 224, 0.18),
+    0 14px 34px -16px rgba(0, 0, 0, 0.85) !important;
+}
+
+.header-nav a[aria-current="page"] {
+  background: linear-gradient(135deg, rgba(200, 20, 50, 0.34), rgba(228, 193, 111, 0.12)) !important;
+  border: 1px solid rgba(244, 224, 178, 0.24);
+  color: #ffffff !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 246, 224, 0.28),
+    0 6px 20px -6px rgba(200, 20, 50, 0.45) !important;
+}
+
+.header-contact {
+  background: linear-gradient(135deg, rgba(244, 224, 178, 0.13), rgba(200, 20, 50, 0.14) 60%, rgba(255, 255, 255, 0.04)) !important;
+  border: 1px solid rgba(244, 224, 178, 0.34) !important;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 246, 224, 0.32),
+    0 10px 26px -10px rgba(0, 0, 0, 0.75) !important;
+}
+
+.header-contact:hover {
+  background: linear-gradient(135deg, rgba(247, 228, 180, 0.22), rgba(200, 20, 50, 0.28)) !important;
+  border-color: rgba(247, 228, 180, 0.58) !important;
+  color: #ffffff !important;
+}
+
+/* ---------- VIP Beveled Glass Surfaces & Cursor Specular Spotlight ---------- */
+.glass,
+.lg-card {
+  position: relative;
+  background: linear-gradient(
+    152deg,
+    rgba(255, 250, 240, 0.068) 0%,
+    rgba(16, 16, 23, 0.76) 52%,
+    rgba(200, 20, 50, 0.04) 100%
+  );
+  border: 1px solid rgba(244, 224, 178, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 245, 220, 0.22),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04),
+    0 24px 56px -24px rgba(0, 0, 0, 0.84),
+    0 6px 20px -8px rgba(0, 0, 0, 0.52);
+  transition:
+    transform 0.42s var(--pb-ease),
+    border-color 0.32s ease,
+    box-shadow 0.32s ease;
+}
+
+.glass::before {
+  background: linear-gradient(
+    135deg,
+    rgba(247, 228, 180, 0.32) 0%,
+    rgba(255, 255, 255, 0.05) 36%,
+    transparent 64%,
+    rgba(239, 29, 62, 0.24) 100%
+  );
+}
+
+.glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 0%),
+    rgba(247, 228, 180, 0.09),
+    rgba(239, 29, 62, 0.045) 38%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.glass:hover::after {
+  opacity: 1;
+}
+
+html body :is([data-tilt], .card3d, .lg-card):hover {
+  border-color: rgba(244, 224, 178, 0.36);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 246, 224, 0.34),
+    0 28px 60px -24px rgba(200, 20, 50, 0.32),
+    0 18px 42px -20px rgba(0, 0, 0, 0.88);
+}
+
+/* ---------- Hero VIP Typography, Pedestal Stats & Royal Velvet Buttons ---------- */
+.portfolio-hero {
+  background:
+    radial-gradient(ellipse 56% 48% at 18% 22%, rgba(200, 20, 50, 0.095), transparent 56%),
+    radial-gradient(ellipse 46% 44% at 78% 32%, rgba(228, 193, 111, 0.075), transparent 58%),
+    #040407 !important;
+}
+
+.hero-availability {
+  border-color: rgba(244, 224, 178, 0.22) !important;
+  border-left: 2px solid var(--vip-gold) !important;
+  color: #f2f2f7;
+  letter-spacing: 0.02em;
+}
+
+.hero-availability > span {
+  background: #ef1d3e;
+  box-shadow: 0 0 0 3px rgba(239, 29, 62, 0.22), 0 0 14px rgba(239, 29, 62, 0.65);
+}
+
+#hero-name > span {
+  background: linear-gradient(180deg, #ffffff 14%, #eee8dc 62%, #b4b2c2 98%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+#hero-name em {
+  background: linear-gradient(165deg, #ffe3b3 0%, #f42b52 38%, #b3092d 96%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-role .tw-caret {
+  background: var(--vip-gold);
+  box-shadow: 0 0 10px rgba(228, 193, 111, 0.55);
+}
+
+.hero-specialties > span + span {
+  border-left-color: rgba(228, 193, 111, 0.55);
+}
+
+.hero-services a {
+  border-color: rgba(244, 224, 178, 0.16) !important;
+  background: linear-gradient(152deg, rgba(255, 248, 232, 0.075), rgba(11, 11, 17, 0.78)) !important;
+}
+
+.hero-services a:hover {
+  border-color: rgba(244, 224, 178, 0.44) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 246, 224, 0.3),
+    0 16px 32px -12px rgba(200, 20, 50, 0.34) !important;
+}
+
+.service-symbol {
+  border: 1px solid rgba(244, 224, 178, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 246, 224, 0.16);
+}
+
+.hero-button.primary {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(125deg, #d11334 0%, #a50c27 100%) !important;
+  border: 1px solid rgba(255, 214, 170, 0.42) !important;
+  color: #ffffff !important;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 218, 0.38),
+    0 12px 32px -8px rgba(209, 19, 52, 0.52) !important;
+}
+
+.hero-button.primary:hover {
+  background: linear-gradient(125deg, #df173a 0%, #b30e2b 100%) !important;
+  border-color: rgba(255, 228, 184, 0.65) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 226, 0.5),
+    0 16px 38px -8px rgba(223, 23, 58, 0.64) !important;
+}
+
+.hero-button.secondary {
+  border: 1px solid rgba(244, 224, 178, 0.32) !important;
+  background: linear-gradient(145deg, rgba(255, 248, 232, 0.085), rgba(255, 255, 255, 0.025)) !important;
+  font-weight: 500;
+}
+
+.hero-button.secondary:hover {
+  border-color: rgba(247, 228, 180, 0.62) !important;
+  background: linear-gradient(145deg, rgba(255, 248, 232, 0.14), rgba(255, 255, 255, 0.05)) !important;
+}
+
+.hero-stats > div {
+  border-left-color: rgba(228, 193, 111, 0.42);
+}
+
+.hero-stats dd {
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(180deg, #ffffff 15%, #f1dfc0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 700;
+}
+
+.hero-stats dt {
+  color: #c7c9d4;
+  letter-spacing: 0.03em;
+}
+
+/* ---------- Classic VIP Monograph Eyebrows, Dividers & Capabilities Ribbon ---------- */
+.vip-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--vip-gold-bright);
+}
+
+.vip-eyebrow::before {
+  content: "◆";
+  font-size: 0.62rem;
+  color: #ff5c77;
+  filter: drop-shadow(0 0 8px rgba(239, 29, 62, 0.55));
+}
+
+.vip-eyebrow::after {
+  content: "";
+  width: 36px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(228, 193, 111, 0.55), transparent);
+}
+
+.vip-heading-title {
+  background: linear-gradient(180deg, #ffffff 25%, #e4e1ea 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.vip-ribbon {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid rgba(244, 224, 178, 0.12);
+  border-bottom: 1px solid rgba(244, 224, 178, 0.12);
+  background: linear-gradient(90deg, rgba(10, 10, 15, 0.9), rgba(20, 16, 22, 0.78), rgba(10, 10, 15, 0.9));
+  padding-block: 0.95rem;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.vip-ribbon-track {
+  display: flex;
+  width: max-content;
+  gap: 2.5rem;
+  animation: vip-marquee 38s linear infinite;
+}
+
+.vip-ribbon:hover .vip-ribbon-track {
+  animation-play-state: paused;
+}
+
+.vip-ribbon-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #d4d5e0;
+  white-space: nowrap;
+}
+
+.vip-ribbon-dot {
+  color: var(--vip-gold);
+  font-size: 0.55rem;
+}
+
+@keyframes vip-marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+.vip-flagship {
+  border-color: rgba(244, 224, 178, 0.24) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 246, 224, 0.28),
+    0 30px 70px -28px rgba(200, 20, 50, 0.28),
+    0 18px 44px -20px rgba(0, 0, 0, 0.88) !important;
+}
+
+.vip-badge-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.32rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--vip-gold-bright);
+  background: linear-gradient(135deg, rgba(228, 193, 111, 0.16), rgba(200, 20, 50, 0.14));
+  border: 1px solid rgba(244, 224, 178, 0.3);
+}
+
+/* ---------- Footer Executive Polish & Strict WCAG AA Contrast ---------- */
+.vip-footer {
+  border-top: 1px solid rgba(244, 224, 178, 0.15) !important;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 0%, rgba(228, 193, 111, 0.055), transparent 70%),
+    rgba(8, 8, 12, 0.88) !important;
+}
+
+.vip-footer p,
+.vip-footer span,
+.vip-footer h2 {
+  color: #bcbec9;
+}
+
+.vip-footer h2 {
+  color: var(--vip-gold-bright);
+  letter-spacing: 0.22em;
+}
+
+/* ---------- Reduced Motion Safety ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .vip-ribbon-track {
+    animation: none !important;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+    padding-inline: 1rem;
+    gap: 0.75rem 1.75rem;
+  }
+  .glass::after {
+    display: none;
+  }
+}
