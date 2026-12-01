@@ -1,13 +1,24 @@
 @import "tailwindcss" source(none);
 @import "./styles/liquid-glass.css";
 @import "./styles/proboy-ui.css";
+@import "./styles/vip-classic.css";
 @source "./";
+/* Self-hosted Inter (OFL, see /fonts/Inter-OFL.txt). No runtime request to Google. */
 @font-face {
   font-family: Inter;
-  src: local("Inter"), url("https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2") format("woff2");
+  src: url("/fonts/inter-latin-var.woff2") format("woff2");
   font-style: normal;
   font-weight: 300 900;
   font-display: swap;
+}
+/* Metric-matched fallback: swapping Inter in does not move text (fixes CLS on /proboy-md). */
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("Liberation Sans");
+  size-adjust: 107.4%;
+  ascent-override: 90%;
+  descent-override: 22%;
+  line-gap-override: 0%;
 }
 :root { --header-height: 96px; --page-gutter: clamp(72px, 5.7vw, 90px); color-scheme: dark; }
 * { box-sizing: border-box; }
@@ -19,7 +30,7 @@ button:disabled { cursor: wait; }
 @media (max-width: 639px) { :root { --header-height: 70px; --page-gutter: 22px; } }
 @keyframes float{50%{transform:translateY(-12px)}}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;background:#07070a}
+body{font-family:"Inter","Inter Fallback",system-ui,-apple-system,"Segoe UI",sans-serif;background:#07070a}
 :focus-visible{outline:2px solid #ef4444;outline-offset:3px;border-radius:6px}
 .glass{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);border-radius:1.25rem}
 .card3d{transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
