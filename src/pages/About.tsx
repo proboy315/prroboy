@@ -32,7 +32,7 @@ export default function AboutPage() {
 
   return (
     <article className="max-w-[1160px] mx-auto px-5 lg:px-10 pt-32 lg:pt-40 pb-12">
-      <nav aria-label="Breadcrumb" className="text-sm text-zinc-500 mb-8">
+      <nav aria-label="Breadcrumb" className="text-sm text-zinc-400 mb-8">
         <ol className="flex flex-wrap gap-2">
           {trail.map(([name, path], i) => (
             <li key={path} className="flex gap-2">
@@ -141,21 +141,21 @@ export default function AboutPage() {
       {/* Quick Identity Facts */}
       <dl className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
         <div className="glass p-5">
-          <dt className="text-zinc-500">Full Name &amp; Brand</dt>
+          <dt className="text-zinc-400">Full Name &amp; Brand</dt>
           <dd className="mt-1.5 text-white font-semibold">
             {info.name} ({info.brand})
           </dd>
         </div>
         <div className="glass p-5">
-          <dt className="text-zinc-500">Verified Handles</dt>
+          <dt className="text-zinc-400">Verified Handles</dt>
           <dd className="mt-1.5 text-zinc-200">{info.aliases.join(" · ")}</dd>
         </div>
         <div className="glass p-5">
-          <dt className="text-zinc-500">Location</dt>
+          <dt className="text-zinc-400">Location</dt>
           <dd className="mt-1.5 text-zinc-200">{info.location}</dd>
         </div>
         <div className="glass p-5">
-          <dt className="text-zinc-500">Current Education</dt>
+          <dt className="text-zinc-400">Current Education</dt>
           <dd className="mt-1.5 text-zinc-200">ICS Student, Govt Graduate College Burewala</dd>
         </div>
       </dl>
@@ -296,7 +296,7 @@ export default function AboutPage() {
                 <p className="mt-2 text-sm text-zinc-400 leading-relaxed">{p.summary}</p>
               </div>
               <div className="mt-4 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs">
-                <span className="text-zinc-500">{p.technologies.slice(0, 3).join(" · ")}</span>
+                <span className="text-zinc-400">{p.technologies.slice(0, 3).join(" · ")}</span>
                 <a href={`/projects/${p.slug}`} onClick={onLink} className="text-red-400 hover:text-red-300 font-medium">
                   Project details →
                 </a>
