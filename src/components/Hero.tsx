@@ -6,6 +6,8 @@ import { readLocalPortrait, saveLocalPortrait, validatePortrait } from "../lib/p
 import type { LocalPortrait } from "../lib/portrait";
 import Icon from "./Icon";
 import { Socials } from "./Layout";
+import TypeRole from "./TypeRole";
+import HeroScene from "./HeroScene";
 import "../styles/hero.css";
 
 const portraitSizes = "(max-width: 639px) clamp(262px, 79.8vw, 436px), (max-width: 1099px) min(505px, 62vw), (min-width: 1600px) 540px, 500px";
@@ -198,13 +200,14 @@ export default function Hero() {
   const heroServices = info.heroServices.flatMap((icon) => info.services.filter((service) => service.icon === icon));
   return (
     <section id="home" className="portfolio-hero" aria-labelledby="hero-name">
+      <HeroScene />
       <div className="hero-inner page-container">
         <HeroArt />
         <div className="hero-content">
           <p className="hero-availability"><span />{info.availability}</p>
           <p className="hero-greeting">{info.greeting}</p>
           <h1 id="hero-name"><span>{info.name.split(" ")[0]}</span> <em>{info.name.split(" ").slice(1).join(" ")}</em><span className="sr-only"> (PROBOY) — Full-Stack Developer &amp; Frontend Engineer</span></h1>
-          <p className="hero-role">{info.role}</p>
+          <TypeRole className="hero-role" roles={info.typewriter} initial={info.role} />
           <p className="hero-specialties">{info.subtitles.map((title) => <span key={title}>{title}</span>)}</p>
           <p className="hero-description">{info.heroDescription} <strong>{info.heroEmphasis}</strong></p>
           <ul className="hero-services" aria-label="Explore development services">
