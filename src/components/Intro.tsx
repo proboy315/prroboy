@@ -159,7 +159,7 @@ export default function Intro({ onDone }: { onDone: () => void }) {
             <div className="mt-6 w-56 h-[2px] bg-white/10 mx-auto overflow-hidden rounded">
               <div className="h-full bg-red-600 transition-all duration-200" style={{ width: `${progress}%` }} />
             </div>
-            <p className="mt-3 text-xs tracking-widest text-zinc-500" aria-live="polite">{progress}%</p>
+            <p className="mt-3 text-xs tracking-widest text-zinc-400" aria-live="polite">{progress}%</p>
           </div>
         </div>
       )}
