@@ -9,7 +9,8 @@ export function initEffects() {
   const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   const root = document.documentElement;
-  const SELECTOR = "[data-tilt], .card3d, .lg-card";
+  const SELECTOR = "[data-tilt], .card3d, .lg-card, .glass";
+  const TILT_SELECTOR = "[data-tilt], .card3d, .lg-card";
   let active: HTMLElement | null = null;
   let raf = 0;
   let last: PointerEvent | null = null;
@@ -32,12 +33,18 @@ export function initEffects() {
     if (!r.width || !r.height) return;
     const px = (e.clientX - r.left) / r.width;
     const py = (e.clientY - r.top) / r.height;
-    const max = parseFloat(getComputedStyle(root).getPropertyValue("--pb-tilt")) || 0;
-    el.classList.add("is-tilting");
-    el.style.setProperty("--ry", `${((px - 0.5) * 2 * max).toFixed(2)}deg`);
-    el.style.setProperty("--rx", `${((0.5 - py) * 2 * max).toFixed(2)}deg`);
-    el.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
-    el.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
+    const xPct = `${(px * 100).toFixed(1)}%`;
+    const yPct = `${(py * 100).toFixed(1)}%`;
+    el.style.setProperty("--mx", xPct);
+    el.style.setProperty("--my", yPct);
+    el.style.setProperty("--lg-x", xPct);
+    el.style.setProperty("--lg-y", yPct);
+    if (el.matches(TILT_SELECTOR)) {
+      const max = parseFloat(getComputedStyle(root).getPropertyValue("--pb-tilt")) || 0;
+      el.classList.add("is-tilting");
+      el.style.setProperty("--ry", `${((px - 0.5) * 2 * max).toFixed(2)}deg`);
+      el.style.setProperty("--rx", `${((0.5 - py) * 2 * max).toFixed(2)}deg`);
+    }
   };
 
   document.addEventListener(
