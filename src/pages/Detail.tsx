@@ -10,7 +10,7 @@ import { breadcrumbLd, projectLd, useSeo } from "../lib/seo";
 function Shell({ trail, children }: { trail: [string, string][]; children: React.ReactNode }) {
   return (
     <article className="max-w-[1100px] mx-auto px-5 lg:px-10 pt-32 lg:pt-40 pb-12">
-      <nav aria-label="Breadcrumb" className="text-sm text-zinc-500 mb-8">
+      <nav aria-label="Breadcrumb" className="text-sm text-zinc-400 mb-8">
         <ol className="flex flex-wrap gap-2">
           {trail.map(([n, p], i) => (
             <li key={p} className="flex gap-2">
@@ -173,7 +173,7 @@ export function ProjectPage({ slug }: { slug: string }) {
 
         <aside className="space-y-6">
           <div className="glass p-6">
-            <h2 className="text-xs uppercase tracking-widest text-zinc-500">Technologies</h2>
+            <h2 className="text-xs uppercase tracking-widest text-zinc-400">Technologies</h2>
             <ul className="mt-4 flex flex-wrap gap-2">
               {p.technologies.map((t) => (
                 <li key={t} className="text-xs px-3 py-1 rounded-full bg-white/5 border border-white/10 text-zinc-200">
@@ -183,7 +183,7 @@ export function ProjectPage({ slug }: { slug: string }) {
             </ul>
           </div>
           <div className="glass p-6 text-sm">
-            <h2 className="text-xs uppercase tracking-widest text-zinc-500">Navigation &amp; Services</h2>
+            <h2 className="text-xs uppercase tracking-widest text-zinc-400">Navigation &amp; Services</h2>
             <div className="mt-4 flex flex-col gap-2.5">
               <a href="/projects" onClick={onLink} className="text-red-400 hover:text-red-300">
                 ← All Projects
