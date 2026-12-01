@@ -43,7 +43,7 @@ export function Img({
         <svg viewBox="0 0 40 32" className="w-10 h-8 opacity-60" aria-hidden="true">
           <path d="M10 2h26l-4 8H14zM6 12h22l-3 7H12l-5 11H0z" fill="#e11d2e" />
         </svg>
-        <span className="max-w-full text-[11px] leading-snug tracking-[0.22em] uppercase text-zinc-500 break-words">
+        <span className="max-w-full text-[11px] leading-snug tracking-[0.22em] uppercase text-zinc-400 break-words">
           {label || info.brand}
         </span>
       </div>
@@ -85,12 +85,22 @@ export function Img({
 
 export function Logo() {
   return (
-    <a href="/" onClick={onLink} className="flex items-center gap-3 shrink-0" aria-label={`${info.brand} home`}>
-      <svg viewBox="0 0 40 32" className="w-11 h-9" aria-hidden="true">
-        <path d="M10 2h26l-4 8H14zM6 12h22l-3 7H12l-5 11H0z" fill="#e11d2e" />
+    <a href="/" onClick={onLink} className="flex items-center gap-3 shrink-0 group" aria-label={`${info.brand} home`}>
+      <svg viewBox="0 0 40 32" className="w-11 h-9 transition-transform duration-300 group-hover:scale-105" aria-hidden="true">
+        <defs>
+          <linearGradient id="pb-crest-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#f7e4b4" />
+            <stop offset="38%" stopColor="#ef1d3e" />
+            <stop offset="100%" stopColor="#b00c29" />
+          </linearGradient>
+        </defs>
+        <path d="M10 2h26l-4 8H14zM6 12h22l-3 7H12l-5 11H0z" fill="url(#pb-crest-grad)" />
       </svg>
-      <span className="text-2xl sm:text-3xl font-extrabold tracking-wide bg-gradient-to-b from-white to-zinc-400 bg-clip-text text-transparent">
-        {info.brand}
+      <span className="flex flex-col leading-none">
+        <span className="text-2xl sm:text-3xl font-extrabold vip-brand-wordmark">
+          {info.brand}
+        </span>
+        <span className="vip-brand-tag" aria-hidden="true">Shahan Ali</span>
       </span>
     </a>
   );
@@ -414,7 +424,7 @@ export function Socials() {
 
 export function Footer() {
   return (
-    <footer className="relative border-t border-white/15 mt-24 pb-[env(safe-area-inset-bottom)] bg-white/[0.02] backdrop-blur-xl">
+    <footer className="vip-footer relative border-t border-white/15 mt-24 pb-[env(safe-area-inset-bottom)] bg-white/[0.02] backdrop-blur-xl">
       <div className="page-container py-14 grid gap-10 md:grid-cols-[1.35fr_1fr_1.15fr_1fr]">
         <div>
           <Logo />
@@ -422,11 +432,11 @@ export function Footer() {
             {info.name} ({info.brand}), {info.role} with a focus on frontend engineering, based in{" "}
             {info.location}.
           </p>
-          <p className="mt-2 text-xs text-zinc-500">Aliases: {info.aliases.join(" · ")}</p>
+          <p className="mt-2 text-xs text-zinc-400">Aliases: {info.aliases.join(" · ")}</p>
         </div>
 
         <nav aria-label="Footer pages">
-          <h2 className="text-xs uppercase tracking-widest text-zinc-500 mb-4 font-semibold">Pages</h2>
+          <h2 className="text-xs uppercase tracking-widest text-zinc-400 mb-4 font-semibold">Pages</h2>
           <ul className="space-y-2.5 text-sm">
             {info.nav.map((n) => (
               <li key={n.id}>
@@ -442,7 +452,7 @@ export function Footer() {
         </nav>
 
         <nav aria-label="Footer services">
-          <h2 className="text-xs uppercase tracking-widest text-zinc-500 mb-4 font-semibold">Services</h2>
+          <h2 className="text-xs uppercase tracking-widest text-zinc-400 mb-4 font-semibold">Services</h2>
           <ul className="space-y-2.5 text-sm">
             {services.map((s) => (
               <li key={s.slug}>
@@ -455,7 +465,7 @@ export function Footer() {
         </nav>
 
         <div>
-          <h2 className="text-xs uppercase tracking-widest text-zinc-500 mb-4 font-semibold">Connect</h2>
+          <h2 className="text-xs uppercase tracking-widest text-zinc-400 mb-4 font-semibold">Connect</h2>
           <a href={`mailto:${info.email}`} className="text-sm text-zinc-300 hover:text-red-500 break-all block">
             {info.email}
           </a>
@@ -473,14 +483,16 @@ export function Footer() {
           </div>
         </div>
       </div>
-      <div className="border-t border-white/5 py-6 text-center text-xs text-zinc-500 px-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
-        <a href="/privacy" onClick={onLink} className="hover:text-white transition">Privacy &amp; analytics</a>
-        <span>© {new Date().getFullYear()} {info.name} · {info.brand}. Designed and engineered by {info.name} ({info.handle}).</span>
+      <div className="border-t border-white/10 py-6 text-center text-xs text-zinc-300 px-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+        <a href="/privacy" onClick={onLink} className="text-zinc-300 hover:text-white transition">Privacy &amp; analytics</a>
+        <a href="/llms.txt" className="text-zinc-300 hover:text-white transition">llms.txt</a>
+        <a href="/feed.xml" className="text-zinc-300 hover:text-white transition">RSS</a>
+        <span className="text-zinc-300">© {new Date().getFullYear()} {info.name} · {info.brand}. Designed and engineered by {info.name} ({info.handle}).</span>
         <a
           href="/admin"
           rel="nofollow"
           onClick={onLink}
-          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-zinc-400 hover:text-white hover:border-red-500/40 transition"
+          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/15 text-zinc-200 hover:text-white hover:border-red-500/40 transition"
         >
           <Icon name="lock" className="w-3 h-3" /> Admin Panel
         </a>
