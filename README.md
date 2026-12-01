@@ -8,8 +8,11 @@ these paths out of `public/` into `preserved-data/` without altering their bytes
 - `public/sessions/**`
 - `public/connections.json`
 - `public/otp.json`
-- `public/bot/ids.json`
 - `public/bot/*/sessions.json`
+
+`public/bot/ids.json` is intentionally **not** in this list. It is the public newsletter channel list that
+ProBoy-MD bots and external sites poll (see "Bot data JSONs" below); the guard used to quarantine it, which
+made `https://proboy.vercel.app/bot/ids.json` return 404 for every consumer. It contains no credentials.
 
 Nothing is deleted, and no file contents are read or printed. `preserved-data/` is outside `public/` and outside the
 deployed `dist/` output. Both `scripts/build.mjs` and the Vite privacy plugin perform this check, so a direct
@@ -26,6 +29,27 @@ node scripts/prune-private-public.mjs --check    # confirm public/ is clean
 
 Do not copy these paths back into `public/`, `dist/`, a static host or a public remote. If any session or OTP material
 was live, revoke/rotate it and purge it from Git history and host caches as well.
+
+## Bot data JSONs (public API)
+
+These files are public configuration data — never put credentials in them. Other websites and the ProBoy-MD bots
+fetch them directly over HTTPS, so every URL below must resolve after a deploy:
+
+| File in repo | Public URL | Purpose |
+|---|---|---|
+| `public/bot/ids.json` | `/bot/ids.json` | Newsletter channel list `[{ id, name, number }]`. ProBoy-MD polls it every 4h (hardcoded `IDS_URL` in its `app.js`) with ETag/Last-Modified conditional requests. |
+| `public/bot/index.json` | `/bot/index.json` | Master bot registry: owner, version, prefix, `CONNECT_JSON_URL`, and the `bot[]` list of per-bot config URLs. |
+| `public/bot/<bot>/index.json` | `/bot/<bot>/index.json` | Per-bot config (name, prefix, image, connect URL). |
+| `public/bot/<bot>/connect.json` | `/bot/<bot>/connect.json` | Notification / auto-join config that bots poll; supports `{{botName}}`, `{{prefix}}`, `{{time}}` placeholders. |
+| `public/connect/index.json` | `/connect/index.json` | Top-level connect config (`CONNECT_JSON_URL` target). |
+
+To update the data: edit the JSON file, run `npm run build`, deploy. Bots pick up `ids.json` changes on their next
+4-hour check. `REMOTE_SESSIONS_URL` fields are intentionally empty — the old session exports expired and were
+quarantined; bots re-pair with a QR code instead.
+
+CORS (`Access-Control-Allow-Origin: *`) and a short cache window for these paths are configured in three places so
+any host works: `vercel.json` (Vercel), `netlify.toml` (Netlify) and `public/_headers` (Cloudflare Pages, copied
+into `dist/`). Cloudflare Pages also gets clean-URL rewrites from the `_redirects` file the build generates.
 
 
 React, TypeScript, Vite and Tailwind portfolio. Public pages are prerendered; the optional Node.js serverless API powers site controls and aggregate analytics with private storage.
@@ -52,8 +76,29 @@ Put `progress-0.png` … `progress-299.png` and `audio.mp3` in `public/intro-ani
 Config: `info.json → introAnimation` (`directory`, `frameCount`, `fps`, `policy`: `session` | `once` | `always` | `never`, `maxWaitMs`).
 Frames are requested by numeric index. Playback follows the audio clock when the browser allows audio, otherwise a timer. Esc / "Skip intro" exits. If frame 0 is missing, the intro is skipped automatically.
 
+## Deploy on Cloudflare (Zero-Config Ready)
+
+This repository lives at the project root and supports **both** Cloudflare deployment modes out-of-the-box:
+
+1. **Cloudflare Workers + Static Assets (Recommended — default Git import):**
+   - In the Cloudflare dashboard, open **Workers & Pages → Create → Import a repository** and select this repo.
+   - Cloudflare automatically reads `wrangler.jsonc`:
+     - Build command: `npm run build`
+     - Static assets directory: `./dist` (`html_handling: "drop-trailing-slash"`, `not_found_handling: "404-page"`)
+     - Serverless API (`/api/*`): `./worker/index.mjs` (`nodejs_compat` enabled automatically)
+   - Or deploy directly from your terminal:
+     ```sh
+     npx wrangler login
+     npm run cf:deploy
+     ```
+2. **Classic Cloudflare Pages:**
+   - Connect GitHub with **Build command** `npm run build` and **Build output directory** `dist`.
+   - `functions/api/[[path]].js` serves `/api/*` automatically, while `dist/_headers` and `dist/_redirects` configure security headers, `/bot/*` + `/connect/*` CORS, immutable asset caching, and 301 redirects.
+3. **Optional Storage on Cloudflare (Admin Control Center & Privacy Analytics):**
+   - Either set `UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN` in Cloudflare environment variables, **or** attach a native Cloudflare KV Namespace bound as `PROBOY_KV`.
+
 ## Deploy + Google
-Do not promote this candidate until the release gate in `docs/LAUNCH-VERIFICATION.md` passes on the authorized host. Use Vercel's Vite preset or the supplied Netlify configuration, build with `npm run build`, and publish `dist/`, not `public/`. Confirm a protected staging deployment first. After an approved production release, verify the canonical domain and its actual sitemap and social card before submitting a sitemap to search engines.
+Do not promote this candidate until the release gate in `docs/LAUNCH-VERIFICATION.md` passes on the authorized host. Use Cloudflare (`wrangler.jsonc`), Vercel's Vite preset, or the supplied Netlify configuration, build with `npm run build`, and publish `dist/`, not `public/`. Confirm a protected staging deployment first. After an approved production release, verify the canonical domain and its actual sitemap and social card before submitting a sitemap to search engines.
 
 ## Contact form
 Visitors can choose between submitting via the external `proboy-contact` API relay (`https://proboy-contact.vercel.app/`, which requires email and phone), composing an Email Only draft (`mailto:` with phone optional), or launching WhatsApp Direct (with email optional).
