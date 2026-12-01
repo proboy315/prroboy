@@ -22,7 +22,6 @@ import { basename, dirname, extname, join, relative, resolve, sep } from "node:p
 export const BLOCKED_PUBLIC_PATHS = [
   "connections.json",
   "otp.json",
-  "bot/ids.json",
   "sessions/index.json",
   "bot/ahmad-trader-md/sessions.json",
   "bot/fahdii-md/sessions.json",
@@ -42,7 +41,7 @@ const blocked = [
   /(^|\/)sessions\.json$/,
   /(^|\/)connections\.json$/,
   /(^|\/)otp\.json$/,
-  /^bot\/ids\.json$/,
+  
 ];
 
 export function normalizeRelative(file) {
