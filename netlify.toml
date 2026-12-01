@@ -173,15 +173,23 @@
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
 
+# Bot data API (/connect, /bot): public JSON for ProBoy-MD bots and external sites.
+# CORS lets any website fetch these files cross-origin; short cache keeps updates flowing.
 [[headers]]
   for = "/connect"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
+    Access-Control-Allow-Origin = "*"
+    Access-Control-Allow-Methods = "GET, OPTIONS"
+    Cache-Control = "public, max-age=300, stale-while-revalidate=600"
 
 [[headers]]
   for = "/connect/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
+    Access-Control-Allow-Origin = "*"
+    Access-Control-Allow-Methods = "GET, OPTIONS"
+    Cache-Control = "public, max-age=300, stale-while-revalidate=600"
 
 [[headers]]
   for = "/sessions"
@@ -197,11 +205,17 @@
   for = "/bot"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
+    Access-Control-Allow-Origin = "*"
+    Access-Control-Allow-Methods = "GET, OPTIONS"
+    Cache-Control = "public, max-age=300, stale-while-revalidate=600"
 
 [[headers]]
   for = "/bot/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
+    Access-Control-Allow-Origin = "*"
+    Access-Control-Allow-Methods = "GET, OPTIONS"
+    Cache-Control = "public, max-age=300, stale-while-revalidate=600"
 
 [[headers]]
   for = "/scripts"
