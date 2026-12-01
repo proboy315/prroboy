@@ -73,11 +73,84 @@ class UpstashStore {
   }
 }
 
-export function createStore(env = process.env) {
-  const url = env.UPSTASH_REDIS_REST_URL || env.KV_REST_API_URL;
-  const token = env.UPSTASH_REDIS_REST_TOKEN || env.KV_REST_API_TOKEN;
+/**
+ * Native Cloudflare KV Namespace adapter (`PROBOY_KV` binding).
+ * Lets Cloudflare Workers / Pages deployments run admin config + privacy-first
+ * analytics without needing an external Redis account if a KV binding is attached.
+ */
+class CloudflareKvStore {
+  kind = "cloudflare-kv";
+  durable = true;
+  constructor(kv) { this.kv = kv; }
+  async get(k) { return (await this.kv.get(k, "text")) ?? null; }
+  async set(k, v, ttl) {
+    await this.kv.put(k, String(v), ttl ? { expirationTtl: Math.max(60, Math.floor(ttl)) } : undefined);
+  }
+  async del(k) { await this.kv.delete(k); }
+  async incr(k, ttl) {
+    const n = Number((await this.get(k)) || 0) + 1;
+    await this.set(k, String(n), ttl);
+    return n;
+  }
+  async hincrby(k, f, n = 1) {
+    const raw = await this.get(k);
+    const o = raw ? JSON.parse(raw) : {};
+    o[f] = Number(o[f] || 0) + n;
+    await this.set(k, JSON.stringify(o));
+  }
+  async hlen(k) {
+    const raw = await this.get(k);
+    return raw ? Object.keys(JSON.parse(raw)).length : 0;
+  }
+  async hgetall(k) {
+    const raw = await this.get(k);
+    return raw ? JSON.parse(raw) : {};
+  }
+  async sadd(k, m) {
+    const raw = await this.get(k);
+    const arr = raw ? JSON.parse(raw) : [];
+    if (arr.includes(m)) return 0;
+    arr.push(m);
+    await this.set(k, JSON.stringify(arr));
+    return 1;
+  }
+  async smembers(k) {
+    const raw = await this.get(k);
+    return raw ? JSON.parse(raw) : [];
+  }
+  async srem(k, m) {
+    const raw = await this.get(k);
+    if (!raw) return;
+    const arr = JSON.parse(raw).filter((x) => x !== m);
+    await this.set(k, JSON.stringify(arr));
+  }
+  async expire(k, ttl) {
+    const val = await this.get(k);
+    if (val !== null) await this.set(k, val, ttl);
+  }
+  async lpushTrim(k, v, max) {
+    const raw = await this.get(k);
+    const arr = raw ? JSON.parse(raw) : [];
+    arr.unshift(v);
+    await this.set(k, JSON.stringify(arr.slice(0, max)));
+  }
+  async lrange(k, n) {
+    const raw = await this.get(k);
+    return raw ? JSON.parse(raw).slice(0, n) : [];
+  }
+}
+
+const defaultEnv = () => (typeof process !== "undefined" && process.env ? process.env : {});
+
+export function createStore(env = defaultEnv()) {
+  const e = env || {};
+  const url = e.UPSTASH_REDIS_REST_URL || e.KV_REST_API_URL;
+  const token = e.UPSTASH_REDIS_REST_TOKEN || e.KV_REST_API_TOKEN;
   if (url && token) return new UpstashStore(url, token);
-  if (env.PROBOY_ALLOW_MEMORY_STORE === "1") return new MemoryStore();
+  if (e.PROBOY_KV && typeof e.PROBOY_KV.get === "function" && typeof e.PROBOY_KV.put === "function") {
+    return new CloudflareKvStore(e.PROBOY_KV);
+  }
+  if (e.PROBOY_ALLOW_MEMORY_STORE === "1") return new MemoryStore();
   return null;
 }
 
