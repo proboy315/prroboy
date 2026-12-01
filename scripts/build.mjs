@@ -7,9 +7,15 @@ const SITE = "https://proboy.vercel.app";
 const dist = resolve("dist");
 const read = (file) => readFileSync(file, "utf8");
 const info = JSON.parse(read("src/data/info.json"));
+const cfPreview =
+  process.env.CF_PAGES === "1" &&
+  Boolean(process.env.CF_PAGES_BRANCH) &&
+  !["main", "master", "production"].includes(process.env.CF_PAGES_BRANCH);
+
 const preview = process.argv.includes("--preview") ||
   (process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production") ||
-  (process.env.CONTEXT && process.env.CONTEXT !== "production");
+  (process.env.CONTEXT && process.env.CONTEXT !== "production") ||
+  cfPreview;
 
 if (info.siteUrl.replace(/\/$/, "") !== SITE) throw new Error(`Production canonical origin must be ${SITE}`);
 // Privacy guard: relocating happens BEFORE Vite copies public/ into dist/.
@@ -49,7 +55,8 @@ const seen = new Set();
 const sitemap = read(join(dist, "sitemap.xml"));
 const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url);
 const hasIntro = existsSync(join(dist, info.introAnimation.directory, `${info.introAnimation.framePrefix}0${info.introAnimation.frameExtension}`));
-const redirects = [];
+const vercelRedirects = JSON.parse(read("vercel.json")).redirects || [];
+const redirects = vercelRedirects.map((r) => `${r.source} ${r.destination} ${r.permanent ? 301 : 302}`);
 
 function ensureFavicon() {
   const output = join(dist, "favicon.ico");
@@ -123,10 +130,11 @@ rmSync(inventory);
 mkdirSync(join(dist, "licenses"), { recursive: true });
 copyFileSync("src/assets/Inter-OFL.txt", join(dist, "licenses/inter.txt"));
 
-// These are exact Netlify rewrites, not a fallback. Vercel serves the .html files via cleanUrls.
+// Exact Cloudflare & Netlify redirects/rewrites (status 301 + 200 only; no wildcard fallback).
 writeFileSync(join(dist, "_redirects"), `${redirects.join("\n")}\n`);
 if (preview) {
-  writeFileSync(join(dist, "_headers"), "/*\n  X-Robots-Tag: noindex, nofollow\n");
+  const baseHeaders = existsSync(join(dist, "_headers")) ? read(join(dist, "_headers")) : "";
+  writeFileSync(join(dist, "_headers"), `/*\n  X-Robots-Tag: noindex, nofollow\n\n${baseHeaders}`);
   writeFileSync(join(dist, "robots.txt"), "User-agent: *\nAllow: /\n");
   rmSync(join(dist, "sitemap.xml"));
 }
