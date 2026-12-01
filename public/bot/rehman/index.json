@@ -15,5 +15,5 @@
     "updateZipUrl": "https://github.com/proboy315/ProBoy-MD/archive/refs/heads/main.zip",
     "packname": "rehman",
     "CONNECT_JSON_URL": "https://proboy.vercel.app/bot/rehman/connect.json",
-    "REMOTE_SESSIONS_URL": "https://proboy.vercel.app/bot/rehman/sessions.json"
+    "REMOTE_SESSIONS_URL": ""
 }
