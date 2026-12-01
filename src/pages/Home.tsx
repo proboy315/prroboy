@@ -13,11 +13,37 @@ const Wrap = ({ id, children, className = "" }: { id: string; children: React.Re
   </section>
 );
 
+const VIP_PILLARS = [
+  "Full-Stack React & TypeScript",
+  "Node.js & Edge APIs",
+  "Shopify Liquid OS 2.0",
+  "ProBoy-MD Modular Bot",
+  "Google Gemini AI Automation",
+  "Cloudflare & Vercel Ready",
+  "Technical SEO · AEO · GEO",
+  "Web Crypto & Zero-Trust UI",
+];
+
+function ExecutiveRibbon() {
+  return (
+    <div className="vip-ribbon" aria-label="Core engineering disciplines">
+      <div className="vip-ribbon-track">
+        {[...VIP_PILLARS, ...VIP_PILLARS].map((item, idx) => (
+          <span key={`${item}-${idx}`} className="vip-ribbon-item" aria-hidden={idx >= VIP_PILLARS.length || undefined}>
+            <span className="vip-ribbon-dot" aria-hidden="true">◆</span>
+            {item}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 const Heading = ({ eyebrow, title, text }: { eyebrow: string; title: string; text?: string }) => (
   <div className="reveal mb-12 max-w-2xl">
-    <p className="text-red-500 text-sm tracking-[0.3em] uppercase font-semibold">{eyebrow}</p>
-    <h2 className="mt-3 text-3xl sm:text-5xl font-bold tracking-tight">{title}</h2>
-    {text && <p className="mt-4 text-zinc-400 leading-relaxed">{text}</p>}
+    <p className="vip-eyebrow">{eyebrow}</p>
+    <h2 className="mt-3 text-3xl sm:text-5xl font-bold tracking-tight vip-heading-title">{title}</h2>
+    {text && <p className="mt-4 text-zinc-300 leading-relaxed">{text}</p>}
   </div>
 );
 
@@ -49,7 +75,7 @@ function AboutSection() {
           ["Verified GitHub", "github.com/ProBoy315"],
         ].map(([k, v]) => (
           <div key={k} className="glass p-4">
-            <dt className="text-zinc-500">{k}</dt>
+            <dt className="text-zinc-400">{k}</dt>
             <dd className="text-white mt-1 break-words">{v}</dd>
           </div>
         ))}
@@ -95,7 +121,7 @@ function ServicesAndSkillsSection() {
                 <span className="w-12 h-12 rounded-xl bg-red-600/15 text-red-400 grid place-items-center">
                   <Icon name={s.icon} className="w-6 h-6" />
                 </span>
-                <span className="text-xs text-zinc-500">{s.technologies.slice(0, 3).join(" · ")}</span>
+                <span className="text-xs text-zinc-400">{s.technologies.slice(0, 3).join(" · ")}</span>
               </div>
               <h3 className="mt-5 text-2xl font-bold">
                 <a href={`/services/${s.slug}`} onClick={onLink} className="hover:text-red-400 transition">
@@ -234,9 +260,9 @@ function ProjectsSection() {
     <Wrap id="projects" className="pt-32">
       <div className="flex flex-wrap items-end justify-between gap-4 mb-12">
         <div className="reveal max-w-2xl">
-          <p className="text-red-500 text-sm tracking-[0.3em] uppercase font-semibold">Real Software Proof</p>
-          <h2 className="mt-3 text-3xl sm:text-5xl font-bold tracking-tight">Real projects you can inspect</h2>
-          <p className="mt-4 text-zinc-400 leading-relaxed">
+          <p className="vip-eyebrow">Real Software Proof</p>
+          <h2 className="mt-3 text-3xl sm:text-5xl font-bold tracking-tight vip-heading-title">Real projects you can inspect</h2>
+          <p className="mt-4 text-zinc-300 leading-relaxed">
             Source-verifiable projects and browser utilities built by {info.name} ({info.brand}). Open any project for
             architecture, technical boundaries, and live or source links.
           </p>
@@ -251,7 +277,7 @@ function ProjectsSection() {
       </div>
 
       {featured && (
-        <article className="reveal glass overflow-hidden grid lg:grid-cols-2 mb-10">
+        <article className="reveal glass vip-flagship overflow-hidden grid lg:grid-cols-2 mb-10">
           <Img
             src={featured.image}
             alt={`${featured.title} preview`}
@@ -262,7 +288,7 @@ function ProjectsSection() {
             className="w-full aspect-[16/9] lg:aspect-auto lg:h-full"
           />
           <div className="p-8 sm:p-10">
-            <p className="text-red-500 text-xs tracking-[0.3em] uppercase">Flagship Open-Source Project · {featured.category}</p>
+            <p className="vip-badge-gold">Flagship Open-Source · {featured.category}</p>
             <h3 className="mt-3 text-3xl font-bold">{featured.title}</h3>
             <p className="mt-4 text-zinc-300 leading-relaxed">{featured.summary}</p>
             <ul className="mt-6 space-y-2 text-sm text-zinc-300">
@@ -352,11 +378,11 @@ function InteractiveDemosSection() {
     <Wrap id="demos" className="pt-32">
       <div className="flex flex-wrap items-end justify-between gap-4 mb-12">
         <div className="reveal max-w-2xl">
-          <p className="text-red-500 text-sm tracking-[0.3em] uppercase font-semibold">Interactive Demos (Sample Data)</p>
-          <h2 className="mt-3 text-3xl sm:text-5xl font-bold tracking-tight">
+          <p className="vip-eyebrow">Interactive Demos (Sample Data)</p>
+          <h2 className="mt-3 text-3xl sm:text-5xl font-bold tracking-tight vip-heading-title">
             {demos.length} browser UI demonstrations
           </h2>
-          <p className="mt-4 text-zinc-400 leading-relaxed">
+          <p className="mt-4 text-zinc-300 leading-relaxed">
             Test search, filters, carts, 360° product viewers, charts, Kanban boards (SprintBoard), and SaaS analytics
             (Pulse). Every demo runs on clearly labeled fictional sample data — not client production deployments.
           </p>
@@ -467,13 +493,13 @@ function CertificateSection() {
         </button>
         <div>
           <p className="text-zinc-300 leading-relaxed">{c.quote}</p>
-          <p className="mt-3 text-sm text-zinc-500">
+          <p className="mt-3 text-sm text-zinc-400">
             Organisers: {c.organizers}. Certificate date: {c.date}. (Participation recognition — not an endorsement or employment by Google.)
           </p>
           <dl className="mt-6 grid grid-cols-2 gap-3 text-sm">
             {c.facts.map(([k, v]) => (
               <div key={k} className="glass p-3">
-                <dt className="text-zinc-500">{k}</dt>
+                <dt className="text-zinc-400">{k}</dt>
                 <dd className="mt-1">{v}</dd>
               </div>
             ))}
@@ -556,7 +582,7 @@ function ContactSection() {
           </p>
           <dl className="space-y-3 pt-2">
             <div>
-              <dt className="text-zinc-500">Email</dt>
+              <dt className="text-zinc-400">Email</dt>
               <dd className="mt-0.5">
                 <a className="text-white hover:text-red-400 break-all" href={`mailto:${info.email}`}>
                   {info.email}
@@ -564,7 +590,7 @@ function ContactSection() {
               </dd>
             </div>
             <div>
-              <dt className="text-zinc-500">Phone / WhatsApp</dt>
+              <dt className="text-zinc-400">Phone / WhatsApp</dt>
               <dd className="mt-0.5">
                 <a className="text-white hover:text-red-400" href={info.whatsapp} target="_blank" rel="noopener noreferrer">
                   {info.phone}
@@ -572,11 +598,11 @@ function ContactSection() {
               </dd>
             </div>
             <div>
-              <dt className="text-zinc-500">Location</dt>
+              <dt className="text-zinc-400">Location</dt>
               <dd className="mt-0.5 text-zinc-200">{info.location}</dd>
             </div>
             <div>
-              <dt className="text-zinc-500">Verification &amp; Links</dt>
+              <dt className="text-zinc-400">Verification &amp; Links</dt>
               <dd className="mt-1 flex flex-wrap gap-3">
                 <a href={info.github} target="_blank" rel="noopener noreferrer" className="text-red-400 hover:text-red-300">
                   GitHub
@@ -640,6 +666,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <ExecutiveRibbon />
       <AboutSection />
       <ServicesAndSkillsSection />
       <ProjectsSection />
