@@ -62,15 +62,23 @@ function routeEntryKeys(routePath: string): string[] {
   return [];
 }
 
-function collectAssetsFromManifest(manifest: Record<string, ManifestEntry>, keys: string[]) {
+function collectAssetsFromManifest(
+  manifest: Record<string, ManifestEntry>,
+  keys: string[],
+  assetFiles: string[],
+  routePath: string
+) {
   const css = new Set<string>();
   const js = new Set<string>();
   const visited = new Set<string>();
+  const entries = Object.entries(manifest);
 
   function walk(k: string) {
     if (visited.has(k)) return;
     visited.add(k);
-    const entry = manifest[k];
+    const entry =
+      manifest[k] ||
+      entries.find(([mk, mv]) => mk.endsWith(k) || (mv as ManifestEntry & { src?: string }).src === k)?.[1];
     if (!entry) return;
     if (entry.file) js.add(entry.file);
     for (const c of entry.css || []) css.add(c);
@@ -78,6 +86,22 @@ function collectAssetsFromManifest(manifest: Record<string, ManifestEntry>, keys
   }
 
   for (const k of keys) walk(k);
+
+  // Deterministic fallback scan of dist/assets/*.css so route stylesheets never miss <head> (prevents FOUC/CLS).
+  const cssPrefixes: string[] = [];
+  if (routePath === "/proboy-md") cssPrefixes.push("ProBoyMd-");
+  if (routePath === "/blog" || routePath.startsWith("/blog/") || routePath === "/proboy-md/docs" || routePath.startsWith("/proboy-md/docs/")) {
+    cssPrefixes.push("reading-");
+  }
+  if (routePath === "/demos" || routePath.startsWith("/demos/")) cssPrefixes.push("demos-");
+  if (routePath === "/admin") cssPrefixes.push("Admin-");
+
+  for (const f of assetFiles) {
+    if (f.endsWith(".css") && cssPrefixes.some((p) => f.startsWith(p))) {
+      css.add(`assets/${f}`);
+    }
+  }
+
   return { css: [...css], js: [...js] };
 }
 
@@ -117,6 +141,7 @@ function prerenderRoutesPlugin(): Plugin {
   return {
     name: "proboy-prerender-routes",
     apply: "build",
+    enforce: "post",
     configResolved(config) {
       isSsrBuild = Boolean(config.build.ssr);
       isServeCommand = config.command === "serve";
@@ -133,6 +158,8 @@ function prerenderRoutesPlugin(): Plugin {
       const manifest: Record<string, ManifestEntry> = fs.existsSync(manifestPath)
         ? JSON.parse(fs.readFileSync(manifestPath, "utf8"))
         : {};
+      const assetsDir = path.join(distDir, "assets");
+      const assetFiles = fs.existsSync(assetsDir) ? fs.readdirSync(assetsDir) : [];
       const ssrOutDir = path.resolve(__dirname, ".vite-ssr-tmp");
 
       try {
@@ -170,9 +197,12 @@ function prerenderRoutesPlugin(): Plugin {
           const appHtml = rawAppHtml.replace(/<link\b[^>]*\brel="preload"[^>]*\/?>/gi, "");
           const robots = route.noindex ? "noindex, follow" : "index, follow";
 
-          const extraAssets = Object.keys(manifest).length
-            ? collectAssetsFromManifest(manifest, routeEntryKeys(route.path))
-            : { css: [], js: [] };
+          const extraAssets = collectAssetsFromManifest(
+            manifest,
+            routeEntryKeys(route.path),
+            assetFiles,
+            route.path
+          );
 
           const extraHeadTags = [
             ...extraAssets.css
