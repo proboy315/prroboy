@@ -2,7 +2,7 @@
     "ownerNumber": "923261684315",
     "ownerName": "SHAHAN",
     "botName": "ProBoy-MD",
-    "botimg": "https:/proboy.vercel.app/botimg.png",
+    "botimg": "https://proboy.vercel.app/botimg.png",
     "version": "3.0.2",
     "prefix": ".",
     "sessionName": "session",
@@ -10,61 +10,61 @@
     "newsletterJid": "120363422946163295@newsletter",
     "updateZipUrl": "https://github.com/proboy315/ProBoy-MD/archive/refs/heads/main.zip",
     "packname": "ProBoy-MD",
-    "CONNECT_JSON_URL": "https://proboy.vercel.app/connect/",
-    "REMOTE_SESSIONS_URL": "https://ProBoy.vercel.app/sessions/",
+    "CONNECT_JSON_URL": "https://proboy.vercel.app/connect/index.json",
+    "REMOTE_SESSIONS_URL": "",
     "bot": [
         {
-            "url": "https://proboy.vercel.app/bot/vehari-boy93",
+            "url": "https://proboy.vercel.app/bot/vehari-boy93/index.json",
             "expiry": "",
             "active": true
         },
         {
-            "url": "https://proboy.vercel.app/bot/team-zero-trace-intelligence",
+            "url": "https://proboy.vercel.app/bot/team-zero-trace-intelligence/index.json",
             "expiry": "",
             "active": true
         },
         {
-            "url": "https://proboy.vercel.app/bot/saqib",
+            "url": "https://proboy.vercel.app/bot/saqib/index.json",
             "expiry": "",
             "active": true
         },
         {
-            "url": "https://proboy.vercel.app/bot/ahmad-trader-md",
+            "url": "https://proboy.vercel.app/bot/ahmad-trader-md/index.json",
             "expiry": "",
             "active": true
         },
         {
-            "url": "https://proboy.vercel.app/bot/rehman",
+            "url": "https://proboy.vercel.app/bot/rehman/index.json",
             "expiry": "",
             "active": true
         },
         {
-            "url": "https://proboy.vercel.app/bot/muhammadzahid",
+            "url": "https://proboy.vercel.app/bot/muhammadzahid/index.json",
             "expiry": "",
             "active": true
         },
         {
-            "url": "https://proboy.vercel.app/bot/fahdii-md",
+            "url": "https://proboy.vercel.app/bot/fahdii-md/index.json",
             "expiry": "",
             "active": true
         },
         {
-            "url": "https://proboy.vercel.app/bot/rahman-md",
+            "url": "https://proboy.vercel.app/bot/rahman-md/index.json",
             "expiry": "",
             "active": true
         },
         {
-            "url": "https://proboy.vercel.app/bot/fm-abdullah-md",
+            "url": "https://proboy.vercel.app/bot/fm-abdullah-md/index.json",
             "expiry": "",
             "active": true
         },
         {
-            "url": "https://proboy.vercel.app/bot/saqib-md",
+            "url": "https://proboy.vercel.app/bot/saqib-md/index.json",
             "expiry": "",
             "active": true
         },
         {
-            "url": "https://proboy.vercel.app/bot/proboy",
+            "url": "https://proboy.vercel.app/bot/proboy/index.json",
             "expiry": "",
             "active": true
         }
