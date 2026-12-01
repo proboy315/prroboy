@@ -18,7 +18,9 @@ import { DEFAULT_CONFIG, publicConfig, sanitizeConfig } from "../shared/siteConf
 export const SCOPES = ["analytics:read"];
 const SESSION_TTL = 12 * 3600;
 
-export function createHandler({ env = process.env, store: injected } = {}) {
+const runtimeEnv = () => (typeof process !== "undefined" && process.env ? process.env : {});
+
+export function createHandler({ env = runtimeEnv(), store: injected } = {}) {
   const store = injected === undefined ? createStore(env) : injected;
   const secret = env.SESSION_SECRET || "";
   const secretOk = secret.length >= 32;
