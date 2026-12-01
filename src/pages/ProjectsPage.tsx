@@ -42,7 +42,7 @@ export default function ProjectsPage() {
 
   return (
     <article className="max-w-[1160px] mx-auto px-5 lg:px-10 pt-32 lg:pt-40 pb-12">
-      <nav aria-label="Breadcrumb" className="text-sm text-zinc-500 mb-8">
+      <nav aria-label="Breadcrumb" className="text-sm text-zinc-400 mb-8">
         <ol className="flex flex-wrap gap-2">
           {trail.map(([name, path], i) => (
             <li key={path} className="flex gap-2">
@@ -119,7 +119,7 @@ export default function ProjectsPage() {
               <div>
                 <div className="flex items-center justify-between gap-2 text-xs">
                   <span className="text-red-400 font-semibold uppercase tracking-wider">{p.category}</span>
-                  {p.year && <span className="text-zinc-500">{p.year}</span>}
+                  {p.year && <span className="text-zinc-400">{p.year}</span>}
                 </div>
                 <h2 className="mt-2 text-2xl font-bold">
                   <a href={`/projects/${p.slug}`} onClick={onLink} className="hover:text-red-400 transition">
