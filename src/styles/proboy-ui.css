@@ -21,7 +21,7 @@
   --pb-font-scale: 1;
   --pb-motion: 0.6;
   --pb-tilt: 5deg;
-  --pb-font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --pb-font: "Inter", "Inter Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
   --pb-dist: calc(26px * var(--pb-motion));
   --pb-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --pb-surface: rgba(255, 255, 255, 0.045);
