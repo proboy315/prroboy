@@ -30,7 +30,7 @@ export function ServicesHub() {
 
   return (
     <article className="max-w-[1160px] mx-auto px-5 lg:px-10 pt-32 lg:pt-40 pb-12">
-      <nav aria-label="Breadcrumb" className="text-sm text-zinc-500 mb-8">
+      <nav aria-label="Breadcrumb" className="text-sm text-zinc-400 mb-8">
         <ol className="flex flex-wrap gap-2">
           {trail.map(([name, path], i) => (
             <li key={path} className="flex gap-2">
@@ -69,7 +69,7 @@ export function ServicesHub() {
                 <span className="w-12 h-12 rounded-xl bg-red-600/15 text-red-400 grid place-items-center">
                   <Icon name={svc.icon} className="w-6 h-6" />
                 </span>
-                <span className="text-xs text-zinc-500">{svc.technologies.slice(0, 3).join(" · ")}</span>
+                <span className="text-xs text-zinc-400">{svc.technologies.slice(0, 3).join(" · ")}</span>
               </div>
               <h2 className="mt-5 text-2xl font-bold">
                 <a href={`/services/${svc.slug}`} onClick={onLink} className="hover:text-red-400 transition">
@@ -246,7 +246,7 @@ export function ServiceDetailPage({ slug }: { slug: string }) {
 
   return (
     <article className="max-w-[1160px] mx-auto px-5 lg:px-10 pt-32 lg:pt-40 pb-12">
-      <nav aria-label="Breadcrumb" className="text-sm text-zinc-500 mb-8">
+      <nav aria-label="Breadcrumb" className="text-sm text-zinc-400 mb-8">
         <ol className="flex flex-wrap gap-2">
           {trail.map(([name, path], i) => (
             <li key={path} className="flex gap-2">
@@ -382,7 +382,7 @@ export function ServiceDetailPage({ slug }: { slug: string }) {
 
         <aside className="space-y-6">
           <div className="glass p-6 sm:p-7">
-            <h2 className="text-xs uppercase tracking-widest text-zinc-500">Core Technologies</h2>
+            <h2 className="text-xs uppercase tracking-widest text-zinc-400">Core Technologies</h2>
             <ul className="mt-4 flex flex-wrap gap-2">
               {svc.technologies.map((tech) => (
                 <li
@@ -396,7 +396,7 @@ export function ServiceDetailPage({ slug }: { slug: string }) {
           </div>
 
           <div className="glass p-6 sm:p-7">
-            <h2 className="text-xs uppercase tracking-widest text-zinc-500">Who Should Hire Me</h2>
+            <h2 className="text-xs uppercase tracking-widest text-zinc-400">Who Should Hire Me</h2>
             <p className="mt-3 text-sm text-zinc-300 leading-relaxed">{svc.idealFor}</p>
             <a
               href={`/contact?service=${svc.slug}`}
@@ -408,7 +408,7 @@ export function ServiceDetailPage({ slug }: { slug: string }) {
           </div>
 
           <div className="glass p-6 sm:p-7 text-xs space-y-2.5">
-            <h2 className="text-xs uppercase tracking-widest text-zinc-500">Related Links</h2>
+            <h2 className="text-xs uppercase tracking-widest text-zinc-400">Related Links</h2>
             <a href="/projects" onClick={onLink} className="block text-zinc-300 hover:text-red-400">
               → Real Software Projects
             </a>
