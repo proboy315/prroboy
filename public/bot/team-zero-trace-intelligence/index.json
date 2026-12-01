@@ -15,5 +15,5 @@
     "updateZipUrl": "https://github.com/proboy315/ProBoy-MD/archive/refs/heads/main.zip",
     "packname": "TEAM ZERO-MD",
     "CONNECT_JSON_URL": "https://proboy.vercel.app/bot/team-zero-trace-intelligence/connect.json",
-    "REMOTE_SESSIONS_URL": "https://proboy.vercel.app/bot/team-zero-trace-intelligence/sessions.json"
+    "REMOTE_SESSIONS_URL": ""
 }
