@@ -6,6 +6,17 @@
 // Flagged files are MOVED (bytes unchanged) to preserved-data/, which is outside public/
 // and outside the published dist/, and is excluded from Vercel uploads in .vercelignore.
 // Nothing is deleted. Vite is not allowed to copy these paths into dist/.
+//
+// WHAT STAYS BLOCKED (real secret material):
+//   - any sessions.json          -> WhatsApp session/credential exports
+//   - sessions/ (directory)      -> saved session index
+//   - connections.json           -> stored connection credentials
+//   - otp.json                   -> OTP / verification data
+// WHAT IS INTENTIONALLY PUBLIC (do NOT re-block):
+//   - bot/ids.json               -> newsletter channel list. ProBoy-MD bots poll it
+//     every 4 hours from the hardcoded URL https://proboy.vercel.app/bot/ids.json
+//     (ProBoy-MD app.js: IDS_URL). Blocking it again means 404 for every bot and
+//     every external site that integrates with it. It contains no credentials.
 import {
   cpSync,
   existsSync,
@@ -19,29 +30,22 @@ import {
 } from "node:fs";
 import { basename, dirname, extname, join, relative, resolve, sep } from "node:path";
 
+// Human-readable overview of what the `blocked` rules below catch. The regex list is
+// the single source of truth — do not maintain per-bot filenames here, they go stale.
 export const BLOCKED_PUBLIC_PATHS = [
   "connections.json",
   "otp.json",
   "sessions/index.json",
-  "bot/ahmad-trader-md/sessions.json",
-  "bot/fahdii-md/sessions.json",
-  "bot/fm-abdullah-md/sessions.json",
-  "bot/muhammadzahid/sessions.json",
-  "bot/proboy/sessions.json",
-  "bot/rahman-md/sessions.json",
-  "bot/rehman/sessions.json",
-  "bot/saqib-md/sessions.json",
-  "bot/saqib/sessions.json",
-  "bot/team-zero-trace-intelligence/sessions.json",
-  "bot/vehari-boy93/sessions.json",
+  "bot/<any-bot>/sessions.json", // e.g. bot/proboy/sessions.json — every bot at once
 ];
 
 const blocked = [
-  /^sessions\//,
-  /(^|\/)sessions\.json$/,
-  /(^|\/)connections\.json$/,
-  /(^|\/)otp\.json$/,
-  
+  /^sessions\//,               // the sessions/ directory (index + saved exports)
+  /(^|\/)sessions\.json$/,     // any WhatsApp session export, wherever it sits
+  /(^|\/)connections\.json$/,  // stored connection credentials
+  /(^|\/)otp\.json$/,          // OTP / verification data
+  // NOTE: bot/ids.json is intentionally NOT blocked. It is the public newsletter
+  // channel list that ProBoy-MD bots and external sites poll. See header comment.
 ];
 
 export function normalizeRelative(file) {
