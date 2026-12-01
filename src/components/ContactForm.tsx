@@ -218,7 +218,7 @@ export default function ContactForm({ compact = false }: { compact?: boolean }) 
   };
 
   const inputBase =
-    "w-full mt-1.5 rounded-xl bg-black/50 border px-4 py-3 text-sm text-white placeholder:text-zinc-500 outline-none transition focus:border-red-500";
+    "w-full mt-1.5 rounded-xl bg-black/50 border px-4 py-3 text-sm text-white placeholder:text-zinc-400 outline-none transition focus:border-red-500";
 
   return (
     <form onSubmit={handleSubmit} method="post" noValidate aria-label="Contact Shahan Ali">
@@ -270,7 +270,7 @@ export default function ContactForm({ compact = false }: { compact?: boolean }) 
             );
           })}
         </div>
-        <p className="mt-2 text-xs text-zinc-500 leading-relaxed">
+        <p className="mt-2 text-xs text-zinc-400 leading-relaxed">
           {channel === "relay"
             ? "Submits directly to proboy-contact.vercel.app (the external relay endpoint requires both email and phone)."
             : channel === "email"
@@ -311,7 +311,7 @@ export default function ContactForm({ compact = false }: { compact?: boolean }) 
             {channel !== "whatsapp" ? (
               <span className="text-red-400" aria-hidden="true">*</span>
             ) : (
-              <span className="text-xs text-zinc-500">(optional)</span>
+              <span className="text-xs text-zinc-400">(optional)</span>
             )}
           </label>
           <input
@@ -343,7 +343,7 @@ export default function ContactForm({ compact = false }: { compact?: boolean }) 
             {channel === "relay" ? (
               <span className="text-red-400" aria-hidden="true">*</span>
             ) : (
-              <span className="text-xs text-zinc-500">(optional)</span>
+              <span className="text-xs text-zinc-400">(optional)</span>
             )}
           </label>
           <input
