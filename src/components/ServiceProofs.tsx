@@ -168,13 +168,13 @@ function FullStackProof() {
           </div>
           <div className="grid md:grid-cols-2 gap-4">
             <div>
-              <p className="text-[11px] uppercase tracking-wider text-zinc-500 mb-1.5">Sample Request</p>
+              <p className="text-[11px] uppercase tracking-wider text-zinc-400 mb-1.5">Sample Request</p>
               <pre className="rounded-lg bg-[#050508] border border-white/10 p-3.5 text-xs text-zinc-200 overflow-x-auto">
                 <code>{current.request}</code>
               </pre>
             </div>
             <div>
-              <p className="text-[11px] uppercase tracking-wider text-zinc-500 mb-1.5">
+              <p className="text-[11px] uppercase tracking-wider text-zinc-400 mb-1.5">
                 {showError ? "Alternate response" : "Nominal response"}
               </p>
               <pre className="rounded-lg bg-[#050508] border border-white/10 p-3.5 text-xs text-emerald-300 overflow-x-auto">
@@ -380,7 +380,7 @@ function FrontendProof() {
             </div>
           )}
 
-          <p className="mt-4 text-[11px] text-zinc-500 font-mono" role="status">
+          <p className="mt-4 text-[11px] text-zinc-400 font-mono" role="status">
             Keyboard test readout: {keyboardAction}
           </p>
         </div>
