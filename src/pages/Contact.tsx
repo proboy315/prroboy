@@ -30,7 +30,7 @@ export default function ContactPage() {
 
   return (
     <article className="max-w-[1160px] mx-auto px-5 lg:px-10 pt-32 lg:pt-40 pb-12">
-      <nav aria-label="Breadcrumb" className="text-sm text-zinc-500 mb-8">
+      <nav aria-label="Breadcrumb" className="text-sm text-zinc-400 mb-8">
         <ol className="flex flex-wrap gap-2">
           {trail.map(([name, path], i) => (
             <li key={path} className="flex gap-2">
@@ -77,7 +77,7 @@ export default function ContactPage() {
             <h2 className="text-lg font-bold">Direct Contact Details</h2>
             <dl className="mt-5 space-y-4 text-sm">
               <div>
-                <dt className="text-zinc-500">Email</dt>
+                <dt className="text-zinc-400">Email</dt>
                 <dd className="mt-1">
                   <a href={`mailto:${info.email}`} className="text-white hover:text-red-400 break-all font-medium">
                     {info.email}
@@ -85,7 +85,7 @@ export default function ContactPage() {
                 </dd>
               </div>
               <div>
-                <dt className="text-zinc-500">Phone & WhatsApp</dt>
+                <dt className="text-zinc-400">Phone & WhatsApp</dt>
                 <dd className="mt-1">
                   <a
                     href={info.whatsapp}
@@ -98,11 +98,11 @@ export default function ContactPage() {
                 </dd>
               </div>
               <div>
-                <dt className="text-zinc-500">Location</dt>
+                <dt className="text-zinc-400">Location</dt>
                 <dd className="mt-1 text-zinc-200">{info.location}</dd>
               </div>
               <div>
-                <dt className="text-zinc-500">GitHub</dt>
+                <dt className="text-zinc-400">GitHub</dt>
                 <dd className="mt-1">
                   <a
                     href={info.github}
@@ -116,7 +116,7 @@ export default function ContactPage() {
               </div>
             </dl>
             <div className="mt-6 pt-5 border-t border-white/10">
-              <p className="text-xs uppercase tracking-widest text-zinc-500 mb-3">Verified Profiles</p>
+              <p className="text-xs uppercase tracking-widest text-zinc-400 mb-3">Verified Profiles</p>
               <Socials />
             </div>
           </div>
