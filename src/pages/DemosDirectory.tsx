@@ -100,7 +100,7 @@ export default function DemosDirectory({ initialTab = "directory" }: { initialTa
 
   return (
     <article className="max-w-[1220px] mx-auto px-5 lg:px-10 pt-32 lg:pt-40 pb-14">
-      <nav aria-label="Breadcrumb" className="text-sm text-zinc-500 mb-8">
+      <nav aria-label="Breadcrumb" className="text-sm text-zinc-400 mb-8">
         <ol className="flex flex-wrap gap-2">
           {trail.map(([name, path], i) => (
             <li key={path} className="flex gap-2">
@@ -208,7 +208,7 @@ export default function DemosDirectory({ initialTab = "directory" }: { initialTa
                   onChange={(e) => setQ(e.target.value)}
                   placeholder="Search demos by name, category, or capability..."
                   aria-label="Search interactive demos"
-                  className="w-full min-h-[48px] rounded-xl bg-white/[0.04] border border-white/15 px-4 py-3 text-sm text-white placeholder:text-zinc-500 outline-none focus:border-red-500"
+                  className="w-full min-h-[48px] rounded-xl bg-white/[0.04] border border-white/15 px-4 py-3 text-sm text-white placeholder:text-zinc-400 outline-none focus:border-red-500"
                 />
               </div>
               <button
@@ -331,7 +331,7 @@ export default function DemosDirectory({ initialTab = "directory" }: { initialTa
                         Open demo <Icon name="arrow" className="w-4 h-4" />
                       </a>
                     )}
-                    <span className="text-[11px] text-zinc-500">Sample data</span>
+                    <span className="text-[11px] text-zinc-400">Sample data</span>
                   </div>
                 </li>
               ))}
