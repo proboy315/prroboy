@@ -1,4 +1,3 @@
-
 [
   {
     "slug": "proboy-md",
@@ -115,45 +114,6 @@
     "screenshots": [],
     "repo": "",
     "demo": "/sim.html",
-    "docs": "",
-    "creator": "Shahan Ali",
-    "year": "2026"
-  },
-  {
-    "slug": "proboy-login",
-    "title": "ProBoy Login",
-    "featured": true,
-    "category": "Authentication & Developer Tools",
-    "summary": "WhatsApp-powered website login integration with one-time pairing authentication and optional consent-based WhatsApp Channel following.",
-    "description": [
-      "ProBoy Login is a Node.js and Express-based WhatsApp authentication integration developed by Shahan Ali. It allows website visitors to connect their WhatsApp account through a temporary linked-device pairing flow and receive a one-time login key in their own WhatsApp chat.",
-      "The integration provides a JavaScript embed script, login interface, session verification API, signed HMAC-SHA256 session tokens, configurable branding, redirect support, and optional channel-following functionality.",
-      "Website owners can configure WhatsApp Channels for visitors to follow. Channel following is optional and requires visitor consent. Temporary authentication sessions are cleaned up after use, and the system attempts to log out the temporary linked device.",
-      "Security note: This project uses the unofficial Baileys WhatsApp Web protocol, not the official Meta WhatsApp Business Platform API. Temporary device logout is attempted but should not be treated as a guarantee."
-    ],
-    "features": [
-      "WhatsApp phone-number pairing authentication",
-      "One-time login key delivered through WhatsApp",
-      "Optional consent-based WhatsApp Channel following",
-      "Single-script website integration",
-      "Custom branding and redirect support",
-      "HMAC-SHA256 signed session tokens",
-      "Session validation API",
-      "Temporary session cleanup",
-      "Origin allowlist and rate limiting"
-    ],
-    "technologies": [
-      "Node.js",
-      "Express.js",
-      "Baileys",
-      "JavaScript",
-      "HMAC-SHA256",
-      "WhatsApp"
-    ],
-    "image": "https://proboy.vercel.app/images/proboy-login-1000.jpg",
-    "screenshots": [],
-    "repo": "",
-    "demo": "https://cfi-api-8f9d77fe8b4e.herokuapp.com/autologin",
     "docs": "",
     "creator": "Shahan Ali",
     "year": "2026"
