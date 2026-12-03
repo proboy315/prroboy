@@ -1,5 +1,22 @@
 # Shahan Ali / PROBOY Portfolio
 
+## Workspace build & Cloudflare deployment (read this first)
+
+This workspace builds the site as a **single-page app** from the repository root:
+
+- `npm install` → `npm run build` → `dist/` (one `index.html` with the app inlined, plus everything in `public/`).
+- `wrangler.jsonc` serves `./dist` with `not_found_handling: "single-page-application"` and no per-route HTML or
+  `_redirects` rules. Any URL that is not a file (`/about`, `/projects/proboy-md`, `/blog/...`) is answered with
+  `index.html` and rendered by the app, with **no redirects** — this is what fixes the previous
+  `ERR_TOO_MANY_REDIRECTS` loop on sub-pages.
+- Deploy with Cloudflare's Git integration (build command `npm run build`, output directory `dist`) or with
+  `npx wrangler deploy`. The optional `/api/*` Worker (`worker/index.mjs`) still needs the environment variables
+  listed in `.env.example`; nothing is preconfigured.
+- Sub-pages are rendered in the browser, so they are not pre-rendered HTML for crawlers. The original prerender
+  pipeline (`scripts/build.mjs`, `src/entry-server.tsx`) is still in the repository but is not used by this build.
+
+The sections below describe the original prerendered build and are kept for reference.
+
 ## Privacy guard and preserved data
 
 `npm run build` now **preserves** flagged visitor/session/verification files automatically. Before Vite runs, it moves
