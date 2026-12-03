@@ -5,16 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/build.mjs",
-    "preview": "node scripts/serve-build.mjs",
-    "admin:setup": "node scripts/admin-setup.mjs",
-    "test:server": "node scripts/test-server.mjs",
-    "start": "node scripts/serve-build.mjs --host 0.0.0.0 --port 3000",
-    "cf:dev": "npm run build && npx wrangler dev",
-    "cf:deploy": "npm run build && npx wrangler deploy"
+    "build": "vite build",
+    "preview": "vite preview"
   },
   "dependencies": {
-    "@types/three": "^0.180.0",
     "@vercel/analytics": "^2.0.1",
     "clsx": "2.1.1",
     "react": "19.2.6",
@@ -27,13 +21,11 @@
     "@types/node": "22.19.17",
     "@types/react": "19.2.7",
     "@types/react-dom": "19.2.3",
+    "@types/three": "^0.180.0",
     "@vitejs/plugin-react": "5.1.1",
     "tailwindcss": "4.1.17",
     "typescript": "5.9.3",
-    "vite": "7.3.2",
+    "vite": "7.3.7",
     "vite-plugin-singlefile": "2.3.0"
-  },
-  "engines": {
-    "node": ">=20.19.0"
   }
 }
