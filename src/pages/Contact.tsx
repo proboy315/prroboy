@@ -1,9 +1,11 @@
 import ContactForm from "../components/ContactForm";
 import Icon from "../components/Icon";
-import { Socials } from "../components/Layout";
 import { info, site } from "../lib/data";
 import { onLink } from "../lib/router";
 import { breadcrumbLd, personLd, useSeo } from "../lib/seo";
+import { Crumbs } from "../components/series/primitives";
+
+const sideHeading = "text-[11px] font-bold uppercase tracking-[0.28em] text-smoke";
 
 export default function ContactPage() {
   const trail: [string, string][] = [
@@ -29,114 +31,85 @@ export default function ContactPage() {
   });
 
   return (
-    <article className="max-w-[1160px] mx-auto px-5 lg:px-10 pt-32 lg:pt-40 pb-12">
-      <nav aria-label="Breadcrumb" className="text-sm text-zinc-400 mb-8">
-        <ol className="flex flex-wrap gap-2">
-          {trail.map(([name, path], i) => (
-            <li key={path} className="flex gap-2">
-              {i > 0 && <span aria-hidden="true">/</span>}
-              {i < trail.length - 1 ? (
-                <a href={path} onClick={onLink} className="hover:text-red-400">
-                  {name}
-                </a>
-              ) : (
-                <span aria-current="page" className="text-zinc-300">
-                  {name}
-                </span>
-              )}
-            </li>
-          ))}
-        </ol>
-      </nav>
+    <article className="sr-page gutter mx-auto max-w-[1440px]">
+      <Crumbs items={trail} />
 
-      <header className="max-w-3xl">
-        <p className="text-red-500 text-xs tracking-[0.3em] uppercase font-semibold">Contact & Inquiries</p>
-        <h1 className="mt-3 text-4xl sm:text-6xl font-extrabold tracking-tight">
-          Start a conversation with {info.name}
-        </h1>
-        <p className="mt-5 text-lg text-zinc-300 leading-relaxed">
-          Have a web application, WhatsApp automation bot, Shopify storefront, or Gemini AI integration in mind? Send
-          your project details below or reach out directly via WhatsApp or email.
+      <header className="sr-reveal max-w-4xl">
+        <p className="sr-kicker">Contact &amp; Inquiries</p>
+        <h1 className="sr-page-title mt-4 text-bone">START A CONVERSATION</h1>
+        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-bone/80">
+          Tell {info.name} ({info.brand}) about your web app, WhatsApp bot, Shopify store or AI automation. Use the form, email or
+          WhatsApp — whichever is easiest. {info.availability}.
         </p>
       </header>
 
-      <div className="mt-12 grid lg:grid-cols-[1.35fr_0.85fr] gap-8 items-start">
-        <section aria-labelledby="contact-form-heading" className="glass p-6 sm:p-9">
-          <h2 id="contact-form-heading" className="text-2xl font-bold">
-            Project & General Inquiry Form
+      <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+        <section aria-labelledby="contact-form-heading" className="sr-card p-6 sm:p-8">
+          <h2 id="contact-form-heading" className="font-display text-3xl tracking-wide text-bone">
+            Send an inquiry
           </h2>
-          <p className="mt-2 mb-6 text-sm text-zinc-400">
-            Choose your preferred inquiry method below: automated relay (`proboy-contact.vercel.app`), Email Only (phone
-            optional), or WhatsApp Direct (email optional).
-          </p>
-          <ContactForm />
+          <div className="mt-6">
+            <ContactForm />
+          </div>
         </section>
 
-        <aside className="space-y-5" aria-label="Direct contact channels">
-          <div className="glass p-6 sm:p-7">
-            <h2 className="text-lg font-bold">Direct Contact Details</h2>
-            <dl className="mt-5 space-y-4 text-sm">
-              <div>
-                <dt className="text-zinc-400">Email</dt>
-                <dd className="mt-1">
-                  <a href={`mailto:${info.email}`} className="text-white hover:text-red-400 break-all font-medium">
-                    {info.email}
-                  </a>
-                </dd>
-              </div>
-              <div>
-                <dt className="text-zinc-400">Phone & WhatsApp</dt>
-                <dd className="mt-1">
+        <aside className="space-y-6">
+          <div className="sr-card p-6">
+            <h2 className={sideHeading}>Direct Contact Details</h2>
+            <ul className="mt-4 space-y-3 text-sm">
+              <li>
+                <a href={`mailto:${info.email}`} className="flex items-center gap-3 text-bone transition hover:text-crimson-2">
+                  <Icon name="mail" className="h-4 w-4 text-crimson-2" /> {info.email}
+                </a>
+              </li>
+              <li>
+                <a href={`tel:${info.phoneTel}`} className="flex items-center gap-3 text-bone transition hover:text-crimson-2">
+                  <Icon name="send" className="h-4 w-4 text-crimson-2" /> {info.phone}
+                </a>
+              </li>
+              <li>
+                <a href={info.whatsapp} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-bone transition hover:text-crimson-2">
+                  <Icon name="whatsapp" className="h-4 w-4 text-crimson-2" /> WhatsApp direct
+                </a>
+              </li>
+              <li className="flex items-center gap-3 text-mist">
+                <Icon name="pin" className="h-4 w-4 text-crimson-2" /> {info.location}
+              </li>
+            </ul>
+          </div>
+
+          <div className="sr-card p-6">
+            <h2 className={sideHeading}>Official profiles</h2>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {info.socials
+                .filter((social) => social.url)
+                .map((social) => (
                   <a
-                    href={info.whatsapp}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-white hover:text-red-400 font-medium"
+                    key={social.id}
+                    href={social.url}
+                    target={social.url.startsWith("http") ? "_blank" : undefined}
+                    rel={social.url.startsWith("http") ? "noopener noreferrer" : undefined}
+                    className="sr-chip transition hover:text-bone"
                   >
-                    {info.phone}
+                    {social.label}
                   </a>
-                </dd>
-              </div>
-              <div>
-                <dt className="text-zinc-400">Location</dt>
-                <dd className="mt-1 text-zinc-200">{info.location}</dd>
-              </div>
-              <div>
-                <dt className="text-zinc-400">GitHub</dt>
-                <dd className="mt-1">
-                  <a
-                    href={info.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-red-400 hover:text-red-300"
-                  >
-                    github.com/ProBoy315
-                  </a>
-                </dd>
-              </div>
-            </dl>
-            <div className="mt-6 pt-5 border-t border-white/10">
-              <p className="text-xs uppercase tracking-widest text-zinc-400 mb-3">Verified Profiles</p>
-              <Socials />
+                ))}
             </div>
           </div>
 
-          <div className="glass p-6 sm:p-7">
-            <h2 className="text-base font-semibold flex items-center gap-2">
-              <Icon name="whatsapp" className="w-4 h-4 text-emerald-400" />
-              Official WhatsApp Channel
-            </h2>
-            <p className="mt-2 text-sm text-zinc-400 leading-relaxed">
-              Follow release updates for ProBoy-MD, developer utilities, and new builds on the official channel.
+          <div className="sr-card p-6">
+            <h2 className={sideHeading}>Before you write</h2>
+            <p className="mt-3 text-sm leading-relaxed text-bone/75">
+              Sharing the goal, timeline and any existing site or repository helps a faster, more accurate reply. You can also review{" "}
+              <a href="/services" onClick={onLink} className="text-crimson-2 underline underline-offset-4">
+                services
+              </a>{" "}
+              and{" "}
+              <a href="/projects" onClick={onLink} className="text-crimson-2 underline underline-offset-4">
+                real projects
+              </a>{" "}
+              first.
             </p>
-            <a
-              href={info.whatsappChannel}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-red-400 hover:text-red-300"
-            >
-              Open WhatsApp Channel <Icon name="external" className="w-4 h-4" />
-            </a>
           </div>
         </aside>
       </div>
