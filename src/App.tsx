@@ -1,15 +1,13 @@
-import { lazy, Suspense, useEffect, useState, useSyncExternalStore, type ReactElement } from "react";
+import { useEffect, useState, useSyncExternalStore, type ReactElement } from "react";
 import { Analytics } from "@vercel/analytics/react";
-import { LiquidAmbient } from "./components/LiquidGlass";
-import { Header, Sidebar, Drawer, Footer, BackToTop, useActiveSection } from "./components/Layout";
 import { info } from "./lib/data";
 import { replayBrokenImageErrors } from "./lib/imageFallback";
 import { analyticsAllowed, getConsent, sendPageView, subscribeConsent } from "./lib/collector";
-import { getCachedConfig, isPreviewMode, useSiteConfig } from "./lib/siteConfig";
+import { isPreviewMode, useSiteConfig } from "./lib/siteConfig";
 import { AnnouncementPill, MaintenanceOverlay, PreviewBadge, PrivacyNotice, ScrollProgress } from "./components/SiteShell";
-
-const HOME_SECTION_IDS = ["home", "about", "services", "projects", "demos", "certificates", "qa", "contact"];
-const Intro = lazy(() => import("./components/Intro"));
+import { BackToTop, SeriesFooter, SeriesNavbar } from "./components/series/Shell";
+import { ProfileGate } from "./components/series/Gate";
+import { useGate } from "./components/series/profile";
 
 function OptionalAnalytics() {
   const [mounted, setMounted] = useState(false);
@@ -50,19 +48,7 @@ function OptionalAnalytics() {
 }
 
 export default function App({ path, page }: { path: string; page: ReactElement }) {
-  const [intro, setIntro] = useState(false);
-  const [menu, setMenu] = useState(false);
-  const activeSection = useActiveSection(path === "/" ? HOME_SECTION_IDS : []);
-
-  useEffect(() => {
-    if (path !== "/" || window.location.hash || getCachedConfig()?.features.intro === false ||
-      (!import.meta.env.DEV && document.getElementById("root")?.dataset.introAvailable !== "true")) return;
-    let active = true;
-    void import("./components/Intro").then(({ shouldShowIntro }) => {
-      if (active && shouldShowIntro()) setIntro(true);
-    }).catch(() => {});
-    return () => { active = false; };
-  }, [path]);
+  const gate = useGate();
 
   useEffect(() => {
     const sweep = () => replayBrokenImageErrors();
@@ -88,8 +74,8 @@ export default function App({ path, page }: { path: string; page: ReactElement }
       { threshold: 0.08 }
     );
     const observe = (node: Element) => {
-      if (node.matches(".reveal:not(.in)")) io.observe(node);
-      node.querySelectorAll(".reveal:not(.in)").forEach((element) => io.observe(element));
+      if (node.matches(".sr-reveal:not(.in), .reveal:not(.in)")) io.observe(node);
+      node.querySelectorAll(".sr-reveal:not(.in), .reveal:not(.in)").forEach((element) => io.observe(element));
     };
     const main = document.getElementById("main");
     if (main) observe(main);
@@ -105,7 +91,7 @@ export default function App({ path, page }: { path: string; page: ReactElement }
       changes.disconnect();
       io.disconnect();
     };
-  }, [path, intro]);
+  }, [path, gate]);
 
   const isAdmin = path === "/admin";
 
@@ -125,30 +111,28 @@ export default function App({ path, page }: { path: string; page: ReactElement }
   }
 
   return (
-    <div data-proboy-route={path} className="min-h-screen bg-[#07070a] text-white overflow-x-clip relative">
-      <LiquidAmbient />
-      {intro && <Suspense fallback={null}><Intro onDone={() => setIntro(false)} /></Suspense>}
-      <div inert={menu || intro || maintenance}>
+    <div data-proboy-route={path} className="min-h-screen bg-ink text-bone overflow-x-clip relative">
+      <div className="grain" aria-hidden />
+      <div inert={gate || maintenance}>
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] bg-red-600 px-4 py-2 rounded"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:rounded focus:bg-crimson focus:px-4 focus:py-2 focus:text-white"
         >
           Skip to content
         </a>
-        <Header currentPath={path} menuOpen={menu} setMenuOpen={setMenu} />
-        {path === "/" && <Sidebar active={activeSection} />}
+        <SeriesNavbar currentPath={path} />
         <main id="main" tabIndex={-1} className="relative z-10">
           {page}
         </main>
-        <Footer />
+        <SeriesFooter />
         <BackToTop />
       </div>
-      <Drawer open={menu} setOpen={setMenu} currentPath={path} />
       <ScrollProgress />
       <AnnouncementPill />
       <PrivacyNotice />
       <PreviewBadge />
       <MaintenanceOverlay path={path} />
+      {gate && <ProfileGate />}
       <OptionalAnalytics />
     </div>
   );
