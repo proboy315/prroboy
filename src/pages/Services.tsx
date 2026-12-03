@@ -6,7 +6,26 @@ import { sendEvent } from "../lib/collector";
 import { getService, info, projects, services } from "../lib/data";
 import { onLink } from "../lib/router";
 import { breadcrumbLd, faqLd, personLd, serviceLd, useSeo } from "../lib/seo";
+import { Crumbs } from "../components/series/primitives";
 import { NotFound } from "./Detail";
+
+const AUDIT_STEPS = [
+  ["1. Issue", "Reproduce the bug, 404 resource, bundle bloat, or crawl gap directly."],
+  ["2. Evidence", "Capture HTTP status, byte size, build chunk output, or stack trace."],
+  ["3. Impact", "Clarify what breaks for users, Core Web Vitals, or search indexing."],
+  ["4. Fix", "Apply minimal, clean source changes without breaking unrelated paths."],
+  ["5. Retest", "Re-run build, link crawler, and browser checks to verify resolution."],
+];
+
+const ENGAGEMENT_STEPS = [
+  ["01 · Scope & Requirements", "Define features, database schema, API contracts, and hosting target clearly before writing code."],
+  ["02 · Modular Build", "Develop clean, typed TypeScript components or Node.js modules with regular source updates."],
+  ["03 · Verification & QA", "Test forms, loading/empty/error states, responsive viewports, metadata, and real HTTP responses."],
+  ["04 · Deployment & Handoff", "Deploy to Vercel, Netlify, Render, or Shopify with .env.example and clear documentation."],
+];
+
+const sideHeading = "text-[11px] font-bold uppercase tracking-[0.28em] text-smoke";
+const sectionTitle = "mt-3 font-display text-[clamp(2.4rem,5vw,4rem)] leading-[0.9] text-bone";
 
 export function ServicesHub() {
   const trail: [string, string][] = [
@@ -21,85 +40,54 @@ export function ServicesHub() {
     title: `Development Services | Shahan Ali (PROBOY)`,
     description: `Full-Stack React & Node.js development, Frontend engineering, Shopify Liquid stores, Baileys WhatsApp bots, and Gemini AI automation by Shahan Ali.`,
     path: "/services",
-    jsonLd: [
-      breadcrumbLd(trail),
-      personLd(),
-      ...services.map(serviceLd),
-    ],
+    jsonLd: [breadcrumbLd(trail), personLd(), ...services.map(serviceLd)],
   });
 
   return (
-    <article className="max-w-[1160px] mx-auto px-5 lg:px-10 pt-32 lg:pt-40 pb-12">
-      <nav aria-label="Breadcrumb" className="text-sm text-zinc-400 mb-8">
-        <ol className="flex flex-wrap gap-2">
-          {trail.map(([name, path], i) => (
-            <li key={path} className="flex gap-2">
-              {i > 0 && <span aria-hidden="true">/</span>}
-              {i < trail.length - 1 ? (
-                <a href={path} onClick={onLink} className="hover:text-red-400">
-                  {name}
-                </a>
-              ) : (
-                <span aria-current="page" className="text-zinc-300">
-                  {name}
-                </span>
-              )}
-            </li>
-          ))}
-        </ol>
-      </nav>
+    <article className="sr-page gutter mx-auto max-w-[1440px]">
+      <Crumbs items={trail} />
 
-      <header className="max-w-3xl">
-        <p className="text-red-500 text-xs tracking-[0.3em] uppercase font-semibold">Services &amp; Capabilities</p>
-        <h1 className="mt-3 text-4xl sm:text-6xl font-extrabold tracking-tight">
-          Full-Stack, Frontend, Shopify, Bots &amp; AI Services
-        </h1>
-        <p className="mt-5 text-lg text-zinc-300 leading-relaxed">
-          {info.name} ({info.brand}) works from Burewala, Punjab, Pakistan across four primary commercial services —
-          React &amp; Node.js Full-Stack Development, Shopify Liquid, WhatsApp Bots, and Gemini AI Automation — backed
-          by dedicated Frontend UI Engineering.
+      <header className="sr-reveal max-w-4xl">
+        <p className="sr-kicker">Services &amp; Capabilities</p>
+        <h1 className="sr-page-title mt-4 text-bone">FULL-STACK, FRONTEND, SHOPIFY, BOTS &amp; AI</h1>
+        <p className="mt-5 max-w-3xl text-lg leading-relaxed text-bone/80">
+          {info.name} ({info.brand}) works from Burewala, Punjab, Pakistan across four primary commercial services — React &amp;
+          Node.js Full-Stack Development, Shopify Liquid, WhatsApp Bots, and Gemini AI Automation — backed by dedicated Frontend UI
+          Engineering.
         </p>
       </header>
 
-      <section aria-label="Primary commercial services" className="mt-12 grid md:grid-cols-2 gap-6">
+      <section aria-label="Primary commercial services" className="mt-12 grid gap-6 md:grid-cols-2">
         {primaryServices.map((svc) => (
-          <article key={svc.slug} className="glass card3d p-7 sm:p-8 flex flex-col justify-between">
+          <article key={svc.slug} className="sr-card flex flex-col justify-between p-6 sm:p-8">
             <div>
-              <div className="flex items-center justify-between gap-4">
-                <span className="w-12 h-12 rounded-xl bg-red-600/15 text-red-400 grid place-items-center">
-                  <Icon name={svc.icon} className="w-6 h-6" />
+              <div className="flex items-center gap-3">
+                <span className="grid h-11 w-11 place-items-center rounded-lg bg-white/[0.06] text-crimson-2">
+                  <Icon name={svc.icon} className="h-5 w-5" />
                 </span>
-                <span className="text-xs text-zinc-400">{svc.technologies.slice(0, 3).join(" · ")}</span>
+                <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-smoke">{svc.technologies.slice(0, 3).join(" · ")}</span>
               </div>
-              <h2 className="mt-5 text-2xl font-bold">
-                <a href={`/services/${svc.slug}`} onClick={onLink} className="hover:text-red-400 transition">
+              <h2 className="mt-5 font-display text-3xl leading-[0.92] tracking-wide text-bone sm:text-4xl">
+                <a href={`/services/${svc.slug}`} onClick={onLink} className="transition hover:text-crimson-2">
                   {svc.title}
                 </a>
               </h2>
-              <p className="mt-3 text-zinc-300 leading-relaxed">{svc.tagline}</p>
-              <ul className="mt-5 space-y-2 text-sm text-zinc-400">
+              <p className="mt-3 text-sm leading-relaxed text-bone/75">{svc.tagline}</p>
+              <ul className="mt-5 space-y-2">
                 {svc.deliverables.slice(0, 3).map((item) => (
-                  <li key={item} className="flex gap-2.5">
-                    <span className="mt-2 w-1.5 h-1.5 rounded-full bg-red-500 shrink-0" />
+                  <li key={item} className="flex gap-3 text-sm leading-relaxed text-bone/80">
+                    <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-crimson-2" />
                     <span>{item}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="mt-7 pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
-              <a
-                href={`/services/${svc.slug}`}
-                onClick={onLink}
-                className="inline-flex items-center gap-2 text-sm font-semibold text-red-400 hover:text-red-300"
-              >
-                Deliverables &amp; Proof <Icon name="arrow" className="w-4 h-4" />
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a href={`/services/${svc.slug}`} onClick={onLink} className="sr-btn">
+                Deliverables &amp; Proof
               </a>
-              <a
-                href={`/contact?service=${svc.slug}`}
-                onClick={onLink}
-                className="text-xs px-4 py-2 rounded-full border border-white/20 hover:bg-white hover:text-black transition"
-              >
+              <a href={`/contact?service=${svc.slug}`} onClick={onLink} className="sr-btn-ghost">
                 Request quote
               </a>
             </div>
@@ -108,103 +96,67 @@ export function ServicesHub() {
       </section>
 
       {secondaryService && (
-        <section aria-label="Secondary positioning service" className="mt-8 glass p-7 sm:p-8 flex flex-wrap items-center justify-between gap-6">
-          <div className="max-w-2xl">
-            <p className="text-red-500 text-xs tracking-[0.25em] uppercase font-semibold">
-              Secondary Positioning · Dedicated UI Offer
-            </p>
-            <h2 className="mt-2 text-2xl sm:text-3xl font-bold">{secondaryService.title}</h2>
-            <p className="mt-3 text-sm text-zinc-300 leading-relaxed">{secondaryService.summary}</p>
+        <section aria-label="Secondary positioning service" className="sr-card mt-6 grid gap-6 p-6 sm:p-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:items-center">
+          <div>
+            <p className="sr-kicker">Secondary Positioning · Dedicated UI Offer</p>
+            <h2 className="mt-3 font-display text-3xl leading-[0.92] tracking-wide text-bone sm:text-4xl">{secondaryService.title}</h2>
+            <p className="mt-3 text-sm leading-relaxed text-bone/75">{secondaryService.summary}</p>
           </div>
-          <div className="flex flex-wrap gap-3">
-            <a
-              href={`/services/${secondaryService.slug}`}
-              onClick={onLink}
-              className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold bg-red-600 hover:bg-red-500 text-white transition"
-            >
-              Inspect Frontend Proof <Icon name="arrow" className="w-4 h-4" />
+          <div className="flex flex-wrap gap-3 lg:justify-end">
+            <a href={`/services/${secondaryService.slug}`} onClick={onLink} className="sr-btn">
+              Inspect Frontend Proof
             </a>
-            <a
-              href="/demos/pulse-dashboard"
-              onClick={onLink}
-              className="inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm border border-white/20 hover:border-white/50 text-zinc-200 transition"
-            >
+            <a href="/demos/pulse-dashboard" onClick={onLink} className="sr-btn-ghost">
               Pulse Demo
             </a>
           </div>
         </section>
       )}
 
-      {/* Technical Auditing & Diagnostic Process (Category 24) */}
-      <section aria-labelledby="audit-process-heading" className="mt-12 glass p-7 sm:p-9">
-        <p className="text-red-500 text-xs tracking-[0.28em] uppercase font-semibold">
-          Technical Auditing &amp; Maintenance
-        </p>
-        <h2 id="audit-process-heading" className="mt-2 text-2xl sm:text-3xl font-bold">
+      <section className="mt-20" aria-labelledby="audit-process-heading">
+        <p className="sr-kicker">Technical Auditing &amp; Maintenance</p>
+        <h2 id="audit-process-heading" className={sectionTitle}>
           Diagnostic workflow: Issue → Evidence → Impact → Fix → Retest
         </h2>
-        <p className="mt-3 text-sm text-zinc-300 max-w-3xl leading-relaxed">
-          Every website audit, bug diagnosis, or performance cleanup follows a verifiable five-stage loop rather than
-          guesswork. See how this exact process was executed on{" "}
-          <a href="/blog/proboy-technical-seo-performance-audit" onClick={onLink} className="text-red-400 underline">
+        <p className="mt-4 max-w-3xl text-[15px] leading-relaxed text-bone/75">
+          Every website audit, bug diagnosis, or performance cleanup follows a verifiable five-stage loop rather than guesswork. See
+          how this exact process was executed on{" "}
+          <a href="/blog/proboy-technical-seo-performance-audit" onClick={onLink} className="text-crimson-2 underline underline-offset-4">
             this portfolio&apos;s SEO &amp; performance audit
           </a>
           .
         </p>
-        <ol className="mt-6 grid sm:grid-cols-2 lg:grid-cols-5 gap-4 text-xs">
-          {[
-            ["1. Issue", "Reproduce the bug, 404 resource, bundle bloat, or crawl gap directly."],
-            ["2. Evidence", "Capture HTTP status, byte size, build chunk output, or stack trace."],
-            ["3. Impact", "Clarify what breaks for users, Core Web Vitals, or search indexing."],
-            ["4. Fix", "Apply minimal, clean source changes without breaking unrelated paths."],
-            ["5. Retest", "Re-run build, link crawler, and browser checks to verify resolution."],
-          ].map(([stepTitle, stepDesc]) => (
-            <li key={stepTitle} className="rounded-xl bg-white/[0.02] border border-white/10 p-4">
-              <h3 className="font-semibold text-white text-sm">{stepTitle}</h3>
-              <p className="mt-1.5 text-zinc-400 leading-relaxed">{stepDesc}</p>
+        <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          {AUDIT_STEPS.map(([stepTitle, stepDesc]) => (
+            <li key={stepTitle} className="sr-card p-5">
+              <h3 className="font-display text-2xl tracking-wide text-bone">{stepTitle}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-bone/75">{stepDesc}</p>
             </li>
           ))}
         </ol>
       </section>
 
-      <section aria-labelledby="engagement-heading" className="mt-12 glass p-7 sm:p-9">
-        <p className="text-red-500 text-xs tracking-[0.28em] uppercase font-semibold">Engagement Workflow</p>
-        <h2 id="engagement-heading" className="mt-2 text-2xl sm:text-3xl font-bold">
+      <section className="mt-20" aria-labelledby="engagement-heading">
+        <p className="sr-kicker">Engagement Workflow</p>
+        <h2 id="engagement-heading" className={sectionTitle}>
           How a project moves from brief to deployment
         </h2>
-        <ol className="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-5 text-sm">
-          {[
-            ["01 · Scope & Requirements", "Define features, database schema, API contracts, and hosting target clearly before writing code."],
-            ["02 · Modular Build", "Develop clean, typed TypeScript components or Node.js modules with regular source updates."],
-            ["03 · Verification & QA", "Test forms, loading/empty/error states, responsive viewports, metadata, and real HTTP responses."],
-            ["04 · Deployment & Handoff", "Deploy to Vercel, Netlify, Render, or Shopify with .env.example and clear documentation."],
-          ].map(([stepTitle, stepDesc]) => (
-            <li key={stepTitle} className="rounded-xl bg-white/[0.02] border border-white/10 p-5">
-              <h3 className="font-semibold text-white">{stepTitle}</h3>
-              <p className="mt-2 text-zinc-400 leading-relaxed">{stepDesc}</p>
+        <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {ENGAGEMENT_STEPS.map(([stepTitle, stepDesc]) => (
+            <li key={stepTitle} className="sr-card p-5">
+              <h3 className="font-display text-2xl tracking-wide text-bone">{stepTitle}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-bone/75">{stepDesc}</p>
             </li>
           ))}
         </ol>
         <div className="mt-8 flex flex-wrap gap-3">
-          <a
-            href="/contact"
-            onClick={onLink}
-            className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold bg-red-600 hover:bg-red-500 text-white transition"
-          >
-            Discuss your project <Icon name="arrow" className="w-4 h-4" />
+          <a href="/contact" onClick={onLink} className="sr-btn">
+            Discuss your project
           </a>
-          <a
-            href="/projects"
-            onClick={onLink}
-            className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium border border-white/25 hover:bg-white hover:text-black transition"
-          >
+          <a href="/projects" onClick={onLink} className="sr-btn-ghost">
             Inspect real projects
           </a>
-          <a
-            href="/press"
-            onClick={onLink}
-            className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium border border-white/25 hover:bg-white hover:text-black transition"
-          >
+          <a href="/press" onClick={onLink} className="sr-btn-ghost">
             Press kit &amp; verified facts
           </a>
         </div>
@@ -218,144 +170,120 @@ export function ServiceDetailPage({ slug }: { slug: string }) {
   const trail: [string, string][] = [
     ["Home", "/"],
     ["Services", "/services"],
-    [svc?.title || "Service", `/services/${slug}`],
+    [svc?.shortTitle || "Service", `/services/${slug}`],
   ];
+  const related = svc ? projects.filter((p) => svc.relatedProjectSlugs.includes(p.slug)) : [];
+  const evidence = svc ? serviceEvidence[svc.slug] : undefined;
 
   useEffect(() => {
     if (svc) void sendEvent("service_view", `/services/${svc.slug}`);
   }, [svc?.slug]);
 
   useSeo({
-    title: svc ? `${svc.title} | Shahan Ali (PROBOY)` : `Service Not Found — ${info.brand}`,
-    description: svc?.summary || "Requested service page could not be found.",
+    title: svc ? `${svc.title} | Shahan Ali (PROBOY)` : `Service not found — ${info.brand}`,
+    description: svc?.summary || "The requested service page could not be found.",
     path: `/services/${slug}`,
     noindex: !svc,
-    jsonLd: svc
-      ? [
-          breadcrumbLd(trail),
-          serviceLd(svc),
-          ...(svc.faqs?.length ? [faqLd(svc.faqs)] : []),
-        ]
-      : [],
+    jsonLd: svc ? [breadcrumbLd(trail), serviceLd(svc), ...(svc.faqs?.length ? [faqLd(svc.faqs)] : [])] : [],
   });
 
   if (!svc) return <NotFound />;
 
-  const related = projects.filter((p) => svc.relatedProjectSlugs.includes(p.slug));
-  const evidence = serviceEvidence[svc.slug];
-
   return (
-    <article className="max-w-[1160px] mx-auto px-5 lg:px-10 pt-32 lg:pt-40 pb-12">
-      <nav aria-label="Breadcrumb" className="text-sm text-zinc-400 mb-8">
-        <ol className="flex flex-wrap gap-2">
-          {trail.map(([name, path], i) => (
-            <li key={path} className="flex gap-2">
-              {i > 0 && <span aria-hidden="true">/</span>}
-              {i < trail.length - 1 ? (
-                <a href={path} onClick={onLink} className="hover:text-red-400">
-                  {name}
-                </a>
-              ) : (
-                <span aria-current="page" className="text-zinc-300">
-                  {name}
-                </span>
-              )}
-            </li>
-          ))}
-        </ol>
-      </nav>
+    <article className="sr-page gutter mx-auto max-w-[1440px]">
+      <Crumbs items={trail} />
 
-      <header className="max-w-3xl">
-        <p className="text-red-500 text-xs tracking-[0.3em] uppercase font-semibold">
-          {svc.tier === "secondary" ? "Secondary Service · Frontend Positioning" : "Commercial Service"} · {info.brand}
-        </p>
-        <h1 className="mt-3 text-4xl sm:text-6xl font-extrabold tracking-tight">{svc.title}</h1>
-        <p className="mt-5 text-xl text-zinc-200 leading-relaxed">{svc.summary}</p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <a
-            href={`/contact?service=${svc.slug}`}
-            onClick={onLink}
-            className="inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold bg-red-600 hover:bg-red-500 text-white transition"
-          >
-            Inquire about {svc.shortTitle} <Icon name="arrow" className="w-4 h-4" />
+      <header className="max-w-4xl">
+        <p className="sr-kicker">{svc.shortTitle}</p>
+        <h1 className="sr-page-title mt-4 text-bone">{svc.title}</h1>
+        <p className="mt-5 max-w-3xl text-lg leading-relaxed text-bone/80">{svc.tagline}</p>
+        <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-mist">{svc.summary}</p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <a href={`/contact?service=${svc.slug}`} onClick={onLink} className="sr-btn">
+            Request a quote
           </a>
-          <a
-            href="/services"
-            onClick={onLink}
-            className="inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-medium border border-white/25 hover:bg-white hover:text-black transition"
-          >
-            All Services
+          <a href="/services" onClick={onLink} className="sr-btn-ghost">
+            All services
           </a>
         </div>
       </header>
 
-      <div className="mt-12 grid lg:grid-cols-[1.55fr_0.85fr] gap-8 items-start">
-        <div className="min-w-0 space-y-8">
+      <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+        <div>
           {evidence && (
-            <section className="border-y border-white/15 py-6" aria-labelledby="service-evidence-title">
-              <h2 id="service-evidence-title" className="text-xl font-bold">See the work</h2>
-              <p className="mt-2 text-zinc-300 leading-relaxed">{evidence.note}</p>
-              <a href={evidence.href} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-red-400 hover:text-red-300" data-service-proof>
-                {evidence.title} <Icon name="arrow" className="w-4 h-4" />
+            <section aria-labelledby="service-evidence-title" className="sr-card mb-10 p-6">
+              <h2 id="service-evidence-title" className={sideHeading}>
+                See the work
+              </h2>
+              <a
+                href={evidence.href}
+                onClick={evidence.href.startsWith("http") ? undefined : onLink}
+                target={evidence.href.startsWith("http") ? "_blank" : undefined}
+                rel={evidence.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                className="mt-3 block font-display text-3xl tracking-wide text-bone transition hover:text-crimson-2"
+              >
+                {evidence.title}
               </a>
+              <p className="mt-2 text-sm leading-relaxed text-bone/75">{evidence.note}</p>
             </section>
           )}
-          <section className="glass p-7 sm:p-8 space-y-4">
-            <h2 className="text-2xl font-bold">Problem Solved &amp; Technical Approach</h2>
-            {svc.overview.map((para) => (
-              <p key={para} className="text-zinc-300 leading-relaxed">
-                {para}
-              </p>
+
+          <section className="sr-prose" aria-labelledby="approach-title">
+            <h2 id="approach-title">Problem Solved &amp; Technical Approach</h2>
+            {svc.overview.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
             ))}
           </section>
 
-          <div className="grid sm:grid-cols-2 gap-6">
-            <section className="glass p-6 sm:p-7">
-              <h2 className="text-xl font-bold">What is Included</h2>
-              <ul className="mt-4 space-y-3 text-sm text-zinc-300">
-                {svc.deliverables.map((item) => (
-                  <li key={item} className="flex gap-2.5">
-                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
-                    <span>{item}</span>
+          <section className="mt-10" aria-labelledby="included-title">
+            <h2 id="included-title" className="font-display text-[clamp(2rem,4vw,3rem)] leading-[0.95] text-bone">
+              What is Included
+            </h2>
+            <ul className="mt-5 space-y-2.5">
+              {svc.deliverables.map((item) => (
+                <li key={item} className="flex gap-3 text-sm leading-relaxed text-bone/80">
+                  <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-crimson-2" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          {svc.outOfScope && svc.outOfScope.length > 0 && (
+            <section className="mt-10" aria-labelledby="scope-title">
+              <h2 id="scope-title" className="font-display text-[clamp(2rem,4vw,3rem)] leading-[0.95] text-bone">
+                Outside Service Scope
+              </h2>
+              <ul className="mt-5 space-y-2.5">
+                {svc.outOfScope.map((item) => (
+                  <li key={item} className="flex gap-3 text-sm leading-relaxed text-bone/80">
+                    <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-smoke" />
+                    {item}
                   </li>
                 ))}
               </ul>
             </section>
+          )}
 
-            {svc.outOfScope && svc.outOfScope.length > 0 && (
-              <section className="glass p-6 sm:p-7">
-                <h2 className="text-xl font-bold">Outside Service Scope</h2>
-                <ul className="mt-4 space-y-3 text-sm text-zinc-400">
-                  {svc.outOfScope.map((item) => (
-                    <li key={item} className="flex gap-2.5">
-                      <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-zinc-500 shrink-0" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
+          <div className="mt-10">
+            <ServiceProofBlock slug={svc.slug} />
           </div>
 
-          <ServiceProofBlock slug={svc.slug} />
-
           {related.length > 0 && (
-            <section className="glass p-7 sm:p-8">
-              <h2 className="text-xl font-bold">Related Project Proof</h2>
-              <ul className="mt-4 space-y-3">
+            <section className="mt-10" aria-labelledby="related-title">
+              <h2 id="related-title" className="font-display text-[clamp(2rem,4vw,3rem)] leading-[0.95] text-bone">
+                Related Project Proof
+              </h2>
+              <ul className="mt-5 grid gap-4 sm:grid-cols-2">
                 {related.map((p) => (
-                  <li key={p.slug} className="rounded-xl border border-white/10 p-4 flex flex-wrap items-center justify-between gap-3">
-                    <div>
-                      <h3 className="font-semibold text-white">{p.title}</h3>
-                      <p className="text-xs text-zinc-400 mt-1">{p.summary}</p>
-                    </div>
-                    <a
-                      href={`/projects/${p.slug}`}
-                      onClick={onLink}
-                      className="text-sm text-red-400 hover:text-red-300 font-medium shrink-0"
-                    >
-                      View {p.title}
-                    </a>
+                  <li key={p.slug} className="sr-card p-5">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-crimson-2">{p.category}</p>
+                    <h3 className="mt-2 font-display text-2xl tracking-wide text-bone">
+                      <a href={`/projects/${p.slug}`} onClick={onLink} className="transition hover:text-crimson-2">
+                        {p.title}
+                      </a>
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-bone/75">{p.summary}</p>
                   </li>
                 ))}
               </ul>
@@ -363,17 +291,21 @@ export function ServiceDetailPage({ slug }: { slug: string }) {
           )}
 
           {svc.faqs && svc.faqs.length > 0 && (
-            <section className="glass p-7 sm:p-8 space-y-5">
-              <div>
-                <p className="text-red-500 text-xs tracking-[0.25em] uppercase font-semibold">Buyer FAQs</p>
-                <h2 className="mt-1.5 text-2xl font-bold">Common Questions</h2>
-              </div>
-              <div className="divide-y divide-white/10">
+            <section className="mt-10" aria-labelledby="faq-title">
+              <h2 id="faq-title" className="font-display text-[clamp(2rem,4vw,3rem)] leading-[0.95] text-bone">
+                Common Questions
+              </h2>
+              <div className="mt-5 divide-y divide-white/10 border-y border-white/10">
                 {svc.faqs.map((faq) => (
-                  <article key={faq.q} className="py-4 first:pt-0 last:pb-0">
-                    <h3 className="font-semibold text-white">{faq.q}</h3>
-                    <p className="mt-2 text-sm text-zinc-300 leading-relaxed">{faq.a}</p>
-                  </article>
+                  <details key={faq.q} className="group py-4">
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4">
+                      <h3 className="text-base font-semibold text-bone">{faq.q}</h3>
+                      <span aria-hidden="true" className="text-lg text-bone transition group-open:rotate-45 group-open:text-crimson-2">
+                        +
+                      </span>
+                    </summary>
+                    <p className="mt-3 text-sm leading-relaxed text-bone/75">{faq.a}</p>
+                  </details>
                 ))}
               </div>
             </section>
@@ -381,48 +313,33 @@ export function ServiceDetailPage({ slug }: { slug: string }) {
         </div>
 
         <aside className="space-y-6">
-          <div className="glass p-6 sm:p-7">
-            <h2 className="text-xs uppercase tracking-widest text-zinc-400">Core Technologies</h2>
-            <ul className="mt-4 flex flex-wrap gap-2">
+          <div className="sr-card p-6">
+            <h2 className={sideHeading}>Core Technologies</h2>
+            <ul className="mt-4 flex flex-wrap gap-1.5">
               {svc.technologies.map((tech) => (
-                <li
-                  key={tech}
-                  className="text-xs px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-zinc-200"
-                >
+                <li key={tech} className="sr-chip">
                   {tech}
                 </li>
               ))}
             </ul>
           </div>
-
-          <div className="glass p-6 sm:p-7">
-            <h2 className="text-xs uppercase tracking-widest text-zinc-400">Who Should Hire Me</h2>
-            <p className="mt-3 text-sm text-zinc-300 leading-relaxed">{svc.idealFor}</p>
-            <a
-              href={`/contact?service=${svc.slug}`}
-              onClick={onLink}
-              className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-red-400 hover:text-red-300"
-            >
-              Start a project inquiry <Icon name="arrow" className="w-4 h-4" />
-            </a>
+          <div className="sr-card p-6">
+            <h2 className={sideHeading}>Who Should Hire Me</h2>
+            <p className="mt-3 text-sm leading-relaxed text-bone/75">{svc.idealFor}</p>
           </div>
-
-          <div className="glass p-6 sm:p-7 text-xs space-y-2.5">
-            <h2 className="text-xs uppercase tracking-widest text-zinc-400">Related Links</h2>
-            <a href="/projects" onClick={onLink} className="block text-zinc-300 hover:text-red-400">
-              → Real Software Projects
-            </a>
-            <a href="/demos" onClick={onLink} className="block text-zinc-300 hover:text-red-400">
-              → 24 Interactive UI Demos
-            </a>
-            <a href="/blog/proboy-technical-seo-performance-audit" onClick={onLink} className="block text-zinc-300 hover:text-red-400">
-              → Technical SEO &amp; Performance Audit
-            </a>
-            {svc.slug === "full-stack-web-development" && (
-              <a href="/services/frontend-development" onClick={onLink} className="block text-zinc-300 hover:text-red-400">
-                → Secondary Service: Frontend Engineering
+          <div className="sr-card p-6">
+            <h2 className={sideHeading}>Related Links</h2>
+            <div className="mt-4 flex flex-col gap-2.5">
+              <a href="/services" onClick={onLink} className="sr-btn-ghost justify-start">
+                ← All services
               </a>
-            )}
+              <a href="/projects" onClick={onLink} className="sr-btn-ghost justify-start">
+                Real projects
+              </a>
+              <a href={`/contact?service=${svc.slug}`} onClick={onLink} className="sr-btn">
+                Request a quote
+              </a>
+            </div>
           </div>
         </aside>
       </div>
