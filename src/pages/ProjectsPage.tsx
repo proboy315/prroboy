@@ -1,9 +1,9 @@
 import { useMemo, useState } from "react";
 import Icon from "../components/Icon";
-import { Img } from "../components/Layout";
 import { demos, info, projects, site } from "../lib/data";
 import { onLink } from "../lib/router";
 import { breadcrumbLd, personLd, useSeo } from "../lib/seo";
+import { Crumbs, EpisodeCard, Rail } from "../components/series/primitives";
 
 export default function ProjectsPage() {
   const [cat, setCat] = useState("All");
@@ -41,67 +41,57 @@ export default function ProjectsPage() {
   });
 
   return (
-    <article className="max-w-[1160px] mx-auto px-5 lg:px-10 pt-32 lg:pt-40 pb-12">
-      <nav aria-label="Breadcrumb" className="text-sm text-zinc-400 mb-8">
-        <ol className="flex flex-wrap gap-2">
-          {trail.map(([name, path], i) => (
-            <li key={path} className="flex gap-2">
-              {i > 0 && <span aria-hidden="true">/</span>}
-              {i < trail.length - 1 ? (
-                <a href={path} onClick={onLink} className="hover:text-red-400">
-                  {name}
-                </a>
-              ) : (
-                <span aria-current="page" className="text-zinc-300">
-                  {name}
-                </span>
-              )}
-            </li>
-          ))}
-        </ol>
-      </nav>
+    <article className="sr-page gutter mx-auto max-w-[1440px]">
+      <Crumbs items={trail} />
 
-      <header className="max-w-3xl">
-        <p className="text-red-500 text-xs tracking-[0.3em] uppercase font-semibold">Portfolio &amp; Engineering</p>
-        <h1 className="mt-3 text-4xl sm:text-6xl font-extrabold tracking-tight">
-          Real projects built by {info.name}
-        </h1>
-        <p className="mt-5 text-lg text-zinc-300 leading-relaxed">
+      <header className="sr-reveal max-w-4xl">
+        <p className="sr-kicker">Portfolio &amp; Engineering</p>
+        <h1 className="sr-page-title mt-4 text-bone">REAL PROJECTS BY {info.name.toUpperCase()}</h1>
+        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-bone/80">
           Source and project notes by {info.name} ({info.brand}), covering this portfolio, ProBoy-MD and browser utilities.
           Demonstrations with sample data are listed separately.
         </p>
       </header>
 
-      <section id="portfolio-architecture" className="mt-12 scroll-mt-8 border-y border-white/15 py-8" aria-labelledby="portfolio-architecture-title">
-        <p className="text-xs uppercase tracking-widest text-red-400">Full-stack case study</p>
-        <h2 id="portfolio-architecture-title" className="mt-2 text-2xl font-bold">How this portfolio is built</h2>
-        <p className="mt-3 max-w-3xl text-zinc-300 leading-relaxed">
-          Vite prerenders route-specific React HTML, then the browser loads the matching interactive module. A separate Node.js API
-          serves the public look and feature settings. Authenticated owner endpoints manage configuration drafts and publishing;
-          Redis REST stores versioned configuration, expiring sessions, and aggregate reporting data when configured.
-        </p>
-        <p className="mt-3 max-w-3xl text-zinc-400 leading-relaxed">
-          The public read endpoint returns safe defaults if storage isn't configured. The repository includes hosting config,
-          environment documentation and tests for handover. It does not demonstrate a MySQL or Firestore production deployment.
-        </p>
-        <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium">
-          <a className="text-red-400 underline" href="https://github.com/proboy315/prroboy" target="_blank" rel="noopener noreferrer">Portfolio source on GitHub</a>
-          <a className="text-zinc-200 underline" href="/blog/proboy-technical-seo-performance-audit">Technical audit</a>
-          <a className="text-red-400 underline" href="/contact?service=full-stack-web-development" data-proof-contact>Discuss a full-stack build</a>
+      <section id="portfolio-architecture" className="sr-card mt-12 scroll-mt-28 p-6 sm:p-8" aria-labelledby="portfolio-architecture-title">
+        <p className="sr-kicker">Full-stack case study</p>
+        <h2 id="portfolio-architecture-title" className="mt-3 font-display text-[clamp(2.2rem,4.6vw,3.6rem)] leading-[0.92] text-bone">
+          How this portfolio is built
+        </h2>
+        <div className="sr-prose mt-4 max-w-3xl">
+          <p>
+            Vite builds a single-page React application, and the browser loads the matching route module for each page. A separate
+            Node.js API serves the public look and feature settings. Authenticated owner endpoints manage configuration drafts and
+            publishing; Redis REST stores versioned configuration, expiring sessions, and aggregate reporting data when configured.
+          </p>
+          <p>
+            The public read endpoint returns safe defaults if storage isn&apos;t configured. The repository includes hosting config,
+            environment documentation and tests for handover. It does not demonstrate a MySQL or Firestore production deployment.
+          </p>
+        </div>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <a href="https://github.com/proboy315/prroboy" target="_blank" rel="noopener noreferrer" className="sr-btn-ghost">
+            <Icon name="github" className="h-4 w-4" /> Portfolio source on GitHub
+          </a>
+          <a href="/blog/proboy-technical-seo-performance-audit" onClick={onLink} className="sr-btn-ghost">
+            Technical audit
+          </a>
+          <a href="/contact?service=full-stack-web-development" onClick={onLink} data-proof-contact className="sr-btn">
+            Discuss a full-stack build
+          </a>
         </div>
       </section>
 
-      {/* Category Filter */}
       {categories.length > 2 && (
-        <div role="group" aria-label="Filter projects by category" className="mt-10 flex flex-wrap gap-2">
+        <div role="group" aria-label="Filter projects by category" className="mt-12 flex flex-wrap gap-2">
           {categories.map((c) => (
             <button
               key={c}
               type="button"
               onClick={() => setCat(c)}
               aria-pressed={cat === c}
-              className={`px-4 py-2 rounded-full text-sm border transition ${
-                cat === c ? "bg-red-600 border-red-600 text-white" : "border-white/15 text-zinc-300 hover:border-white/40"
+              className={`rounded-full border px-4 py-2 text-sm transition ${
+                cat === c ? "border-crimson bg-crimson text-white" : "border-white/15 text-mist hover:border-bone hover:text-bone"
               }`}
             >
               {c}
@@ -110,56 +100,48 @@ export default function ProjectsPage() {
         </div>
       )}
 
-      {/* Real Projects Grid */}
-      <ul className="mt-8 grid md:grid-cols-2 gap-6">
+      <ul className="mt-8 grid gap-6 md:grid-cols-2">
         {filtered.map((p) => (
-          <li key={p.slug} className="glass card3d overflow-hidden flex flex-col">
-            <Img src={p.image} alt={`${p.title} preview`} label={p.title} className="w-full aspect-[16/9]" />
-            <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
-              <div>
-                <div className="flex items-center justify-between gap-2 text-xs">
-                  <span className="text-red-400 font-semibold uppercase tracking-wider">{p.category}</span>
-                  {p.year && <span className="text-zinc-400">{p.year}</span>}
-                </div>
-                <h2 className="mt-2 text-2xl font-bold">
-                  <a href={`/projects/${p.slug}`} onClick={onLink} className="hover:text-red-400 transition">
-                    {p.title}
-                  </a>
-                </h2>
-                <p className="mt-3 text-sm text-zinc-300 leading-relaxed">{p.summary}</p>
-                <ul className="mt-4 flex flex-wrap gap-2">
-                  {p.technologies.map((tech) => (
-                    <li
-                      key={tech}
-                      className="text-xs px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-zinc-300"
-                    >
-                      {tech}
-                    </li>
-                  ))}
-                </ul>
+          <li key={p.slug} className="group overflow-hidden rounded-2xl bg-ink-2 ring-1 ring-white/10 transition hover:ring-crimson-2/60">
+            <a href={`/projects/${p.slug}`} onClick={onLink} className="block aspect-[16/9] overflow-hidden">
+              <img
+                src={p.image}
+                alt={`${p.title} preview`}
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+            </a>
+            <div className="p-6">
+              <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.24em]">
+                <span className="text-crimson-2">{p.category}</span>
+                {p.year && <span className="text-smoke">· {p.year}</span>}
               </div>
-
-              <div className="mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center gap-4 text-sm">
-                <a
-                  href={`/projects/${p.slug}`}
-                  onClick={onLink}
-                  className="inline-flex items-center gap-1.5 font-semibold text-red-400 hover:text-red-300"
-                >
-                  Project details <Icon name="arrow" className="w-4 h-4" />
+              <h2 className="mt-2 font-display text-3xl tracking-wide text-bone sm:text-4xl">
+                <a href={`/projects/${p.slug}`} onClick={onLink} className="transition hover:text-crimson-2">
+                  {p.title}
+                </a>
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-bone/75">{p.summary}</p>
+              <ul className="mt-4 flex flex-wrap gap-1.5">
+                {p.technologies.map((tech) => (
+                  <li key={tech} className="sr-chip">
+                    {tech}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a href={`/projects/${p.slug}`} onClick={onLink} className="sr-btn">
+                  Project details
                 </a>
                 {p.docs && (
-                  <a href={p.docs} onClick={onLink} className="text-zinc-300 hover:text-white">
+                  <a href={p.docs} onClick={onLink} className="sr-btn-ghost">
                     Command docs
                   </a>
                 )}
                 {p.repo && (
-                  <a
-                    href={p.repo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-zinc-300 hover:text-white"
-                  >
-                    <Icon name="github" className="w-4 h-4" /> GitHub
+                  <a href={p.repo} target="_blank" rel="noopener noreferrer" className="sr-btn-ghost">
+                    <Icon name="github" className="h-4 w-4" /> GitHub
                   </a>
                 )}
               </div>
@@ -168,80 +150,66 @@ export default function ProjectsPage() {
         ))}
       </ul>
 
-      {/* Interactive Browser Demos (Preserved & Expanded) */}
-      <section aria-labelledby="verification-heading" className="mt-16 glass p-7 sm:p-9">
-        <h2 id="verification-heading" className="text-xl font-bold">How to verify this work</h2>
-        <p className="mt-2 text-sm text-zinc-400 leading-relaxed">
-          Every project below links to its own source or a working route. For third-party coverage, verified brand facts
-          and approved bios, use the press kit and the mentions register.
+      <section className="mt-20" aria-labelledby="verification-heading">
+        <h2 id="verification-heading" className="font-display text-[clamp(2.2rem,4.6vw,3.6rem)] leading-[0.92] text-bone">
+          How to verify this work
+        </h2>
+        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-bone/75">
+          Every project below links to its own source or a working route. For third-party coverage, verified brand facts and approved
+          bios, use the press kit and the mentions register.
         </p>
-        <div className="mt-5 flex flex-wrap gap-3 text-sm">
-          <a href="/press" onClick={onLink} className="rounded-full px-5 py-2.5 bg-white/5 border border-white/15 hover:border-red-500 text-zinc-200 transition">
+        <div className="mt-6 flex flex-wrap gap-3">
+          <a href="/press" onClick={onLink} className="sr-btn-ghost">
             Press kit and verified facts
           </a>
-          <a href="/mentions" onClick={onLink} className="rounded-full px-5 py-2.5 bg-white/5 border border-white/15 hover:border-red-500 text-zinc-200 transition">
+          <a href="/mentions" onClick={onLink} className="sr-btn-ghost">
             Mentions and publications
           </a>
-          <a href="/blog" onClick={onLink} className="rounded-full px-5 py-2.5 bg-white/5 border border-white/15 hover:border-red-500 text-zinc-200 transition">
+          <a href="/blog" onClick={onLink} className="sr-btn-ghost">
             Engineering notes
           </a>
         </div>
       </section>
 
-      <section id="demos" aria-labelledby="demos-heading" className="mt-20 pt-14 border-t border-white/10">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div className="max-w-3xl">
-            <p className="text-red-500 text-xs tracking-[0.3em] uppercase font-semibold">Interactive Demos</p>
-            <h2 id="demos-heading" className="mt-2 text-3xl font-bold">
+      <section id="demos" className="mt-20 scroll-mt-28" aria-labelledby="demos-heading">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div className="max-w-2xl">
+            <p className="sr-kicker">Interactive Demos</p>
+            <h2 id="demos-heading" className="mt-3 font-display text-[clamp(2.4rem,5vw,4rem)] leading-[0.9] text-bone">
               {demos.length} working browser interface demonstrations
             </h2>
-            <p className="mt-3 text-zinc-400 leading-relaxed">
-              Self-contained interactive UI demonstrations built by {info.name} ({info.brand}) — featuring live search,
-              carts, 360° angle viewers, charts, Kanban boards, and validated forms. Sample data only; not client
-              deployments.
+            <p className="mt-4 text-[15px] leading-relaxed text-mist">
+              Self-contained interactive UI demonstrations built by {info.name} ({info.brand}) — featuring live search, carts, 360°
+              angle viewers, charts, Kanban boards, and validated forms. Sample data only; not client deployments.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <a
-              href="/demos"
-              onClick={onLink}
-              className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold bg-red-600 hover:bg-red-500 text-white transition"
-            >
-              Open Demos Directory <Icon name="arrow" className="w-4 h-4" />
+            <a href="/demos" onClick={onLink} className="sr-btn">
+              Open Demos Directory
             </a>
-            <a
-              href="/demos/control-room"
-              onClick={onLink}
-              className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm border border-white/20 hover:bg-white hover:text-black transition"
-            >
+            <a href="/demos/control-room" onClick={onLink} className="sr-btn-ghost">
               Demo Control Room
             </a>
           </div>
         </div>
-
-        <ul className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-          {demos.slice(0, 8).map((d) => (
-            <li
-              key={d.slug}
-              className="group rounded-2xl border border-white/10 overflow-hidden"
-              style={{ background: `linear-gradient(160deg, ${d.accent}20, rgba(255,255,255,.02))` }}
-            >
-              <a href={`/demos/${d.slug}`} onClick={onLink} className="block p-5 h-full hover:-translate-y-0.5 transition">
-                <span
-                  className="inline-block text-[10px] uppercase tracking-widest px-2.5 py-0.5 rounded-full border"
-                  style={{ color: d.accent, borderColor: `${d.accent}66` }}
-                >
-                  {d.category}
-                </span>
-                <h3 className="mt-3 text-lg font-semibold group-hover:text-red-400 transition">{d.name}</h3>
-                <p className="text-xs text-zinc-400 mt-1.5 leading-relaxed">{d.summary}</p>
-                <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-red-400">
-                  Launch interactive demo <Icon name="arrow" className="w-3.5 h-3.5" />
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <div className="-mx-[var(--gutter)] mt-6">
+          <Rail label="Interactive demos">
+            {demos.slice(0, 8).map((demo, i) => (
+              <EpisodeCard
+                key={demo.slug}
+                index={i + 1}
+                code={`DEMO ${String(i + 1).padStart(2, "0")}`}
+                title={demo.name}
+                category={demo.category}
+                summary={demo.summary}
+                tags={demo.features.slice(0, 3)}
+                href={`/demos/${demo.slug}`}
+                accent={demo.accent}
+                ink={demo.ink}
+              />
+            ))}
+          </Rail>
+        </div>
       </section>
     </article>
   );
