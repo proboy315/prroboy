@@ -150,7 +150,7 @@
       "HMAC-SHA256",
       "WhatsApp"
     ],
-    "image": "/public/images/proboy-login-1000.jpg",
+    "image": "https://proboy.vercel.app/images/proboy-login-1000.jpg",
     "screenshots": [],
     "repo": "",
     "demo": "https://cfi-api-8f9d77fe8b4e.herokuapp.com/autologin",
