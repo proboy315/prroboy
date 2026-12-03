@@ -1,8 +1,11 @@
 {
   // Cloudflare Workers + Static Assets configuration.
-  // Deploy via Git ("Workers & Pages -> Create -> Import a repository") or CLI (`npm run cf:deploy`).
-  // Static files in ./dist (all 88 prerendered pages, /bot/ids.json, /connect/*, images, fonts)
-  // are served directly from Cloudflare's global edge CDN; only /api/* runs the Worker.
+  // Deploy via Git ("Workers & Pages -> Create -> Import a repository") or CLI (`npx wrangler deploy`).
+  //
+  // `npm run build` writes a single-page app to ./dist: one index.html (app inlined) plus the files from public/.
+  // Every page route (/about, /projects/..., /blog/...) is rendered by the app, so the asset server only has to
+  // answer unknown paths with index.html. No per-route HTML files and no _redirects rules are generated, so
+  // nothing can send a page back to itself (the old "redirected you too many times" loop on sub-pages).
   "name": "proboy",
   "main": "./worker/index.mjs",
   "compatibility_date": "2026-04-01",
@@ -13,8 +16,8 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "html_handling": "drop-trailing-slash",
-    "not_found_handling": "404-page",
+    "html_handling": "none",
+    "not_found_handling": "single-page-application",
     "run_worker_first": ["/api/*"]
   },
   "observability": {
