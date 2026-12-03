@@ -2,6 +2,7 @@
 @import "./styles/liquid-glass.css";
 @import "./styles/proboy-ui.css";
 @import "./styles/vip-classic.css";
+@import "./styles/series.css";
 @source "./";
 /* Self-hosted Inter (OFL, see /fonts/Inter-OFL.txt). No runtime request to Google. */
 @font-face {
@@ -19,6 +20,44 @@
   ascent-override: 90%;
   descent-override: 22%;
   line-gap-override: 0%;
+}
+/* Series theme display faces, self-hosted so the theme never depends on a third-party font request. */
+@font-face {
+  font-family: "Bebas Neue";
+  src: url("/fonts/bebas-neue.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/fonts/instrument-serif.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/fonts/instrument-serif-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+/* Series theme tokens: ink surfaces, crimson accent, bone text, condensed display type. */
+@theme {
+  --color-ink: #07070a;
+  --color-ink-2: #0e0e13;
+  --color-ink-3: #16161d;
+  --color-crimson: #e5132b;
+  --color-crimson-2: #ff3d5a;
+  --color-bone: #f4f1ec;
+  --color-mist: #a7a6ad;
+  --color-smoke: #6d6c75;
+  --color-gold: #d9b46a;
+  --font-display: "Bebas Neue", "Oswald", Impact, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Inter", "Inter Fallback", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --ease-cine: cubic-bezier(0.22, 1, 0.36, 1);
 }
 :root { --header-height: 96px; --page-gutter: clamp(72px, 5.7vw, 90px); color-scheme: dark; }
 * { box-sizing: border-box; }
