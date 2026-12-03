@@ -6,32 +6,7 @@ import { info, projects } from "../lib/data";
 import { botAuditCommit, botRepo } from "../data/botSource";
 import { onLink } from "../lib/router";
 import { breadcrumbLd, projectLd, useSeo } from "../lib/seo";
-
-function Shell({ trail, children }: { trail: [string, string][]; children: React.ReactNode }) {
-  return (
-    <article className="max-w-[1100px] mx-auto px-5 lg:px-10 pt-32 lg:pt-40 pb-12">
-      <nav aria-label="Breadcrumb" className="text-sm text-zinc-400 mb-8">
-        <ol className="flex flex-wrap gap-2">
-          {trail.map(([n, p], i) => (
-            <li key={p} className="flex gap-2">
-              {i > 0 && <span aria-hidden="true">/</span>}
-              {i < trail.length - 1 ? (
-                <a href={p} onClick={onLink} className="hover:text-red-400">
-                  {n}
-                </a>
-              ) : (
-                <span aria-current="page" className="text-zinc-300">
-                  {n}
-                </span>
-              )}
-            </li>
-          ))}
-        </ol>
-      </nav>
-      {children}
-    </article>
-  );
-}
+import { Crumbs } from "../components/series/primitives";
 
 const RELATED_SERVICE: Record<string, { label: string; href: string }> = {
   "proboy-md": { label: "WhatsApp Bot Development Service", href: "/services/whatsapp-bot-development" },
@@ -39,6 +14,8 @@ const RELATED_SERVICE: Record<string, { label: string; href: string }> = {
   "proboy-encrypt-decrypt": { label: "Frontend & Web Crypto Engineering", href: "/services/frontend-development" },
   "proboy-js-obfuscator": { label: "Frontend & JS Engineering Service", href: "/services/frontend-development" },
 };
+
+const sideHeading = "text-[11px] font-bold uppercase tracking-[0.28em] text-smoke";
 
 export function ProjectPage({ slug }: { slug: string }) {
   const p = projects.find((x) => x.slug === slug);
@@ -57,12 +34,7 @@ export function ProjectPage({ slug }: { slug: string }) {
     description: p?.summary || "The requested project page could not be found.",
     path: `/projects/${slug}`,
     noindex: !p,
-    jsonLd: p
-      ? [
-          breadcrumbLd(trail),
-          projectLd(p),
-        ]
-      : [],
+    jsonLd: p ? [breadcrumbLd(trail), projectLd(p)] : [],
   });
 
   if (!p) return <NotFound />;
@@ -70,69 +42,59 @@ export function ProjectPage({ slug }: { slug: string }) {
   const inquiry = relatedService ? `/contact?service=${relatedService.href.split("/").at(-1)}` : "/contact";
 
   return (
-    <Shell trail={trail}>
-      <p className="text-red-500 text-sm tracking-[0.3em] uppercase">{p.category}</p>
-      <h1 className="mt-3 text-4xl sm:text-6xl font-extrabold">{p.title}</h1>
-      <p className="mt-5 text-xl text-zinc-300 max-w-3xl leading-relaxed">{p.summary}</p>
-      <p className="mt-3 text-sm text-zinc-400">
-        Role: Creator &amp; Lead Developer ({p.creator} / {info.brand}){p.year && ` · ${p.year}`}
-      </p>
+    <article className="sr-page gutter mx-auto max-w-[1440px]">
+      <Crumbs items={trail} />
 
-      <div className="mt-8 flex flex-wrap gap-3">
-        {p.repo && (
-          <a
-            href={p.repo}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full px-6 py-3 bg-red-600 hover:bg-red-500 font-medium transition"
-          >
-            <Icon name="github" /> Source on GitHub
-          </a>
-        )}
-        {p.docs && (
-          <a
-            href={p.docs}
-            onClick={onLink}
-            className="inline-flex items-center gap-2 rounded-full px-6 py-3 border border-white/30 hover:bg-white hover:text-black font-medium transition"
-          >
-            {p.slug === "proboy-md" ? "Command directory and docs" : "Project documentation"}
-          </a>
-        )}
-        {p.demo && p.slug !== "proboy-sim-database" && (
-          <a
-            href={p.demo}
-            target={p.demo.startsWith("http") ? "_blank" : undefined}
-            rel={p.demo.startsWith("http") ? "noopener noreferrer" : undefined}
-            className="inline-flex items-center gap-2 rounded-full px-6 py-3 border border-white/30 hover:bg-white hover:text-black font-medium transition"
-          >
-            {p.slug === "proboy-md" ? "Separate pairing site" : "Open browser utility"} <Icon name="external" className="w-4 h-4" />
-          </a>
-        )}
+      <header className="max-w-4xl">
+        <p className="sr-kicker">{p.category}</p>
+        <h1 className="sr-page-title mt-4 text-bone">{p.title}</h1>
+        <p className="mt-5 max-w-3xl text-lg leading-relaxed text-bone/80">{p.summary}</p>
+        <p className="mt-4 text-xs uppercase tracking-[0.2em] text-smoke">
+          Role: Creator &amp; Lead Developer ({p.creator} / {info.brand}){p.year && ` · ${p.year}`}
+        </p>
+
+        <div className="mt-6 flex flex-wrap gap-3">
+          {p.repo && (
+            <a href={p.repo} target="_blank" rel="noopener noreferrer" className="sr-btn">
+              <Icon name="github" className="h-4 w-4" /> Source on GitHub
+            </a>
+          )}
+          {p.docs && (
+            <a href={p.docs} onClick={onLink} className="sr-btn-ghost">
+              {p.slug === "proboy-md" ? "Command directory and docs" : "Project documentation"}
+            </a>
+          )}
+          {p.demo && p.slug !== "proboy-sim-database" && (
+            <a
+              href={p.demo}
+              target={p.demo.startsWith("http") ? "_blank" : undefined}
+              rel={p.demo.startsWith("http") ? "noopener noreferrer" : undefined}
+              className="sr-btn-ghost"
+            >
+              {p.slug === "proboy-md" ? "Separate pairing site" : "Open browser utility"} <Icon name="external" className="h-4 w-4" />
+            </a>
+          )}
+        </div>
+      </header>
+
+      <div className="mt-10 overflow-hidden rounded-2xl ring-1 ring-white/10">
+        <Img src={p.image} alt={`${p.title} preview`} label={p.title} className="aspect-[16/9] w-full" />
       </div>
 
-      <Img
-        src={p.image}
-        alt={`${p.title} preview`}
-        label={p.title}
-        className="mt-12 w-full aspect-[16/9] rounded-2xl border border-white/10"
-      />
-
-      <div className="mt-12 grid lg:grid-cols-[2fr_1fr] gap-12">
-        <section>
-          <h2 className="text-2xl font-bold">Purpose &amp; Overview</h2>
+      <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+        <section className="sr-prose">
+          <h2>Purpose &amp; Overview</h2>
           {p.description.map((d) => (
-            <p key={d} className="mt-4 text-zinc-300 leading-relaxed">
-              {d}
-            </p>
+            <p key={d}>{d}</p>
           ))}
 
           {p.features.length > 0 && (
             <>
-              <h2 className="mt-10 text-2xl font-bold">Key Capabilities</h2>
-              <ul className="mt-4 space-y-3">
+              <h2 className="mt-10">Key Capabilities</h2>
+              <ul className="space-y-2">
                 {p.features.map((f) => (
-                  <li key={f} className="flex gap-3 text-zinc-300">
-                    <span className="mt-2.5 w-1.5 h-1.5 rounded-full bg-red-500 shrink-0" />
+                  <li key={f} className="flex gap-3 text-sm leading-relaxed text-bone/80">
+                    <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-crimson-2" />
                     {f}
                   </li>
                 ))}
@@ -141,25 +103,38 @@ export function ProjectPage({ slug }: { slug: string }) {
           )}
 
           {p.slug === "proboy-md" && (
-            <section id="gemini-integration" className="mt-10 scroll-mt-8 border-t border-white/15 pt-6" aria-labelledby="gemini-title">
-              <h2 id="gemini-title" className="text-xl font-bold">Gemini command: source and limitations</h2>
-              <p className="mt-3 text-zinc-300 leading-relaxed">The command checks for a question, calls a configurable proxy, tries an alternate provider if the initial request fails, and handles an empty response. This is a source review of a proxy integration, not a successful live Google API test. Do not send private prompts to unverified services.</p>
-              <div className="mt-4 flex flex-wrap gap-x-5 gap-y-3 text-sm">
-                <a className="text-red-400 underline" href={`${botRepo}/blob/${botAuditCommit}/commands/ai/Gemini.js`} target="_blank" rel="noopener noreferrer">Pinned Gemini command source</a>
-                <a className="text-zinc-200 underline" href="/demos/synth-ai-studio">Try the local prompt demo (simulation)</a>
-                <a className="text-red-400 underline" href="/contact?service=ai-integrations-automation" data-proof-contact>Discuss AI automation</a>
+            <section id="gemini-integration" className="mt-10 scroll-mt-28" aria-labelledby="gemini-title">
+              <h2 id="gemini-title" className="text-xl font-semibold tracking-normal text-bone">
+                Gemini command: source and limitations
+              </h2>
+              <p>
+                The command checks for a question, calls a configurable proxy, tries an alternate provider if the initial request
+                fails, and handles an empty response. This is a source review of a proxy integration, not a successful live Google
+                API test. Do not send private prompts to unverified services.
+              </p>
+              <div className="mt-4 flex flex-wrap gap-3">
+                <a href={`${botRepo}/blob/${botAuditCommit}/commands/ai/Gemini.js`} target="_blank" rel="noopener noreferrer" className="sr-btn-ghost">
+                  Pinned Gemini command source
+                </a>
+                <a href="/demos/synth-ai-studio" onClick={onLink} className="sr-btn-ghost">
+                  Try the local prompt demo (simulation)
+                </a>
+                <a href="/contact?service=ai-integrations-automation" onClick={onLink} data-proof-contact className="sr-btn-ghost">
+                  Discuss AI automation
+                </a>
               </div>
             </section>
           )}
-          <div className="mt-10 rounded-xl border border-white/10 bg-white/[0.02] p-5 text-sm text-zinc-400 space-y-2">
-            <h3 className="font-semibold text-zinc-200">
+
+          <div className="sr-card mt-10 p-6">
+            <h3>
               {p.slug === "proboy-encrypt-decrypt"
                 ? "Security Model & Threat Assumptions"
                 : p.slug === "proboy-js-obfuscator"
                 ? "Protection Scope & Limitations"
                 : "Scope & Operational Notes"}
             </h3>
-            <p className="leading-relaxed">
+            <p className="mt-3">
               {p.slug === "proboy-encrypt-decrypt"
                 ? "Encryption (AES-256-GCM) and key derivation run locally in your browser via Web Crypto API. Confidentiality relies on device/browser integrity and passphrase strength. Image steganography conceals ciphertext inside PNG pixels and is not authentication on its own. This tool is not a penetration test or security certification."
                 : p.slug === "proboy-js-obfuscator"
@@ -172,28 +147,28 @@ export function ProjectPage({ slug }: { slug: string }) {
         </section>
 
         <aside className="space-y-6">
-          <div className="glass p-6">
-            <h2 className="text-xs uppercase tracking-widest text-zinc-400">Technologies</h2>
-            <ul className="mt-4 flex flex-wrap gap-2">
+          <div className="sr-card p-6">
+            <h2 className={sideHeading}>Technologies</h2>
+            <ul className="mt-4 flex flex-wrap gap-1.5">
               {p.technologies.map((t) => (
-                <li key={t} className="text-xs px-3 py-1 rounded-full bg-white/5 border border-white/10 text-zinc-200">
+                <li key={t} className="sr-chip">
                   {t}
                 </li>
               ))}
             </ul>
           </div>
-          <div className="glass p-6 text-sm">
-            <h2 className="text-xs uppercase tracking-widest text-zinc-400">Navigation &amp; Services</h2>
+          <div className="sr-card p-6">
+            <h2 className={sideHeading}>Navigation &amp; Services</h2>
             <div className="mt-4 flex flex-col gap-2.5">
-              <a href="/projects" onClick={onLink} className="text-red-400 hover:text-red-300">
+              <a href="/projects" onClick={onLink} className="sr-btn-ghost justify-start">
                 ← All Projects
               </a>
-              {RELATED_SERVICE[p.slug] && (
-                <a href={RELATED_SERVICE[p.slug].href} onClick={onLink} className="text-zinc-200 hover:text-red-400">
-                  {RELATED_SERVICE[p.slug].label} →
+              {relatedService && (
+                <a href={relatedService.href} onClick={onLink} className="sr-btn-ghost justify-start">
+                  {relatedService.label} →
                 </a>
               )}
-              <a href={inquiry} onClick={onLink} className="text-zinc-300 hover:text-white" data-proof-contact>
+              <a href={inquiry} onClick={onLink} data-proof-contact className="sr-btn">
                 Request a similar build →
               </a>
             </div>
@@ -202,22 +177,18 @@ export function ProjectPage({ slug }: { slug: string }) {
       </div>
 
       {p.screenshots.length > 0 && (
-        <section className="mt-12">
-          <h2 className="text-2xl font-bold">Screenshots</h2>
-          <ul className="mt-6 grid sm:grid-cols-2 gap-4">
+        <section className="mt-16">
+          <h2 className="font-display text-[clamp(2.2rem,4.6vw,3.6rem)] leading-[0.92] text-bone">Screenshots</h2>
+          <ul className="mt-6 grid gap-6 md:grid-cols-2">
             {p.screenshots.map((s, i) => (
-              <li key={s}>
-                <Img
-                  src={s}
-                  alt={`${p.title} screenshot ${i + 1}`}
-                  className="w-full aspect-video rounded-xl border border-white/10"
-                />
+              <li key={s} className="overflow-hidden rounded-2xl ring-1 ring-white/10">
+                <Img src={s} alt={`${p.title} screenshot ${i + 1}`} className="w-full" />
               </li>
             ))}
           </ul>
         </section>
       )}
-    </Shell>
+    </article>
   );
 }
 
@@ -229,12 +200,18 @@ export function ArchivedCamLink() {
     noindex: true,
   });
   return (
-    <Shell trail={[["Home", "/"], ["Projects", "/projects"], ["ProBoy CamLink", "/projects/proboy-camlink"]]}>
-      <p className="text-sm uppercase tracking-widest text-red-400">Project archive</p>
-      <h1 className="mt-3 text-4xl font-bold">ProBoy CamLink</h1>
-      <p className="mt-5 max-w-2xl text-zinc-300 leading-relaxed">This earlier device diagnostics prototype is archived. It is not a current service example and this page does not request camera access or collect device data.</p>
-      <a className="mt-6 inline-block text-red-400 underline" href="/projects">Browse current projects</a>
-    </Shell>
+    <article className="sr-page gutter mx-auto max-w-3xl">
+      <Crumbs items={[["Home", "/"], ["Projects", "/projects"], ["ProBoy CamLink", "/projects/proboy-camlink"]]} />
+      <p className="sr-kicker">Project archive</p>
+      <h1 className="sr-page-title mt-4 text-bone">ProBoy CamLink</h1>
+      <p className="mt-5 text-lg leading-relaxed text-bone/80">
+        This earlier device diagnostics prototype is archived. It is not a current service example and this page does not request
+        camera access or collect device data.
+      </p>
+      <a href="/projects" onClick={onLink} className="sr-btn mt-8">
+        Browse current projects
+      </a>
+    </article>
   );
 }
 
@@ -248,39 +225,24 @@ export function NotFound({ path }: { path?: string }) {
   });
 
   return (
-    <section className="min-h-[70vh] grid place-items-center text-center px-5 pt-32 pb-16">
-      <div className="max-w-lg">
-        <p className="text-[clamp(5.5rem,18vw,10rem)] font-black leading-none bg-gradient-to-b from-red-500 to-red-900 bg-clip-text text-transparent">
-          404
-        </p>
-        <h1 className="text-2xl sm:text-3xl font-bold mt-2">Page Not Found</h1>
-        <p className="mt-3 text-zinc-400 text-sm leading-relaxed">
-          The URL you requested does not match an active page on {info.name} ({info.brand}). Explore the main sections
-          below:
-        </p>
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <a
-            href="/"
-            onClick={onLink}
-            className="inline-flex items-center gap-2 rounded-full px-6 py-3 bg-red-600 hover:bg-red-500 text-sm font-semibold transition"
-          >
-            Back to Home
-          </a>
-          <a
-            href="/projects"
-            onClick={onLink}
-            className="inline-flex items-center gap-2 rounded-full px-6 py-3 border border-white/25 hover:bg-white hover:text-black text-sm font-medium transition"
-          >
-            View Projects
-          </a>
-          <a
-            href="/contact"
-            onClick={onLink}
-            className="inline-flex items-center gap-2 rounded-full px-6 py-3 border border-white/25 hover:bg-white hover:text-black text-sm font-medium transition"
-          >
-            Contact
-          </a>
-        </div>
+    <section className="sr-page gutter mx-auto flex min-h-[70svh] max-w-3xl flex-col items-center justify-center text-center">
+      <p aria-hidden="true" className="text-outline font-display text-[clamp(6rem,20vw,14rem)] leading-none">
+        404
+      </p>
+      <h1 className="sr-page-title mt-2 text-bone">Page Not Found</h1>
+      <p className="mt-5 max-w-xl text-base leading-relaxed text-mist">
+        The URL you requested does not match an active page on {info.name} ({info.brand}). Explore the main sections below:
+      </p>
+      <div className="mt-8 flex flex-wrap justify-center gap-3">
+        <a href="/" onClick={onLink} className="sr-btn">
+          Back to Home
+        </a>
+        <a href="/projects" onClick={onLink} className="sr-btn-ghost">
+          View Projects
+        </a>
+        <a href="/contact" onClick={onLink} className="sr-btn-ghost">
+          Contact
+        </a>
       </div>
     </section>
   );
