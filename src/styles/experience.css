@@ -16,7 +16,7 @@
 .sr-slide-in {
   opacity: 0;
   transform: translateX(-34px);
-  transition: opacity .85s var(--ease-cine), transform .85s var(--ease-cine);
+  transition: opacity var(--pb-reveal-dur, .85s) var(--ease-cine), transform var(--pb-reveal-dur, .85s) var(--ease-cine);
 }
 .sr-slide-in.in { opacity: 1; transform: none; }
 .sr-zoom-in {
@@ -100,6 +100,13 @@ body[data-studio-preview="1"] [data-edit]:hover { outline: 2px solid #ff3d5a; ba
 
 body[data-studio-motion="off"] .sr-hero-enter > *, body[data-studio-motion="off"] .sr-slide-in, body[data-studio-motion="off"] .sr-zoom-in { opacity: 1 !important; transform: none !important; animation: none !important; }
 body[data-studio-motion="off"] .tw-caret { animation: none; }
+
+/* The intro is the first screen. Hero choreography waits until the curtain closes. */
+body[data-intro="open"] .sr-hero-enter > *,
+body[data-intro="open"] .light-streak,
+body[data-intro="open"] .shimmer-text,
+body[data-intro="open"] .pb-scroll-cue { animation-play-state: paused !important; }
+body[data-intro="open"] .pb-scroll-cue { opacity: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   .sr-hero-enter > *, .sr-slide-in, .sr-zoom-in { opacity: 1 !important; transform: none !important; animation: none !important; }
