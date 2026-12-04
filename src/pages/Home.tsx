@@ -30,16 +30,38 @@ function QuickLinks({ stats }: { stats: { label: string; value: string }[] }) {
       </div>
       <Rail label="Explore the work">
         {items.map((item) => (
-          <a key={item.code} href={item.href} onClick={onLink} className="group relative w-[74vw] shrink-0 snap-start sm:w-[44vw] md:w-[31vw] lg:w-[23vw]">
-            <div className="hover-lit quick-tile relative flex h-full min-h-[172px] flex-col rounded-lg transition duration-500">
-              <div aria-hidden="true" className="quick-tile-glare" />
-              <div className="relative flex flex-1 items-start justify-between p-4">
-                <span className="text-[10px] font-bold uppercase tracking-[0.28em] text-crimson-2">{item.code} · {item.label}</span>
-                <span aria-hidden="true" className="text-lg text-bone/45 transition group-hover:translate-x-0.5 group-hover:text-bone">↗</span>
-              </div>
-              <div className="relative border-t border-white/10 bg-black/25 p-4">
-                <p className="text-[15px] font-semibold leading-snug text-bone">{item.title}</p>
-                <p className="mt-1 text-[11px] text-mist">{item.meta}</p>
+          <a
+            key={item.code}
+            href={item.href}
+            onClick={onLink}
+            className="group w-[84vw] shrink-0 snap-start sm:w-[56vw] lg:w-[36vw] xl:w-[30vw]"
+          >
+            <div
+              className="hover-lit relative flex h-full min-h-[330px] flex-col justify-end overflow-hidden rounded-2xl p-6 ring-1 ring-white/10 transition duration-500 group-hover:ring-crimson-2/60"
+              style={{ background: `radial-gradient(120% 90% at 20% 0%, ${item.palette.via}, ${item.palette.from} 55%, ${item.palette.to})` }}
+            >
+              <div className="sr-scan absolute inset-0 opacity-[0.18]" aria-hidden="true" />
+              <span aria-hidden="true" className="absolute -right-3 -top-6 font-display text-[9rem] leading-none text-white/[0.07]">
+                {item.code}
+              </span>
+              <div className="relative">
+                <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-crimson-2">{item.label}</p>
+                <h3 className="mt-2 font-display text-4xl leading-[0.9] tracking-wide text-bone sm:text-5xl">{item.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-bone/75">{item.meta}</p>
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                  {item.label === "ProBoy-MD" ? (
+                    ["Node.js", "Baileys", "Pairing"].map((tech) => (
+                      <span key={tech} className="rounded-full bg-black/35 px-2.5 py-1 text-[11px] text-bone/90">{tech}</span>
+                    ))
+                  ) : (
+                    item.meta.split(/[,·]/).slice(0, 3).map((tech) => (
+                      <span key={tech} className="rounded-full bg-black/35 px-2.5 py-1 text-[11px] text-bone/90">{tech.trim()}</span>
+                    ))
+                  )}
+                </div>
+                <span className="mt-5 inline-flex items-center gap-2 text-xs font-bold tracking-[0.2em] text-bone">
+                  EXPLORE <span aria-hidden="true">→</span>
+                </span>
               </div>
             </div>
           </a>
@@ -82,7 +104,7 @@ function AboutSection({ content }: { content: ReturnType<typeof useContent> }) {
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
-          <div className="mt-10 grid gap-px overflow-hidden rounded-xl bg-white/10 sm:grid-cols-2">
+          <div className="sr-stagger mt-10 grid gap-px overflow-hidden rounded-xl bg-white/10 sm:grid-cols-2">
             {info.chapters.map((chapter) => (
               <div key={chapter.n} className="bg-ink-2 p-5">
                 <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-smoke">{chapter.n}</p>
@@ -91,7 +113,7 @@ function AboutSection({ content }: { content: ReturnType<typeof useContent> }) {
               </div>
             ))}
           </div>
-          <dl className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
+          <dl className="sr-stagger mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
             {info.stats.map((item) => (
               <div key={item.label} className="sr-card p-4">
                 <dd className="font-display text-4xl leading-none text-bone">{item.value}</dd>
@@ -191,9 +213,9 @@ function SkillsSection() {
             </button>
           ))}
         </div>
-        <div role="tabpanel" className="min-h-[340px]">
+        <div role="tabpanel" key={active} className="pb-tab-in min-h-[340px]">
           <p className="mb-5 text-sm text-mist">{group.title}</p>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
+          <div className="sr-stagger grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
             {group.items.map((item) => (
               <div
                 key={item}
@@ -314,7 +336,7 @@ function QaSection() {
   return (
     <section id="qa" data-edit-section="qa" className="gutter mx-auto max-w-[1440px] scroll-mt-24 py-20 lg:py-28">
       <SectionHead kicker="Direct answers" title="QUESTIONS" editId="qa" motion="slide" synopsis="Straight answers about who this is, what is built and how to hire." />
-      <div className="sr-reveal mx-auto max-w-4xl divide-y divide-white/10 border-y border-white/10">
+      <div className="sr-reveal sr-stagger mx-auto max-w-4xl divide-y divide-white/10 border-y border-white/10">
         {info.faq.map((item, i) => (
           <details key={item.q} className="group py-5" open={i === 0}>
             <summary className="flex cursor-pointer list-none items-center justify-between gap-6">
@@ -339,9 +361,9 @@ function ContactSection() {
     <section id="contact" data-edit-section="contact" className="relative flex min-h-[80svh] flex-col items-center justify-center overflow-hidden px-4 py-24 text-center">
       <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_60%,rgba(229,19,43,0.18),transparent_70%)]" />
       <p className="sr-kicker relative sr-reveal">Let&apos;s work together</p>
-      <h2 className="relative mt-4 font-display text-[clamp(3.6rem,11vw,9rem)] leading-[0.85] text-bone">LET&apos;S BUILD SOMETHING RELIABLE</h2>
-      <p className="relative mt-6 max-w-xl text-base leading-relaxed text-mist">{info.heroEmphasis}</p>
-      <div className="relative mt-10 flex flex-wrap justify-center gap-3">
+      <h2 className="sr-reveal relative mt-4 font-display text-[clamp(3.6rem,11vw,9rem)] leading-[0.85] text-bone">LET&apos;S BUILD SOMETHING RELIABLE</h2>
+      <p className="sr-reveal relative mt-6 max-w-xl text-base leading-relaxed text-mist">{info.heroEmphasis}</p>
+      <div className="sr-reveal relative mt-10 flex flex-wrap justify-center gap-3">
         <a href="/contact" onClick={onLink} className="sr-btn rounded-full px-7">
           Start a project
         </a>
@@ -352,7 +374,7 @@ function ContactSection() {
           Email
         </a>
       </div>
-      <div className="relative mt-16 flex flex-wrap justify-center gap-6 text-xs font-semibold tracking-[0.24em] text-smoke">
+      <div className="sr-reveal relative mt-16 flex flex-wrap justify-center gap-6 text-xs font-semibold tracking-[0.24em] text-smoke">
         {info.socials
           .filter((social) => social.url)
           .map((social) => (
