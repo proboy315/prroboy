@@ -32,22 +32,23 @@ import {
   type StudioProject,
   type Visibility,
 } from "../lib/studioStore";
+import { buildLlms, buildLlmsFull, buildProjectsJson, buildSitemap, copyText, downloadText, llmsProjectEntry, publicDiscoveryProjects, sitemapRoutes } from "../lib/discovery";
 import "../styles/studio.css";
 
-type Tab = "overview" | "projects" | "content" | "design" | "visual" | "versions" | "security";
+type Tab = "overview" | "projects" | "content" | "design" | "visual" | "versions" | "discovery" | "security";
 type Toast = { type: "ok" | "err" | "info"; msg: string } | null;
 
 const TABS: { group: string; items: { id: Tab; label: string }[] }[] = [
   { group: "Workspace", items: [{ id: "overview", label: "Overview" }, { id: "projects", label: "Projects" }, { id: "content", label: "Content & SEO" }] },
   { group: "Appearance", items: [{ id: "visual", label: "Visual editor" }, { id: "design", label: "Design & sections" }] },
-  { group: "Manage", items: [{ id: "versions", label: "Versions & export" }, { id: "security", label: "Security" }] },
+  { group: "Publish", items: [{ id: "discovery", label: "Auto-discovery" }, { id: "versions", label: "Versions & export" }, { id: "security", label: "Security" }] },
 ];
 
 const fmt = (ts: number) => new Date(ts).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
 const EMPTY: StudioProject = {
   slug: "", title: "", featured: false, category: "Full-Stack Development", summary: "", description: [""], features: [""],
   technologies: [], image: "/images/og-shahan-ali.jpg", screenshots: [], repo: "", demo: "", docs: "", creator: "Shahan Ali",
-  year: String(new Date().getFullYear()), visibility: "draft", order: 999, updatedAt: new Date().toISOString(),
+  year: String(new Date().getFullYear()), visibility: "public", order: 999, updatedAt: new Date().toISOString(),
 };
 
 function ToastNote({ toast }: { toast: Toast }) {
@@ -206,6 +207,7 @@ export default function Studio() {
   const [currentPass, setCurrentPass] = useState("");
   const [nextPass, setNextPass] = useState("");
   const [passError, setPassError] = useState("");
+  const [discoveryPreview, setDiscoveryPreview] = useState<"sitemap" | "llms">("sitemap");
 
   useEffect(() => {
     const controller = new AbortController();
@@ -245,7 +247,9 @@ export default function Studio() {
       saveProject(project, originalSlug || editingSlug);
       setEditingSlug(undefined);
       setEditor(null);
-      say("ok", project.title ? `“${project.title}” saved. Public visibility controls what ships.` : "Project created.");
+      say("ok", project.visibility === "public"
+        ? `“${project.title || "Project"}” saved — live page, JSON-LD, sitemap and llms discovery updated.`
+        : `“${project.title || "Project"}” saved as ${project.visibility}. Publish it to include it in discovery.`);
     } catch (err) {
       say("err", err instanceof Error ? err.message : "Could not save the project.");
     }
@@ -282,6 +286,7 @@ export default function Studio() {
                   <span>{item.label}</span>
                   {item.id === "projects" && <em>{counts.all}</em>}
                   {item.id === "versions" && <em>{versions.length}</em>}
+                  {item.id === "discovery" && <em>{counts.public}</em>}
                 </button>
               ))}
             </div>
@@ -300,6 +305,7 @@ export default function Studio() {
                 {tab === "visual" && "VISUAL EDITOR"}
                 {tab === "design" && "DESIGN & SECTIONS"}
                 {tab === "versions" && "VERSIONS & EXPORT"}
+                {tab === "discovery" && "AUTO-DISCOVERY"}
                 {tab === "security" && "SECURITY"}
               </h1>
               <p className="studio-sub">
@@ -309,6 +315,7 @@ export default function Studio() {
                 {tab === "visual" && "Select real page text, then edit, move, resize or recolour it. Layout patches are saved and reapplied to the live page."}
                 {tab === "design" && "Adjust the existing accent and section visibility without replacing the original design."}
                 {tab === "versions" && "Save snapshots, restore an earlier version, or export your content as JSON."}
+                {tab === "discovery" && "Every public project is automatically included on the site, in project pages, JSON-LD, sitemap.xml, llms.txt and llms-full.txt. Download the generated files or copy single entries."}
                 {tab === "security" && "Session, passphrase and the production security boundary."}
               </p>
             </div>
@@ -467,6 +474,108 @@ export default function Studio() {
           )}
 
           {tab === "visual" && <VisualEditor />}
+
+          {tab === "discovery" && (() => {
+            const published = publicDiscoveryProjects(state.projects);
+            const sitemap = buildSitemap(state.projects);
+            const llms = buildLlms(state.projects);
+            const llmsFull = buildLlmsFull(state.projects);
+            const routes = sitemapRoutes(state.projects);
+            const preview = discoveryPreview === "sitemap" ? sitemap : llms;
+            return (
+              <div className="studio-grid">
+                <div className="studio-stats">
+                  <div className="studio-stat"><strong>{published.length}</strong><span>Public projects indexed</span></div>
+                  <div className="studio-stat"><strong>{routes.length}</strong><span>Sitemap URLs</span></div>
+                  <div className="studio-stat"><strong>{routes.length}</strong><span>llms page links</span></div>
+                  <div className="studio-stat"><strong>4</strong><span>Discovery outputs</span></div>
+                </div>
+                <div className="studio-note">
+                  <span aria-hidden="true">◆</span>
+                  <div>
+                    <b>One source, every destination.</b> A project marked <b>Public</b> appears automatically on the work rails,
+                    <code> /projects</code>, its <code>/projects/&lt;slug&gt;</code> page, Person/SoftwareSourceCode JSON-LD,
+                    <code> sitemap.xml</code>, <code>llms.txt</code> and <code>llms-full.txt</code>. Draft, private and archived projects are excluded everywhere.
+                  </div>
+                </div>
+
+                <div className="studio-card">
+                  <div className="studio-panel-head">
+                    <b>Auto-included projects</b>
+                    <span className="studio-status public">Discovery live</span>
+                  </div>
+                  {published.length === 0 ? (
+                    <div className="studio-empty">No public projects yet. Publish a project in the Projects tab.</div>
+                  ) : (
+                    published.map((project) => (
+                      <div key={project.slug} className="studio-project" style={{ gridTemplateColumns: "minmax(0,1fr) auto" }}>
+                        <div style={{ minWidth: 0 }}>
+                          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 7 }}>
+                            <h3>{project.title}</h3>
+                            <span className="studio-status public">Auto-included</span>
+                          </div>
+                          <p>/projects/{project.slug} · sitemap · llms.txt · llms-full.txt · JSON-LD</p>
+                          <p style={{ marginTop: 4 }}>{project.summary.slice(0, 125)}{project.summary.length > 125 ? "…" : ""}</p>
+                        </div>
+                        <div className="studio-project-actions">
+                          <button type="button" className="studio-btn" onClick={async () => {
+                            if (await copyText(llmsProjectEntry(project))) say("ok", "llms.txt entry copied.");
+                            else say("err", "Clipboard is unavailable in this browser.");
+                          }}>Copy AI entry</button>
+                          <button type="button" className="studio-btn" onClick={async () => {
+                            if (await copyText(`https://proboy.vercel.app/projects/${project.slug}`)) say("ok", "Project URL copied.");
+                          }}>Copy URL</button>
+                        </div>
+                      </div>
+                    ))
+                  )}
+                </div>
+
+                <div className="grid gap-3 md:grid-cols-2">
+                  <div className="studio-card studio-card-pad">
+                    <p className="studio-kicker">Download discovery</p>
+                    <h2 style={{ marginTop: 7, fontSize: 16, fontWeight: 650 }}>Ready for deploy</h2>
+                    <p className="studio-hint" style={{ marginTop: 5 }}>Generated from the current public project list. Put <code>sitemap.xml</code>, <code>llms.txt</code> and <code>llms-full.txt</code> in <code>public/</code> and deploy; <code>projects.json</code> is the repository source record.</p>
+                    <div className="studio-actions" style={{ marginTop: 12 }}>
+                      <button type="button" className="studio-btn studio-btn-primary" onClick={() => { downloadText("sitemap.xml", sitemap, "application/xml;charset=utf-8"); say("ok", "sitemap.xml downloaded."); }}>sitemap.xml</button>
+                      <button type="button" className="studio-btn" onClick={() => { downloadText("llms.txt", llms); say("ok", "llms.txt downloaded."); }}>llms.txt</button>
+                      <button type="button" className="studio-btn" onClick={() => { downloadText("llms-full.txt", llmsFull); say("ok", "llms-full.txt downloaded."); }}>llms-full.txt</button>
+                      <button type="button" className="studio-btn" onClick={() => { downloadText("projects.json", buildProjectsJson(state.projects), "application/json;charset=utf-8"); say("ok", "projects.json downloaded."); }}>projects.json</button>
+                    </div>
+                  </div>
+                  <div className="studio-card studio-card-pad">
+                    <p className="studio-kicker">Make it global</p>
+                    <h2 style={{ marginTop: 7, fontSize: 16, fontWeight: 650 }}>Publish checklist</h2>
+                    <ol className="studio-hint" style={{ marginTop: 8, paddingLeft: 18, display: "grid", gap: 5 }}>
+                      <li>Keep the project <b>Public</b> here.</li>
+                      <li>Download <code>projects.json</code> and commit it to <code>src/data/projects.json</code>.</li>
+                      <li>Run <code>node scripts/generate-discovery.mjs</code> (or download the three files above).</li>
+                      <li>Commit <code>public/sitemap.xml</code>, <code>public/llms.txt</code> and <code>public/llms-full.txt</code>.</li>
+                      <li>Deploy, then resubmit the sitemap in Search Console.</li>
+                    </ol>
+                    <p className="studio-hint" style={{ marginTop: 8 }}>Without a commit, your project is still live in this browser and in this studio's exports, but other visitors and crawlers need deployed files.</p>
+                  </div>
+                </div>
+
+                <div className="studio-card">
+                  <div className="studio-panel-head">
+                    <b>{discoveryPreview === "sitemap" ? "sitemap.xml preview" : "llms.txt preview"}</b>
+                    <div className="studio-actions">
+                      <button type="button" className={`studio-btn ${discoveryPreview === "sitemap" ? "studio-btn-primary" : ""}`} onClick={() => setDiscoveryPreview("sitemap")}>Sitemap</button>
+                      <button type="button" className={`studio-btn ${discoveryPreview === "llms" ? "studio-btn-primary" : ""}`} onClick={() => setDiscoveryPreview("llms")}>llms.txt</button>
+                      <button type="button" className="studio-btn" onClick={async () => {
+                        if (await copyText(preview)) say("ok", `${discoveryPreview === "sitemap" ? "sitemap.xml" : "llms.txt"} copied.`);
+                        else say("err", "Clipboard is unavailable in this browser.");
+                      }}>Copy</button>
+                    </div>
+                  </div>
+                  <div className="studio-card-pad">
+                    <pre style={{ maxHeight: 300, overflow: "auto", margin: 0, fontSize: 10.5, lineHeight: 1.6, color: "#a7a6ad", whiteSpace: "pre-wrap", wordBreak: "break-word" }}>{preview.split("\n").slice(0, 42).join("\n")}{preview.split("\n").length > 42 ? "\n…" : ""}</pre>
+                  </div>
+                </div>
+              </div>
+            );
+          })()}
 
           {tab === "versions" && (
             <div className="studio-grid">
