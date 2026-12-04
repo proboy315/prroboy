@@ -1,0 +1,107 @@
+/* Experience layer: requested motion + image presentation, same PROBOY palette.
+   Keeps the original cinema-dark visual identity; no new theme is introduced. */
+
+/* Hero fade-in. The content is present in HTML immediately for crawlers. */
+.sr-hero-enter > * {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: sr-hero-fade 1s var(--ease-cine) forwards;
+}
+.sr-hero-enter > *:nth-child(1) { animation-delay: .08s; }
+.sr-hero-enter > *:nth-child(2) { animation-delay: .18s; }
+.sr-hero-enter > *:nth-child(3) { animation-delay: .28s; }
+@keyframes sr-hero-fade { to { opacity: 1; transform: none; } }
+
+/* Second and later sections slide in on scroll (observed by App.tsx). */
+.sr-slide-in {
+  opacity: 0;
+  transform: translateX(-34px);
+  transition: opacity .85s var(--ease-cine), transform .85s var(--ease-cine);
+}
+.sr-slide-in.in { opacity: 1; transform: none; }
+.sr-zoom-in {
+  opacity: 0;
+  transform: scale(.965);
+  transition: opacity .8s var(--ease-cine), transform .8s var(--ease-cine);
+}
+.sr-zoom-in.in { opacity: 1; transform: none; }
+
+/* Delicate light + occasional flicker on pointer hover. Decorative only. */
+.hover-lit { position: relative; isolation: isolate; }
+.hover-lit::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  background:
+    linear-gradient(120deg, transparent 30%, rgba(255,255,255,.14) 47%, transparent 60%),
+    radial-gradient(260px circle at 20% 0%, rgba(255,61,90,.20), transparent 70%);
+  transition: opacity .35s ease;
+}
+.hover-lit:hover::after { opacity: 1; animation: sr-flicker 1.6s ease-in-out infinite; }
+@keyframes sr-flicker {
+  0%, 100% { filter: brightness(1); }
+  38% { filter: brightness(1.28); }
+  42% { filter: brightness(.94); }
+  46% { filter: brightness(1.18); }
+  70% { filter: brightness(1.04); }
+}
+
+/* Clean screenshot presentation for project images: thin browser bar, real image, simple frame. */
+.screenshot-card { overflow: hidden; border-radius: 14px; border: 1px solid rgba(255,255,255,.12); background: #101014; }
+.screenshot-chrome {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border-bottom: 1px solid rgba(255,255,255,.09);
+  background: #15151b;
+}
+.screenshot-chrome i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.28); }
+.screenshot-chrome i:first-child { background: #ff5f57; }
+.screenshot-chrome i:nth-child(2) { background: #febc2e; }
+.screenshot-chrome i:nth-child(3) { background: #28c840; }
+.screenshot-chrome span {
+  margin-left: 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 10px;
+  letter-spacing: .06em;
+  color: #8b8b96;
+}
+.screenshot-card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 46%; }
+
+/* Quick-link tiles: text lives in a normal footer, never on top of the visual. */
+.quick-tile {
+  background: linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.025) 55%, rgba(229,19,43,.08));
+  border: 1px solid rgba(255,255,255,.11);
+  overflow: hidden;
+}
+.quick-tile-glare {
+  position: absolute;
+  inset: -40% -10% auto auto;
+  width: 65%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255,61,90,.34), transparent 72%);
+  filter: blur(10px);
+  transition: transform .6s var(--ease-cine);
+}
+.group:hover .quick-tile-glare { transform: translate(-8%, 8%) scale(1.08); }
+
+/* Visual editor targets are only outlined inside the preview frame. */
+body[data-studio-preview="1"] [data-edit] { outline: 1px dashed rgba(255,61,90,.45); outline-offset: 3px; cursor: pointer; }
+body[data-studio-preview="1"] [data-edit]:hover { outline: 2px solid #ff3d5a; background: rgba(255,61,90,.06); }
+
+body[data-studio-motion="off"] .sr-hero-enter > *, body[data-studio-motion="off"] .sr-slide-in, body[data-studio-motion="off"] .sr-zoom-in { opacity: 1 !important; transform: none !important; animation: none !important; }
+body[data-studio-motion="off"] .tw-caret { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sr-hero-enter > *, .sr-slide-in, .sr-zoom-in { opacity: 1 !important; transform: none !important; animation: none !important; }
+  .hover-lit:hover::after { animation: none; }
+}
