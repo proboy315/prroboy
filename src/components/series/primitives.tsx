@@ -54,7 +54,7 @@ export function Rail({ children, label, className = "" }: { children: ReactNode;
         role="region"
         aria-label={label}
         tabIndex={0}
-        className={`rail gutter flex snap-x snap-mandatory gap-4 overflow-x-auto py-6 scroll-pl-[var(--gutter)] scroll-pr-[var(--gutter)] ${className}`}
+        className={`rail sr-stagger gutter flex snap-x snap-mandatory gap-4 overflow-x-auto py-6 scroll-pl-[var(--gutter)] scroll-pr-[var(--gutter)] ${className}`}
       >
         {children}
       </div>
