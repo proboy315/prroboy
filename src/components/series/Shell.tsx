@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import Icon from "../Icon";
 import { info, socials } from "../../lib/data";
+import { useContent } from "../../lib/studioStore";
 import { navigate, onLink } from "../../lib/router";
 import { setProfile, useProfile, viewerProfiles, type ProfileId } from "./profile";
 
@@ -24,6 +25,7 @@ export function SeriesNavbar({ currentPath }: { currentPath: string }) {
   const [menu, setMenu] = useState(false);
   const [mobile, setMobile] = useState(false);
   const profile = useProfile();
+  const content = useContent();
   const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -65,9 +67,9 @@ export function SeriesNavbar({ currentPath }: { currentPath: string }) {
         }`}
       >
         <div className="flex items-center gap-8 lg:gap-10">
-          <a href="/" onClick={onLink} className="flex items-baseline gap-2" aria-label={`${info.brand} home`}>
-            <span className="font-display text-[28px] leading-none tracking-[0.04em] text-crimson">{info.brand}</span>
-            <span className="text-[9px] font-bold tracking-[0.36em] text-mist">THE SERIES</span>
+          <a href="/" onClick={onLink} className="flex items-baseline gap-2" aria-label={`${content.brand} home`}>
+            <span className="font-display text-[28px] leading-none tracking-[0.04em] text-crimson">{content.brand}</span>
+            <span className="text-[9px] font-bold tracking-[0.36em] text-mist">DEVELOPER PORTFOLIO</span>
           </a>
           <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary">
             {links.map((item) => (
@@ -99,7 +101,7 @@ export function SeriesNavbar({ currentPath }: { currentPath: string }) {
               onClick={() => setMenu((value) => !value)}
               aria-haspopup="menu"
               aria-expanded={menu}
-              aria-label={`Viewing as ${current.name}. Switch profile`}
+              aria-label={`Section priority: ${current.name}. Change preference`}
               className="flex items-center gap-2 rounded-md p-1"
             >
               <ProfileAvatar id={profile} size="sm" />
@@ -112,7 +114,7 @@ export function SeriesNavbar({ currentPath }: { currentPath: string }) {
                 role="menu"
                 className="absolute right-0 top-12 w-64 origin-top-right rounded-xl border border-white/10 bg-ink-2/95 p-2 shadow-2xl backdrop-blur-xl"
               >
-                <p className="px-3 pb-2 pt-1 text-[10px] font-semibold tracking-[0.24em] text-smoke">WHO&apos;S WATCHING?</p>
+                <p className="px-3 pb-2 pt-1 text-[10px] font-semibold tracking-[0.24em] text-smoke">VIEW PREFERENCES</p>
                 {viewerProfiles.map((item) => (
                   <button
                     key={item.id}
@@ -165,6 +167,7 @@ export function SeriesNavbar({ currentPath }: { currentPath: string }) {
 }
 
 export function SeriesFooter() {
+  const content = useContent();
   const year = new Date().getFullYear();
   const explore: [string, string][] = [
     ["Home", "/"],
@@ -180,16 +183,17 @@ export function SeriesFooter() {
     ["Press", "/press"],
     ["Mentions", "/mentions"],
     ["Privacy", "/privacy"],
+    ["Owner studio", "/admin"],
   ];
   const linkClass = "text-sm text-mist transition hover:text-bone";
   return (
     <footer className="mt-24 border-t border-white/10 bg-ink-2/60">
       <div className="gutter mx-auto grid max-w-[1440px] gap-10 py-16 lg:grid-cols-[minmax(0,1.5fr)_repeat(3,minmax(0,1fr))]">
         <div>
-          <p className="font-display text-5xl leading-none text-crimson">{info.brand}</p>
-          <p className="mt-1 text-[10px] font-bold tracking-[0.36em] text-mist">THE SERIES</p>
-          <p className="mt-5 max-w-sm text-sm leading-relaxed text-mist">{info.heroDescription}</p>
-          <p className="mt-5 text-xs text-smoke">{info.location}</p>
+          <p className="font-display text-5xl leading-none text-crimson">{content.brand}</p>
+          <p className="mt-1 text-[10px] font-bold tracking-[0.36em] text-mist">FULL-STACK DEVELOPER</p>
+          <p className="mt-5 max-w-sm text-sm leading-relaxed text-mist">{content.heroDescription}</p>
+          <p className="mt-5 text-xs text-smoke">{content.location}</p>
         </div>
         <div>
           <h2 className="text-[11px] font-bold uppercase tracking-[0.28em] text-smoke">Explore</h2>
@@ -235,7 +239,7 @@ export function SeriesFooter() {
       </div>
       <div className="gutter mx-auto flex max-w-[1440px] flex-wrap justify-between gap-3 border-t border-white/5 py-6 text-xs text-smoke">
         <p>
-          © {year} {info.name} ({info.brand}). All rights reserved.
+          © {year} {content.name} ({content.brand}). All rights reserved.
         </p>
         <p>Built with React, TypeScript and Vite.</p>
       </div>
