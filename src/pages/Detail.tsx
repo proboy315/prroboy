@@ -2,7 +2,8 @@ import { useEffect } from "react";
 import Icon from "../components/Icon";
 import { Img } from "../components/Layout";
 import { sendEvent } from "../lib/collector";
-import { info, projects } from "../lib/data";
+import { info } from "../lib/data";
+import { getPublicProject } from "../lib/studioStore";
 import { botAuditCommit, botRepo } from "../data/botSource";
 import { onLink } from "../lib/router";
 import { breadcrumbLd, projectLd, useSeo } from "../lib/seo";
@@ -18,7 +19,7 @@ const RELATED_SERVICE: Record<string, { label: string; href: string }> = {
 const sideHeading = "text-[11px] font-bold uppercase tracking-[0.28em] text-smoke";
 
 export function ProjectPage({ slug }: { slug: string }) {
-  const p = projects.find((x) => x.slug === slug);
+  const p = getPublicProject(slug);
   const trail: [string, string][] = [
     ["Home", "/"],
     ["Projects", "/projects"],
