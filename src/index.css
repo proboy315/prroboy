@@ -4,6 +4,7 @@
 @import "./styles/vip-classic.css";
 @import "./styles/series.css";
 @import "./styles/experience.css";
+@import "./styles/intro.css";
 @source "./";
 /* Inter is loaded from the system stack; the previous self-hosted file was absent and caused a 404. */
 /* Series theme display faces, self-hosted so the theme never depends on a third-party font request. */
