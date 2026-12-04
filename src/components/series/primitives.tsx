@@ -17,18 +17,23 @@ export function SectionHead({
   title,
   synopsis,
   action,
+  editId,
+  motion = "reveal",
 }: {
   kicker: string;
   title: string;
   synopsis?: string;
   action?: ReactNode;
+  editId?: string;
+  motion?: "reveal" | "slide" | "zoom";
 }) {
+  const motionClass = motion === "slide" ? "sr-slide-in" : motion === "zoom" ? "sr-zoom-in" : "sr-reveal";
   return (
-    <div className="gutter sr-reveal mb-8 flex flex-wrap items-end justify-between gap-6">
+    <div className={`gutter ${motionClass} mb-8 flex flex-wrap items-end justify-between gap-6`}>
       <div>
-        <p className="sr-kicker mb-3">{kicker}</p>
-        <h2 className="font-display text-[clamp(3.2rem,8vw,7rem)] leading-[0.85] text-bone">{title}</h2>
-        {synopsis && <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-mist">{synopsis}</p>}
+        <p className="sr-kicker mb-3" data-edit={editId ? `${editId}-kicker` : undefined}>{kicker}</p>
+        <h2 className="font-display text-[clamp(3.2rem,8vw,7rem)] leading-[0.85] text-bone" data-edit={editId ? `${editId}-title` : undefined}>{title}</h2>
+        {synopsis && <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-mist" data-edit={editId ? `${editId}-synopsis` : undefined}>{synopsis}</p>}
       </div>
       {action}
     </div>
@@ -127,56 +132,49 @@ export function EpisodeCard({
   );
 }
 
-/** Large "Original" card for a real project. */
+/** Featured project card with a clean, screenshot-first presentation. */
 export function ProjectCard({ project, onDetails }: { project: Project; onDetails?: (project: Project) => void }) {
   return (
-    <article className="group w-[86vw] shrink-0 snap-start sm:w-[62vw] lg:w-[46vw] xl:w-[42vw]">
-      <div className="relative aspect-[4/5] overflow-hidden rounded-2xl ring-1 ring-white/10 transition duration-500 group-hover:ring-white/25 sm:aspect-[16/11] lg:aspect-auto lg:h-[62vh]">
-        <img
-          src={project.image}
-          alt=""
-          loading="lazy"
-          decoding="async"
-          className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.4s] ease-cine group-hover:scale-[1.07]"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/10" />
-        <div className="absolute left-5 top-5 flex items-center gap-2 sm:left-7 sm:top-7">
-          <span aria-hidden="true" className="font-display text-xl leading-none text-crimson-2">
-            P
-          </span>
-          <span className="text-[10px] font-bold tracking-[0.34em] text-bone/80">ORIGINAL</span>
+    <article className="group w-[86vw] shrink-0 snap-start sm:w-[70vw] lg:w-[52vw] xl:w-[46vw]">
+      <div className="hover-lit flex h-full flex-col rounded-xl bg-ink-2 ring-1 ring-white/10 transition duration-500 group-hover:ring-white/25">
+        <div className="p-3 pb-0 sm:p-4 sm:pb-0">
+          <div className="screenshot-card">
+            <div className="screenshot-chrome" aria-hidden="true">
+              <i /><i /><i />
+              <span>/projects/{project.slug}</span>
+            </div>
+            <img
+              src={project.image}
+              alt={`${project.title} interface screenshot`}
+              loading="lazy"
+              decoding="async"
+              width={1000}
+              height={563}
+            />
+          </div>
         </div>
-        {project.year && (
-          <span className="absolute right-5 top-5 rounded border border-white/30 px-1.5 py-px text-[10px] font-bold text-bone sm:right-7 sm:top-7">
-            {project.year}
-          </span>
-        )}
-        <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7">
-          <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-mist">{project.category}</p>
-          <h3 className="font-display text-[clamp(2.4rem,5vw,4.6rem)] leading-[0.88] tracking-wide text-bone">{project.title}</h3>
-          <p className="mt-3 max-w-md line-clamp-3 text-sm leading-relaxed text-bone/75 sm:text-[15px]">{project.summary}</p>
-          <div className="mt-4 flex flex-wrap gap-1.5">
+        <div className="flex flex-1 flex-col p-5 sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-crimson-2">{project.category}</p>
+            <div className="flex items-center gap-2">
+              {project.featured && <span className="rounded border border-crimson-2/40 bg-crimson/10 px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.18em] text-crimson-2">Featured</span>}
+              {project.year && <span className="text-[10px] text-smoke">{project.year}</span>}
+            </div>
+          </div>
+          <h3 className="mt-2 font-display text-[clamp(2rem,4vw,3.4rem)] leading-[0.92] tracking-wide text-bone">{project.title}</h3>
+          <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-bone/70">{project.summary}</p>
+          <div className="mt-3 flex flex-wrap gap-1.5">
             {project.technologies.slice(0, 4).map((tech) => (
-              <span key={tech} className="rounded-full bg-black/35 px-2.5 py-1 text-[11px] font-medium text-bone/90 backdrop-blur">
-                {tech}
-              </span>
+              <span key={tech} className="sr-chip">{tech}</span>
             ))}
           </div>
-          <div className="mt-5 flex flex-wrap items-center gap-3">
-            <a
-              href={`/projects/${project.slug}`}
-              onClick={onLink}
-              className="flex min-h-11 items-center gap-2 rounded-md bg-bone px-5 text-sm font-bold text-ink transition hover:bg-white"
-            >
-              <span aria-hidden="true">▶</span> Open
+          <div className="mt-4 flex flex-wrap items-center gap-3 pt-1">
+            <a href={`/projects/${project.slug}`} onClick={onLink} className="flex min-h-11 items-center gap-2 rounded-md bg-bone px-5 text-sm font-bold text-ink transition hover:bg-white">
+              View project <span aria-hidden="true">→</span>
             </a>
             {onDetails && (
-              <button
-                type="button"
-                onClick={() => onDetails(project)}
-                className="flex min-h-11 items-center gap-2 rounded-md border border-white/25 bg-black/30 px-4 text-sm font-semibold text-bone backdrop-blur transition hover:border-bone"
-              >
-                Details
+              <button type="button" onClick={() => onDetails(project)} className="flex min-h-11 items-center gap-2 rounded-md border border-white/20 px-4 text-sm font-semibold text-bone transition hover:border-bone">
+                Quick details
               </button>
             )}
           </div>
