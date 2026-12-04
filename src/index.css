@@ -3,24 +3,9 @@
 @import "./styles/proboy-ui.css";
 @import "./styles/vip-classic.css";
 @import "./styles/series.css";
+@import "./styles/experience.css";
 @source "./";
-/* Self-hosted Inter (OFL, see /fonts/Inter-OFL.txt). No runtime request to Google. */
-@font-face {
-  font-family: Inter;
-  src: url("/fonts/inter-latin-var.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 300 900;
-  font-display: swap;
-}
-/* Metric-matched fallback: swapping Inter in does not move text (fixes CLS on /proboy-md). */
-@font-face {
-  font-family: "Inter Fallback";
-  src: local("Arial"), local("Helvetica Neue"), local("Liberation Sans");
-  size-adjust: 107.4%;
-  ascent-override: 90%;
-  descent-override: 22%;
-  line-gap-override: 0%;
-}
+/* Inter is loaded from the system stack; the previous self-hosted file was absent and caused a 404. */
 /* Series theme display faces, self-hosted so the theme never depends on a third-party font request. */
 @font-face {
   font-family: "Bebas Neue";
