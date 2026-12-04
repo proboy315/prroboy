@@ -1,5 +1,7 @@
 import Icon from "../components/Icon";
-import { info, projects, site } from "../lib/data";
+import { info, site } from "../lib/data";
+import { useContent } from "../lib/studioStore";
+import { usePublicProjects } from "../lib/studioStore";
 import { onLink } from "../lib/router";
 import { breadcrumbLd, personLd, useSeo } from "../lib/seo";
 import { Crumbs } from "../components/series/primitives";
@@ -22,6 +24,8 @@ const APPROACH = [
 const label = "text-[10px] font-bold uppercase tracking-[0.28em] text-smoke";
 
 export default function AboutPage() {
+  const content = useContent();
+  const projects = usePublicProjects();
   const trail: [string, string][] = [
     ["Home", "/"],
     ["About", "/about"],
@@ -37,7 +41,7 @@ export default function AboutPage() {
       {
         "@context": "https://schema.org",
         "@type": "ProfilePage",
-        name: `About ${info.name} (${info.brand})`,
+        name: `About ${content.name} (${content.brand})`,
         url: `${site}/about`,
         mainEntity: { "@id": `${site}/#person` },
       },
@@ -51,8 +55,8 @@ export default function AboutPage() {
 
       <header className="sr-reveal max-w-4xl">
         <p className="sr-kicker">Biography &amp; Technical Profile</p>
-        <h1 className="sr-page-title mt-4 text-bone">ABOUT {info.name.toUpperCase()}</h1>
-        <p className="mt-5 font-serif text-[clamp(1.5rem,3vw,2.4rem)] italic leading-[1.15] text-bone">{info.introEmphasis}</p>
+        <h1 className="sr-page-title mt-4 text-bone">ABOUT {content.name.toUpperCase()}</h1>
+        <p className="mt-5 font-serif text-[clamp(1.5rem,3vw,2.4rem)] italic leading-[1.15] text-bone">{content.introEmphasis}</p>
       </header>
 
       <section className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-14" aria-labelledby="background-heading">
@@ -69,13 +73,13 @@ export default function AboutPage() {
           <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/90 to-transparent" />
           <div className="absolute bottom-5 left-5 right-5">
             <p className="text-[10px] font-bold tracking-[0.3em] text-crimson-2">{info.brand}</p>
-            <p className="font-display text-3xl leading-none text-bone">{info.name}</p>
+            <p className="font-display text-3xl leading-none text-bone">{content.name}</p>
           </div>
         </div>
 
         <div className="sr-prose">
           <h2 id="background-heading">Background</h2>
-          {info.about.map((paragraph) => (
+          {content.about.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
 
@@ -89,7 +93,7 @@ export default function AboutPage() {
             </div>
             <div className="bg-ink-2 p-5">
               <p className={label}>Location</p>
-              <p className="mt-2 text-base font-semibold text-bone">{info.location}</p>
+              <p className="mt-2 text-base font-semibold text-bone">{content.location}</p>
               <p className="mt-0.5 text-xs text-mist">{info.availability}</p>
             </div>
           </div>
@@ -141,7 +145,7 @@ export default function AboutPage() {
       <section className="mt-20" aria-labelledby="approach-heading">
         <p className="sr-kicker">Engineering Approach</p>
         <h2 id="approach-heading" className="mt-3 font-display text-[clamp(2.4rem,5vw,4rem)] leading-[0.9] text-bone">
-          How {info.name} Builds Software
+          How {content.name} Builds Software
         </h2>
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           {APPROACH.map((item) => (
@@ -177,7 +181,7 @@ export default function AboutPage() {
       <section className="mt-20" aria-labelledby="selected-projects-heading">
         <p className="sr-kicker">Selected work</p>
         <h2 id="selected-projects-heading" className="mt-3 font-display text-[clamp(2.4rem,5vw,4rem)] leading-[0.9] text-bone">
-          Projects by {info.name}
+          Projects by {content.name}
         </h2>
         <ul className="mt-8 grid gap-4 md:grid-cols-2">
           {projects.map((project) => (
