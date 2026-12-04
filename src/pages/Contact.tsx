@@ -1,6 +1,7 @@
 import ContactForm from "../components/ContactForm";
 import Icon from "../components/Icon";
 import { info, site } from "../lib/data";
+import { useContent } from "../lib/studioStore";
 import { onLink } from "../lib/router";
 import { breadcrumbLd, personLd, useSeo } from "../lib/seo";
 import { Crumbs } from "../components/series/primitives";
@@ -8,6 +9,7 @@ import { Crumbs } from "../components/series/primitives";
 const sideHeading = "text-[11px] font-bold uppercase tracking-[0.28em] text-smoke";
 
 export default function ContactPage() {
+  const content = useContent();
   const trail: [string, string][] = [
     ["Home", "/"],
     ["Contact", "/contact"],
@@ -23,7 +25,7 @@ export default function ContactPage() {
       {
         "@context": "https://schema.org",
         "@type": "ContactPage",
-        name: `Contact ${info.name} (${info.brand})`,
+        name: `Contact ${content.name} (${content.brand})`,
         url: `${site}/contact`,
         mainEntity: { "@id": `${site}/#person` },
       },
@@ -38,7 +40,7 @@ export default function ContactPage() {
         <p className="sr-kicker">Contact &amp; Inquiries</p>
         <h1 className="sr-page-title mt-4 text-bone">START A CONVERSATION</h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-bone/80">
-          Tell {info.name} ({info.brand}) about your web app, WhatsApp bot, Shopify store or AI automation. Use the form, email or
+          Tell {content.name} ({content.brand}) about your web app, WhatsApp bot, Shopify store or AI automation. Use the form, email or
           WhatsApp — whichever is easiest. {info.availability}.
         </p>
       </header>
@@ -58,8 +60,8 @@ export default function ContactPage() {
             <h2 className={sideHeading}>Direct Contact Details</h2>
             <ul className="mt-4 space-y-3 text-sm">
               <li>
-                <a href={`mailto:${info.email}`} className="flex items-center gap-3 text-bone transition hover:text-crimson-2">
-                  <Icon name="mail" className="h-4 w-4 text-crimson-2" /> {info.email}
+                <a href={`mailto:${content.email}`} className="flex items-center gap-3 text-bone transition hover:text-crimson-2">
+                  <Icon name="mail" className="h-4 w-4 text-crimson-2" /> {content.email}
                 </a>
               </li>
               <li>
@@ -73,7 +75,7 @@ export default function ContactPage() {
                 </a>
               </li>
               <li className="flex items-center gap-3 text-mist">
-                <Icon name="pin" className="h-4 w-4 text-crimson-2" /> {info.location}
+                <Icon name="pin" className="h-4 w-4 text-crimson-2" /> {content.location}
               </li>
             </ul>
           </div>
