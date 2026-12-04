@@ -87,6 +87,10 @@ export async function preloadRoute(rawPath: string): Promise<ReactElement> {
     return <C />;
   }
   if (path === "/admin") {
+    const { default: C } = await import("../pages/Studio");
+    return <C />;
+  }
+  if (path === "/admin/repository") {
     const { default: C } = await import("../pages/Admin");
     return <C />;
   }
