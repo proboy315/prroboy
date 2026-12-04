@@ -11,7 +11,7 @@ function Crest() {
   );
 }
 
-/** Opening sequence, then "Who's watching?". Plays once per session on the home page. */
+/** Optional opening card retained for compatibility. The blocking gate is disabled in profile.ts. */
 export function ProfileGate() {
   const [stage, setStage] = useState<"opening" | "profiles">("opening");
   const [leaving, setLeaving] = useState(false);
@@ -41,19 +41,19 @@ export function ProfileGate() {
   }, [leave]);
 
   return (
-    <div className={`sr-gate ${leaving ? "sr-gate-out" : ""}`} role="dialog" aria-modal="true" aria-label="Choose a viewer profile">
+    <div className={`sr-gate ${leaving ? "sr-gate-out" : ""}`} role="dialog" aria-modal="true" aria-label="Portfolio introduction">
       <div className="sr-letterbox top-0" />
       <div className="sr-letterbox bottom-0" />
       {stage === "opening" ? (
         <div className="sr-crest absolute inset-0 flex flex-col items-center justify-center gap-5 px-6 text-center">
           <Crest />
-          <p className="text-xs font-semibold tracking-[0.5em] text-mist">A PROBOY ORIGINAL</p>
+          <p className="text-xs font-semibold tracking-[0.5em] text-mist">PROBOY · DEVELOPER PORTFOLIO</p>
           <p className="font-display text-[clamp(3rem,10vw,7rem)] leading-[0.85] text-bone">{info.name.toUpperCase()}</p>
-          <p className="text-[11px] font-bold tracking-[0.62em] text-crimson-2">THE SERIES</p>
+          <p className="text-[11px] font-bold tracking-[0.62em] text-crimson-2">FULL-STACK DEVELOPER</p>
         </div>
       ) : (
         <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center">
-          <p className="text-[11px] font-bold uppercase tracking-[0.5em] text-crimson-2">A PROBOY ORIGINAL</p>
+          <p className="text-[11px] font-bold uppercase tracking-[0.5em] text-crimson-2">PROBOY · DEVELOPER PORTFOLIO</p>
           <h2 className="mt-4 font-display text-[clamp(2.6rem,7vw,5.5rem)] leading-none text-bone">Who&apos;s watching?</h2>
           <div className="mt-10 grid grid-cols-2 gap-5 sm:grid-cols-4 sm:gap-7">
             {viewerProfiles.map((profile, i) => (
