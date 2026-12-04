@@ -1,13 +1,15 @@
 import { useMemo, useState } from "react";
 import Icon from "../components/Icon";
-import { demos, info, projects, site } from "../lib/data";
+import { demos, info, site } from "../lib/data";
+import { usePublicProjects } from "../lib/studioStore";
 import { onLink } from "../lib/router";
 import { breadcrumbLd, personLd, useSeo } from "../lib/seo";
 import { Crumbs, EpisodeCard, Rail } from "../components/series/primitives";
 
 export default function ProjectsPage() {
+  const projects = usePublicProjects();
   const [cat, setCat] = useState("All");
-  const categories = useMemo(() => ["All", ...new Set(projects.map((p) => p.category))], []);
+  const categories = useMemo(() => ["All", ...new Set(projects.map((p) => p.category))], [projects]);
   const filtered = projects.filter((p) => cat === "All" || p.category === cat);
   const trail: [string, string][] = [
     ["Home", "/"],
@@ -103,14 +105,19 @@ export default function ProjectsPage() {
       <ul className="mt-8 grid gap-6 md:grid-cols-2">
         {filtered.map((p) => (
           <li key={p.slug} className="group overflow-hidden rounded-2xl bg-ink-2 ring-1 ring-white/10 transition hover:ring-crimson-2/60">
-            <a href={`/projects/${p.slug}`} onClick={onLink} className="block aspect-[16/9] overflow-hidden">
-              <img
-                src={p.image}
-                alt={`${p.title} preview`}
-                loading="lazy"
-                decoding="async"
-                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-              />
+            <a href={`/projects/${p.slug}`} onClick={onLink} className="block p-3 pb-0 sm:p-4 sm:pb-0">
+              <div className="screenshot-card">
+                <div className="screenshot-chrome" aria-hidden="true"><i /><i /><i /><span>/projects/{p.slug}</span></div>
+                <img
+                  src={p.image}
+                  alt={`${p.title} interface screenshot`}
+                  loading="lazy"
+                  decoding="async"
+                  width={1000}
+                  height={563}
+                  className="transition-transform duration-700 group-hover:scale-[1.02]"
+                />
+              </div>
             </a>
             <div className="p-6">
               <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.24em]">
