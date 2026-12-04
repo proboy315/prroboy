@@ -142,6 +142,7 @@ export const personLd = () => ({
     "https://t.me/itx_proboy",
     "https://www.tiktok.com/@itx_proboy",
     "https://instagram.com/itx___proboy",
+    "https://www.facebook.com/profile.php?id=100093176537267",
   ],
   knowsAbout: [
     "Full-Stack Web Development",
@@ -161,6 +162,16 @@ export const personLd = () => ({
     "Technical SEO",
     "Answer Engine Optimization (AEO)",
     "Web Security & Web Crypto API",
+    "Vite",
+    "Tailwind CSS",
+    "Authentication & Sessions",
+    "Firebase / Firestore CRUD",
+    "Shopify Online Store 2.0",
+    "Gemini API & Automation",
+    "AEO, GEO & LLMO",
+    "Web Performance & Core Web Vitals",
+    "Linux, Vercel, Netlify & Render",
+    "Git & Open Source",
   ],
 });
 
