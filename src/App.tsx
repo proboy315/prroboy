@@ -2,6 +2,7 @@ import { useEffect, useState, useSyncExternalStore, type ReactElement } from "re
 import { Analytics } from "@vercel/analytics/react";
 import { info } from "./lib/data";
 import { replayBrokenImageErrors } from "./lib/imageFallback";
+import { applyStudioPatches, applyStudioToDom } from "./lib/studioStore";
 import { analyticsAllowed, getConsent, sendPageView, subscribeConsent } from "./lib/collector";
 import { isPreviewMode, useSiteConfig } from "./lib/siteConfig";
 import { AnnouncementPill, MaintenanceOverlay, PreviewBadge, PrivacyNotice, ScrollProgress } from "./components/SiteShell";
@@ -51,6 +52,12 @@ export default function App({ path, page }: { path: string; page: ReactElement }
   const gate = useGate();
 
   useEffect(() => {
+    applyStudioToDom();
+    const patchTimer = window.setTimeout(() => applyStudioPatches(), 80);
+    return () => window.clearTimeout(patchTimer);
+  }, [path]);
+
+  useEffect(() => {
     const sweep = () => replayBrokenImageErrors();
     sweep();
     const timer = window.setTimeout(sweep, 1200);
@@ -74,8 +81,8 @@ export default function App({ path, page }: { path: string; page: ReactElement }
       { threshold: 0.08 }
     );
     const observe = (node: Element) => {
-      if (node.matches(".sr-reveal:not(.in), .reveal:not(.in)")) io.observe(node);
-      node.querySelectorAll(".sr-reveal:not(.in), .reveal:not(.in)").forEach((element) => io.observe(element));
+      if (node.matches(".sr-reveal:not(.in), .reveal:not(.in), .sr-slide-in:not(.in), .sr-zoom-in:not(.in)")) io.observe(node);
+      node.querySelectorAll(".sr-reveal:not(.in), .reveal:not(.in), .sr-slide-in:not(.in), .sr-zoom-in:not(.in)").forEach((element) => io.observe(element));
     };
     const main = document.getElementById("main");
     if (main) observe(main);
@@ -93,7 +100,7 @@ export default function App({ path, page }: { path: string; page: ReactElement }
     };
   }, [path, gate]);
 
-  const isAdmin = path === "/admin";
+  const isAdmin = path === "/admin" || path.startsWith("/admin/");
 
   useEffect(() => {
     if (path !== "/404") void sendPageView(path);
