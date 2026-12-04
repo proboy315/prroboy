@@ -3,6 +3,9 @@ import { Analytics } from "@vercel/analytics/react";
 import { info } from "./lib/data";
 import { replayBrokenImageErrors } from "./lib/imageFallback";
 import { applyStudioPatches, applyStudioToDom } from "./lib/studioStore";
+import { playPageTransition } from "./lib/effects";
+import { INTRO_EVENT, shouldAutoIntro } from "./lib/intro";
+import Intro, { CursorGlow } from "./components/series/Intro";
 import { analyticsAllowed, getConsent, sendPageView, subscribeConsent } from "./lib/collector";
 import { isPreviewMode, useSiteConfig } from "./lib/siteConfig";
 import { AnnouncementPill, MaintenanceOverlay, PreviewBadge, PrivacyNotice, ScrollProgress } from "./components/SiteShell";
@@ -50,11 +53,23 @@ function OptionalAnalytics() {
 
 export default function App({ path, page }: { path: string; page: ReactElement }) {
   const gate = useGate();
+  const isAdmin = path === "/admin" || path.startsWith("/admin/");
+  const [intro, setIntro] = useState(() => shouldAutoIntro(path));
+
+  useEffect(() => {
+    const replay = () => setIntro(true);
+    window.addEventListener(INTRO_EVENT, replay);
+    return () => window.removeEventListener(INTRO_EVENT, replay);
+  }, []);
 
   useEffect(() => {
     applyStudioToDom();
     const patchTimer = window.setTimeout(() => applyStudioPatches(), 80);
-    return () => window.clearTimeout(patchTimer);
+    const enterTimer = window.setTimeout(() => playPageTransition(), 40);
+    return () => {
+      window.clearTimeout(patchTimer);
+      window.clearTimeout(enterTimer);
+    };
   }, [path]);
 
   useEffect(() => {
@@ -78,11 +93,12 @@ export default function App({ path, page }: { path: string; page: ReactElement }
             io.unobserve(e.target);
           }
         }),
-      { threshold: 0.08 }
+      { threshold: 0.06, rootMargin: "0px 0px -6% 0px" }
     );
     const observe = (node: Element) => {
-      if (node.matches(".sr-reveal:not(.in), .reveal:not(.in), .sr-slide-in:not(.in), .sr-zoom-in:not(.in)")) io.observe(node);
-      node.querySelectorAll(".sr-reveal:not(.in), .reveal:not(.in), .sr-slide-in:not(.in), .sr-zoom-in:not(.in)").forEach((element) => io.observe(element));
+      const revealSelector = ".sr-reveal:not(.in), .reveal:not(.in), .sr-slide-in:not(.in), .sr-zoom-in:not(.in), .sr-stagger:not(.in)";
+      if (node.matches(revealSelector)) io.observe(node);
+      node.querySelectorAll(revealSelector).forEach((element) => io.observe(element));
     };
     const main = document.getElementById("main");
     if (main) observe(main);
@@ -99,8 +115,6 @@ export default function App({ path, page }: { path: string; page: ReactElement }
       io.disconnect();
     };
   }, [path, gate]);
-
-  const isAdmin = path === "/admin" || path.startsWith("/admin/");
 
   useEffect(() => {
     if (path !== "/404") void sendPageView(path);
@@ -120,7 +134,7 @@ export default function App({ path, page }: { path: string; page: ReactElement }
   return (
     <div data-proboy-route={path} className="min-h-screen bg-ink text-bone overflow-x-clip relative">
       <div className="grain" aria-hidden />
-      <div inert={gate || maintenance}>
+      <div inert={gate || maintenance || intro}>
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:rounded focus:bg-crimson focus:px-4 focus:py-2 focus:text-white"
@@ -140,6 +154,8 @@ export default function App({ path, page }: { path: string; page: ReactElement }
       <PreviewBadge />
       <MaintenanceOverlay path={path} />
       {gate && <ProfileGate />}
+      {intro && !maintenance && <Intro onDone={() => setIntro(false)} />}
+      <CursorGlow />
       <OptionalAnalytics />
     </div>
   );
