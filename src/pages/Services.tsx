@@ -3,7 +3,8 @@ import Icon from "../components/Icon";
 import ServiceProofBlock from "../components/ServiceProofs";
 import { serviceEvidence } from "../data/serviceEvidence";
 import { sendEvent } from "../lib/collector";
-import { getService, info, projects, services } from "../lib/data";
+import { getService, info, services } from "../lib/data";
+import { usePublicProjects } from "../lib/studioStore";
 import { onLink } from "../lib/router";
 import { breadcrumbLd, faqLd, personLd, serviceLd, useSeo } from "../lib/seo";
 import { Crumbs } from "../components/series/primitives";
@@ -166,6 +167,7 @@ export function ServicesHub() {
 }
 
 export function ServiceDetailPage({ slug }: { slug: string }) {
+  const projects = usePublicProjects();
   const svc = getService(slug);
   const trail: [string, string][] = [
     ["Home", "/"],
