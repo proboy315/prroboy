@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { info, services } from "../lib/data";
+import { useContent } from "../lib/studioStore";
 import { sendEvent } from "../lib/collector";
 import { track } from "../lib/measure";
 import Icon from "./Icon";
@@ -30,6 +31,7 @@ const emailRegex = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/;
 const phoneRegex = /^[+]?[\d ()-]{7,30}$/;
 
 export default function ContactForm({ compact = false }: { compact?: boolean }) {
+  const content = useContent();
   const [channel, setChannel] = useState<Channel>("relay");
   const [values, setValues] = useState<FormValues>(INITIAL);
   const [errors, setErrors] = useState<FormErrors>({});
@@ -98,7 +100,7 @@ export default function ContactForm({ compact = false }: { compact?: boolean }) 
   };
 
   const formattedBody = [
-    `Hello Shahan Ali,`,
+    `Hello ${content.name},`,
     ``,
     `Name: ${values.name.trim() || "-"}`,
     values.email.trim() ? `Email: ${values.email.trim()}` : null,
@@ -112,7 +114,7 @@ export default function ContactForm({ compact = false }: { compact?: boolean }) 
     .join("\n");
 
   const whatsappHref = `${info.whatsapp}?text=${encodeURIComponent(formattedBody)}`;
-  const mailtoHref = `mailto:${info.email}?subject=${encodeURIComponent(
+  const mailtoHref = `mailto:${content.email}?subject=${encodeURIComponent(
     `[PROBOY Inquiry] ${values.subject.trim() || "Project Inquiry"}`
   )}&body=${encodeURIComponent(formattedBody)}`;
 
@@ -485,7 +487,7 @@ export default function ContactForm({ compact = false }: { compact?: boolean }) 
             </a>{" "}
             or{" "}
             <a href={mailtoHref} className="underline text-red-300 hover:text-white">
-              {info.email}
+              {content.email}
             </a>
             .
           </p>
