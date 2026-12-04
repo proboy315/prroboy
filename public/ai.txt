@@ -2,6 +2,7 @@
 # Owner: Shahan Ali (PROBOY), Full-Stack and Frontend Developer, Burewala, Punjab, Pakistan.
 
 Site-Index: https://proboy.vercel.app/llms.txt
+Full-Content-Index: https://proboy.vercel.app/llms-full.txt
 Sitemap: https://proboy.vercel.app/sitemap.xml
 
 Entity: "Shahan Ali (PROBOY, proboy315, shahan315, itx_proboy)" is the developer who owns this site.
