@@ -96,3 +96,37 @@ Observations:
 - Other unrelated people named Shahan Ali exist, including a developer portfolio in Lahore and a designer profile in Gilgit. This site now states the disambiguation explicitly in its FAQ, `llms.txt` and `ai.txt`.
 - No claim is made about ranking positions. Stale snippets can persist after the repository has changed and require recrawl/removal requests in Google Search Console, which was not accessible.
 - External profile edits (Gravatar email/portfolio link, LinkedIn, YouTube, etc.) were not performed because they require owner access and approval.
+
+## Entrance intro and motion polish (follow-up)
+
+- Added a short identity curtain (`src/components/series/Intro.tsx`) using the existing ink/crimson/gold identity.
+  It draws the PB crest, reveals the PROBOY wordmark letter-by-letter, states the real role and location, and closes
+  automatically in about 2.7 seconds.
+- The intro is skippable with a visible button or Escape, focuses the skip control, marks the page inert while open,
+  locks body scroll only for its short duration, and is announced as a labelled modal.
+- It plays once per browser session, is disabled for reduced-motion users, the studio preview and the admin workspace.
+  A "Replay intro" control was added to the public footer.
+- Added page-wide motion infrastructure: route transitions, cursor spotlight, hero portrait parallax, animated scroll
+  cue, masked section headings, expanding kicker rules, staggered rails/grids/FAQ rows, card lift, image sheen,
+  button glare, tab-panel transitions and opened-answer transitions.
+- Press, mentions, privacy, blog, article and documentation sections use native view-timeline entrances where supported.
+- All new motion respects `prefers-reduced-motion`, the studio motion switch and the owner's global motion setting.
+- Intro gating passed six logic assertions: first visit, once per session, preview skip, admin skip, motion-off skip,
+  reduced-motion skip. `tsc --noEmit` and the production build pass.
+
+## Follow-up: intro sequencing, scroll-speed motion and auto-discovery
+
+- The intro now precedes the site experience. Hero choreography, streaks and the scroll cue stay paused while the
+  curtain is open, then start when it closes. Content is present in HTML underneath but visually covered by the intro.
+- Scroll velocity controls reveal timing: a shared `--pb-reveal-dur` and `--pb-stagger-step` variable is updated by a
+  passive scroll listener, so fast scrolling completes reveals quickly and slow scrolling keeps the cinematic pace.
+  Reduced motion, studio motion-off and the owner's motion setting disable this.
+- The "Start with the proof" cards were restyled to match the Services cards: same palette gradients, large index,
+  display typography, chips and EXPLORE affordance, with content kept in normal flow to avoid overlap.
+- `scripts/generate-discovery.mjs` generates `public/sitemap.xml`, `public/llms.txt` and `public/llms-full.txt`
+  from repository projects, services, articles, docs and demos. Current output: 84 sitemap URLs.
+- Studio has a new **Auto-discovery** tab. Public projects are included automatically in site rails, project pages,
+  JSON-LD, sitemap and llms downloads. It can copy per-project AI entries and download all discovery files.
+- Static-build limitation remains explicit: browser-local studio projects appear in site pages and generated exports,
+  while global crawler visibility requires committing the downloaded files (or a configured server store) and deploying.
+- Tests: `tsc --noEmit` passes, `node scripts/generate-discovery.mjs` produces 84 URLs, production build passes.
