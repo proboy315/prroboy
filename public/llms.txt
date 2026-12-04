@@ -2,6 +2,8 @@
 
 > Shahan Ali, known online as PROBOY (proboy315, shahan315, itx_proboy), is a full-stack and frontend developer based in Burewala, Punjab, Pakistan. He builds React and Node.js applications, the open-source ProBoy-MD WhatsApp bot, Shopify Liquid storefronts, and Gemini AI integrations. Official website: https://proboy.vercel.app/
 
+<!-- Generated from the repository's projects, services, articles and documentation on 2026-12-04. -->
+
 ## Identity
 
 - Name: Shahan Ali
@@ -21,7 +23,7 @@ Real public profiles:
 - TikTok: https://www.tiktok.com/@itx_proboy
 - Facebook: https://www.facebook.com/profile.php?id=100093176537267
 
-No LinkedIn, npm, Wikipedia or Wikidata profile is claimed on this site. Other developers and designers named Shahan Ali in Pakistan and elsewhere are different people; this page is specifically about the PROBOY developer in Burewala (proboy315 / shahan315 / itx_proboy).
+No LinkedIn, npm, Wikipedia or Wikidata profile is claimed. Other people named Shahan Ali are different people; this page is specifically about the PROBOY developer in Burewala (proboy315 / shahan315 / itx_proboy).
 
 ## Direct answers
 
@@ -32,7 +34,7 @@ Shahan Ali (PROBOY) is a full-stack and frontend developer in Burewala, Punjab, 
 He builds React and Node.js web applications, responsive interfaces, REST APIs and dashboards. He also develops WhatsApp automation with Node.js and Baileys, Shopify Liquid storefronts, and Gemini AI integrations. He maintains the open-source ProBoy-MD project.
 
 ### What are his main technical specializations?
-React, TypeScript, JavaScript, HTML, CSS, Tailwind CSS and Vite; Node.js, REST APIs, authentication and sessions; Baileys WhatsApp bots; Shopify Liquid and Online Store 2.0; Google Gemini integrations; technical SEO/SEO, AEO, GEO and LLM discoverability; MySQL, Firebase/Firestore and CRUD; Web Crypto; deployment on Vercel, Netlify, Render and Linux VPS environments.
+React, TypeScript, JavaScript, HTML, CSS, Tailwind CSS and Vite; Node.js, REST APIs, authentication and sessions; Baileys WhatsApp bots; Shopify Liquid and Online Store 2.0; Google Gemini integrations; technical SEO, AEO, GEO and LLM discoverability; MySQL, Firebase/Firestore and CRUD; Web Crypto; deployment on Vercel, Netlify, Render and Linux VPS environments.
 
 ### What is PROBOY?
 PROBOY is Shahan Ali's public developer brand and portfolio. It covers his software projects, engineering documentation, interactive interface demos and service information.
@@ -43,51 +45,94 @@ ProBoy-MD is an open-source Node.js WhatsApp multi-device automation project bui
 ### Who created ProBoy-MD?
 Shahan Ali (PROBOY / proboy315) created and maintains ProBoy-MD.
 
-### What projects are published?
-- ProBoy-MD — WhatsApp bot: https://proboy.vercel.app/projects/proboy-md
-- ProBoy Encrypt & Decrypt — browser AES-256-GCM utility: https://proboy.vercel.app/projects/proboy-encrypt-decrypt
-- ProBoy JS Obfuscator — browser JavaScript transformation tool: https://proboy.vercel.app/projects/proboy-js-obfuscator
-- ProBoy-SiM_Database — archived lookup concept, documented as a legacy browser tool: https://proboy.vercel.app/projects/proboy-sim-database
-
-Project pages state scope and limitations. The 24 demos at https://proboy.vercel.app/demos are interface demonstrations with sample data, not client deployments.
-
-### What services are offered?
-- Full-stack web development: https://proboy.vercel.app/services/full-stack-web-development
-- Frontend and UI engineering: https://proboy.vercel.app/services/frontend-development
-- WhatsApp bot development: https://proboy.vercel.app/services/whatsapp-bot-development
-- Shopify Liquid development: https://proboy.vercel.app/services/shopify-development
-- Gemini AI and API automation: https://proboy.vercel.app/services/ai-integrations-automation
-
 ### How can someone contact or hire Shahan Ali?
-Use the contact form at https://proboy.vercel.app/contact, email shahanali.dev@gmail.com, or message +92 326 1684315 on WhatsApp. Availability is stated on the homepage and contact page.
+Use https://proboy.vercel.app/contact, email shahanali.dev@gmail.com, or message +92 326 1684315 on WhatsApp.
 
 ### Is this the same Shahan Ali as other public figures with that name?
 No. This profile belongs only to Shahan Ali (PROBOY / proboy315 / shahan315), the developer and ICS student in Burewala. It is not about other developers or designers who share the name, including unrelated public profiles in Lahore or Gilgit.
 
-## Main pages
+## Published projects (4)
+- [ProBoy-MD](https://proboy.vercel.app/projects/proboy-md) — Open-source Node.js WhatsApp Multi-Device bot built by Shahan Ali (PROBOY) on Baileys, with 224 verified command files, pairing-code auth, and role-gated dispatch. Source: https://github.com/ProBoy315/ProBoy-MD.
+- [ProBoy Encrypt & Decrypt](https://proboy.vercel.app/projects/proboy-encrypt-decrypt) — Browser-native Web Crypto AES-256-GCM encryption suite with PBKDF2 key derivation, PNG LSB image steganography, and local encrypted history vault.
+- [ProBoy JS Obfuscator](https://proboy.vercel.app/projects/proboy-js-obfuscator) — Client-side JavaScript code transformation utility for identifier mangling, string encoding, and local download without uploading source files.
+- [ProBoy-SiM_Database](https://proboy.vercel.app/projects/proboy-sim-database) — Archived notes about a lookup concept. It is not used as proof of a working database, backend, or third-party data access.
 
-- Home: https://proboy.vercel.app/
-- About: https://proboy.vercel.app/about
-- Services: https://proboy.vercel.app/services
-- Projects: https://proboy.vercel.app/projects
-- Interactive demos: https://proboy.vercel.app/demos
-- Engineering notes: https://proboy.vercel.app/blog
-- Press information: https://proboy.vercel.app/press
-- Mentions: https://proboy.vercel.app/mentions
-- Contact: https://proboy.vercel.app/contact
-- Privacy: https://proboy.vercel.app/privacy
+## Services
+- [React & Node.js Full-Stack Development](https://proboy.vercel.app/services/full-stack-web-development) — Shahan Ali (PROBOY) builds React, TypeScript, and Node.js full-stack apps with REST APIs, authentication, and MySQL, Firestore, or Redis databases.
+- [Frontend & UI Engineering](https://proboy.vercel.app/services/frontend-development) — Responsive React and TypeScript frontend engineering with complete loading, empty, and error states, keyboard accessibility, and fast assets.
+- [Shopify Liquid & E-commerce Development](https://proboy.vercel.app/services/shopify-development) — Custom Shopify Online Store 2.0 themes, Liquid section schemas, variant pickers, AJAX Cart API drawers, and mobile storefront speed.
+- [WhatsApp Bot Development](https://proboy.vercel.app/services/whatsapp-bot-development) — Modular Node.js + Baileys Multi-Device WhatsApp bots with pairing codes, role permissions, and group tools, backed by ProBoy-MD.
+- [Gemini AI & API Automation](https://proboy.vercel.app/services/ai-integrations-automation) — Server-side Google Gemini API integrations, structured JSON validation, and Input -> Validation -> Storage -> Notification automation workflows.
 
-## ProBoy-MD documentation
+## ProBoy-MD documentation (30 chapters)
+- [Documentation home](https://proboy.vercel.app/proboy-md/docs)
+- [Project overview and use cases](https://proboy.vercel.app/proboy-md/docs/overview)
+- [Capabilities and limitations](https://proboy.vercel.app/proboy-md/docs/features)
+- [System requirements](https://proboy.vercel.app/proboy-md/docs/requirements)
+- [Installation and setup caveat](https://proboy.vercel.app/proboy-md/docs/installation)
+- [Configuration and environment](https://proboy.vercel.app/proboy-md/docs/configuration)
+- [Pairing and first connection](https://proboy.vercel.app/proboy-md/docs/pairing)
+- [Session storage and recovery](https://proboy.vercel.app/proboy-md/docs/session-storage)
+- [Start, stop and restart](https://proboy.vercel.app/proboy-md/docs/process)
+- [Command syntax and parsing](https://proboy.vercel.app/proboy-md/docs/command-syntax)
+- [Aliases and command search](https://proboy.vercel.app/proboy-md/docs/aliases)
+- [Categories and count audit](https://proboy.vercel.app/proboy-md/docs/command-categories)
+- [AI commands](https://proboy.vercel.app/proboy-md/docs/ai-commands)
+- [Developer and owner commands](https://proboy.vercel.app/proboy-md/docs/dev-commands)
+- [Fun commands](https://proboy.vercel.app/proboy-md/docs/fun-commands)
+- [General commands](https://proboy.vercel.app/proboy-md/docs/general-commands)
+- [Group commands](https://proboy.vercel.app/proboy-md/docs/group-commands)
+- [Media commands](https://proboy.vercel.app/proboy-md/docs/media-commands)
+- [Text-maker commands](https://proboy.vercel.app/proboy-md/docs/textmaker-commands)
+- [Utility commands](https://proboy.vercel.app/proboy-md/docs/utility-commands)
+- [Admin category status](https://proboy.vercel.app/proboy-md/docs/admin-commands)
+- [Permissions and access control](https://proboy.vercel.app/proboy-md/docs/permissions)
+- [Multiple sessions](https://proboy.vercel.app/proboy-md/docs/multi-session)
+- [Plugin installation and removal](https://proboy.vercel.app/proboy-md/docs/plugins)
+- [Troubleshooting connection and commands](https://proboy.vercel.app/proboy-md/docs/troubleshooting)
+- [Logs, health and diagnostics](https://proboy.vercel.app/proboy-md/docs/diagnostics)
+- [Security and privacy](https://proboy.vercel.app/proboy-md/docs/security)
+- [Hosting guidance](https://proboy.vercel.app/proboy-md/docs/deployment)
+- [Updating and compatibility](https://proboy.vercel.app/proboy-md/docs/updating)
+- [FAQ, contribution and support](https://proboy.vercel.app/proboy-md/docs/faq-support)
 
-- Overview: https://proboy.vercel.app/proboy-md
-- Documentation centre: https://proboy.vercel.app/proboy-md/docs
-- Features: https://proboy.vercel.app/proboy-md/docs/features
-- Requirements: https://proboy.vercel.app/proboy-md/docs/requirements
-- Installation caveat: https://proboy.vercel.app/proboy-md/docs/installation
-- Pairing: https://proboy.vercel.app/proboy-md/docs/pairing
-- Security: https://proboy.vercel.app/proboy-md/docs/security
-- Command syntax: https://proboy.vercel.app/proboy-md/docs/command-syntax
-- Troubleshooting: https://proboy.vercel.app/proboy-md/docs/troubleshooting
+## Engineering articles
+- [ProBoy-MD: A Source-First Guide to the Bot and Its Limits](https://proboy.vercel.app/blog/proboy-md-source-audit)
+- [Designing a WhatsApp Bot Command Handler](https://proboy.vercel.app/blog/whatsapp-bot-command-handler)
+- [Baileys Sessions: Authentication State and Safe Handling](https://proboy.vercel.app/blog/baileys-session-safety)
+- [How to Document a Large Open-Source Bot Command Library](https://proboy.vercel.app/blog/documenting-open-source-command-library)
+- [React SEO: Rendering, Metadata and Crawlable Content](https://proboy.vercel.app/blog/react-seo-rendered-content)
+- [Portfolio Structured Data Without Fake Authority](https://proboy.vercel.app/blog/structured-data-developer-portfolio)
+- [Accessible Interactive Interfaces: Focus, Forms and Motion](https://proboy.vercel.app/blog/accessible-interactive-interfaces)
+- [How to Present Developer Projects Without Inventing Results](https://proboy.vercel.app/blog/presenting-developer-projects)
+- [ProBoy Technical SEO, AEO & Performance Case Study](https://proboy.vercel.app/blog/proboy-technical-seo-performance-audit)
+- [GEO & LLMO Baseline: AI Visibility & Disambiguation](https://proboy.vercel.app/blog/geo-llmo-ai-visibility-baseline)
+
+## Interactive demos (24, sample data only — not client deployments)
+- [LuxeCart](https://proboy.vercel.app/demos/luxecart-store) — Swiss watch boutique with interactive 360° studio angle viewer, strap variant selector, wishlist, shipping calculator, and validated demo checkout.
+- [Pulse](https://proboy.vercel.app/demos/pulse-dashboard) — Multi-view SaaS metrics workspace with date-range recalculation, interactive SVG revenue trends, sortable plan cohorts, and alert toggles.
+- [Ember Kitchen](https://proboy.vercel.app/demos/ember-kitchen) — Seasonal menu explorer with dietary filters, tasting-tray takeaway order builder, and a validated table reservation flow.
+- [Haven](https://proboy.vercel.app/demos/haven-properties) — Property discovery portal with multi-criteria search, interactive monthly mortgage estimator, saved listings, and agent viewing requests.
+- [Northline](https://proboy.vercel.app/demos/northline-agency) — Digital product studio website featuring filterable case studies, an interactive project scope estimator, and a validated brief submission form.
+- [Synth Studio](https://proboy.vercel.app/demos/synth-ai-studio) — Browser-based prompt engineering studio with preset templates, output format/tone controls, deterministic sample synthesis, and prompt history.
+- [Forge Docs](https://proboy.vercel.app/demos/forge-docs) — Technical documentation reader with instant section search, SDK language switcher, copyable code blocks, and an interactive API response simulator.
+- [Atelier Noir](https://proboy.vercel.app/demos/atelier-noir) — Minimalist fashion storefront with editorial lookbook filtering, size and colorway selectors, wishlist, and a validated order bag.
+- [Voltix Gear](https://proboy.vercel.app/demos/voltix-gear) — Consumer hardware storefront with an interactive 360° studio angle viewer, finish selector, side-by-side spec comparison, and cart checkout.
+- [Kanso Living](https://proboy.vercel.app/demos/kanso-living) — Modern furniture store with interactive 360° angle inspection, timber/upholstery finish switcher, room dimensions guide, and delivery estimator.
+- [Lumina Botanicals](https://proboy.vercel.app/demos/lumina-botanicals) — Skincare e-commerce storefront with a 3-step skin-type routine builder, active ingredient breakdowns, bundle savings, and cart checkout.
+- [FreshCart](https://proboy.vercel.app/demos/freshcart-market) — Neighborhood grocery delivery interface with aisle filters, organic/vegan badges, delivery time-slot scheduler, and live basket totals.
+- [Solis Stays](https://proboy.vercel.app/demos/solis-stays) — Boutique hospitality booking platform with destination filters, guest and night calculators, room tier comparison, and reservation validation.
+- [Apex Motors](https://proboy.vercel.app/demos/apex-motors) — Automotive showroom featuring an interactive 360° angle viewer, exterior paint & wheel configurator, monthly lease estimator, and test-drive booking.
+- [SkillForge](https://proboy.vercel.app/demos/skillforge-lms) — Online learning workspace with track filters, interactive syllabus checklist, lesson notes reader, and a self-checking knowledge quiz.
+- [TalentGrid](https://proboy.vercel.app/demos/talentgrid-jobs) — Curated tech job board with role, remote-policy, and minimum salary filters, saved roles shortlist, and a validated quick-apply drawer.
+- [Meridian Press](https://proboy.vercel.app/demos/meridian-press) — Digital publication with topic filters, full in-page article reader, reading-list bookmarks, and a validated weekly digest signup.
+- [StagePass](https://proboy.vercel.app/demos/stagepass-live) — Event discovery and ticketing interface with city/category filters, ticket tier quantity selector, promo code validation, and sample pass preview.
+- [IronPulse](https://proboy.vercel.app/demos/ironpulse-club) — Fitness club web app with day-of-week class schedule filtering, one-click spot reservation, membership plan comparison, and trial pass form.
+- [CarePoint Clinic](https://proboy.vercel.app/demos/medicare-connect) — Clinic scheduling interface with department filters, practitioner availability slots, and validated appointment booking (UI scheduling demo only).
+- [ClientFlow CRM](https://proboy.vercel.app/demos/clientflow-crm) — Customer relationship dashboard with stage filtering, account search, slide-over contact inspector, and local deal-stage updates.
+- [SprintBoard](https://proboy.vercel.app/demos/sprintboard-kanban) — Agile Kanban board where visitors can create tasks, filter by priority, move cards across Backlog, In Progress, Review, and Done, and reset state.
+- [MemberVault](https://proboy.vercel.app/demos/memberstack-hub) — Subscription membership portal with monthly/annual billing toggle, tier entitlement matrix, active plan switcher, and sample invoice history.
+- [LedgerNote](https://proboy.vercel.app/demos/ledgernote-finance) — Invoicing and receivables workspace with status filters, an interactive line-item invoice builder, and a print-ready invoice preview (sample data).
 
 ## Technical scope
 
@@ -120,6 +165,7 @@ Only the public projects and source links above are presented as evidence. Demos
 
 ## Discovery
 
+- Full AI index: https://proboy.vercel.app/llms-full.txt
 - Sitemap: https://proboy.vercel.app/sitemap.xml
 - Robots policy: https://proboy.vercel.app/robots.txt
-- Structured data: https://proboy.vercel.app/ (Person, ProfilePage, WebSite, SoftwareSourceCode, BlogPosting, FAQPage, BreadcrumbList)
+- AI usage preferences: https://proboy.vercel.app/ai.txt
