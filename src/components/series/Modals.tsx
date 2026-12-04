@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import Icon from "../Icon";
-import { info, projects, services, type Project } from "../../lib/data";
+import { info, services, type Project } from "../../lib/data";
+import { usePublicProjects } from "../../lib/studioStore";
 import { onLink } from "../../lib/router";
 
 /** Shared overlay behaviour: page scroll lock, Escape to close, click outside handled by the caller. */
@@ -25,10 +26,10 @@ type Slide = { kicker: string; title: string; lines: string[]; chips?: string[] 
 
 const SLIDE_MS = 3600;
 
-function buildSlides(): Slide[] {
+function buildSlides(projects: Project[]): Slide[] {
   return [
     {
-      kicker: "The Pilot",
+      kicker: "Profile",
       title: `${info.name} (${info.brand})`,
       lines: [info.role, info.location, info.availability],
       chips: [...info.titles],
@@ -40,13 +41,13 @@ function buildSlides(): Slide[] {
       chips: services.map((service) => service.technologies[0]).filter(Boolean),
     },
     {
-      kicker: "Originals",
-      title: `${projects.length} real projects`,
+      kicker: "Selected work",
+      title: `${projects.length} public projects`,
       lines: projects.map((project) => `${project.title} — ${project.category}`),
     },
     {
       kicker: "Stack",
-      title: "The crew behind the work",
+      title: "The technologies behind the work",
       lines: info.skillGroups.map((group) => group.title),
       chips: info.skills.map((skill) => skill.label),
     },
@@ -56,7 +57,7 @@ function buildSlides(): Slide[] {
       lines: [info.certificate.subtitle, `${info.certificate.date} · ${info.certificate.organizers}`],
     },
     {
-      kicker: "Now streaming",
+      kicker: "Available now",
       title: "Let's build something reliable",
       lines: [info.email, info.phone],
     },
@@ -65,7 +66,8 @@ function buildSlides(): Slide[] {
 
 /** "Play Intro": a short, self-advancing recap built only from the site's own data. */
 export function IntroModal({ onClose }: { onClose: () => void }) {
-  const slides = buildSlides();
+  const publicProjects = usePublicProjects();
+  const slides = buildSlides(publicProjects);
   const [index, setIndex] = useState(0);
   const bar = useRef<HTMLSpanElement>(null);
   useOverlay(onClose);
