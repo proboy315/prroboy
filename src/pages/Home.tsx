@@ -1,59 +1,46 @@
 import { useState, type ReactNode } from "react";
-import { demos, gallery, info, projects, services, site, type Project } from "../lib/data";
+import { demos, gallery, info, services, site, type Project } from "../lib/data";
 import { onLink } from "../lib/router";
 import { botLd, faqLd, personLd, useSeo, websiteLd } from "../lib/seo";
 import { HeroBillboard } from "../components/series/Hero";
 import { EpisodeCard, PALETTES, ProjectCard, Rail, SectionHead } from "../components/series/primitives";
 import { IntroModal, ProjectModal } from "../components/series/Modals";
 import { useProfile, viewerProfiles, type SectionId } from "../components/series/profile";
+import { useContent, usePublicProjects } from "../lib/studioStore";
 
 const mono = (label: string) => label.replace(/[^A-Za-z0-9+#]/g, "").slice(0, 2).toUpperCase() || label.slice(0, 2).toUpperCase();
-const stat = (label: string) => info.stats.find((item) => item.label === label)?.value;
 
-function ContinueRail() {
+function QuickLinks({ stats }: { stats: { label: string; value: string }[] }) {
   const items = [
-    { code: "S01", label: "Projects", title: "Real projects", meta: `${projects.length} originals`, href: "/projects", palette: PALETTES[0] },
-    { code: "S02", label: "Demos", title: "Live UI demos", meta: `${demos.length} interactive`, href: "/demos", palette: PALETTES[2] },
-    { code: "S03", label: "ProBoy-MD", title: "The WhatsApp bot", meta: `${stat("Bot Commands") ?? ""} commands`.trim(), href: "/proboy-md", palette: PALETTES[3] },
-    { code: "S04", label: "Services", title: "What I build", meta: `${services.length} services`, href: "/services", palette: PALETTES[1] },
-    { code: "S05", label: "Blog", title: "Engineering notes", meta: "Source-checked", href: "/blog", palette: PALETTES[4] },
-    { code: "S06", label: "Contact", title: "Start a project", meta: "Available now", href: "/contact", palette: PALETTES[0] },
+    { code: "01", label: "Projects", title: "Real, inspectable work", meta: `${stats[0]?.value || 4} public projects`, href: "/projects", palette: PALETTES[0] },
+    { code: "02", label: "Demos", title: "Interactive UI examples", meta: `${stats[3]?.value || 24} browser demos`, href: "/demos", palette: PALETTES[2] },
+    { code: "03", label: "ProBoy-MD", title: "The WhatsApp bot", meta: `${stats[1]?.value || 224} command modules`, href: "/proboy-md", palette: PALETTES[3] },
+    { code: "04", label: "Services", title: "What I can build", meta: "Full-stack, bots, Shopify, AI", href: "/services", palette: PALETTES[1] },
+    { code: "05", label: "Writing", title: "Engineering notes", meta: "Source-checked articles", href: "/blog", palette: PALETTES[4] },
+    { code: "06", label: "Contact", title: "Start a conversation", meta: "Open to freelance work", href: "/contact", palette: PALETTES[0] },
   ];
   return (
-    <section aria-label="Continue watching" className="relative z-10 -mt-10 pb-6 sm:-mt-16">
-      <div className="gutter mb-2 flex items-end justify-between">
-        <h2 className="text-lg font-semibold tracking-tight text-bone sm:text-2xl">Continue watching</h2>
-        <p className="hidden text-xs text-smoke sm:block">Jump back into the series</p>
+    <section id="explore" data-edit-section="explore" aria-labelledby="explore-heading" className="sr-slide-in relative z-10 -mt-10 pb-6 sm:-mt-14">
+      <div className="gutter mb-3 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p className="sr-kicker mb-2">Explore</p>
+          <h2 id="explore-heading" data-edit="explore-title" className="text-xl font-semibold tracking-tight text-bone sm:text-2xl">Start with the proof</h2>
+        </div>
+        <p className="hidden text-xs text-smoke sm:block">Projects, demos and services in one place</p>
       </div>
-      <Rail label="Continue watching">
+      <Rail label="Explore the work">
         {items.map((item) => (
-          <a
-            key={item.code}
-            href={item.href}
-            onClick={onLink}
-            className="group relative aspect-video w-[72vw] shrink-0 snap-start sm:w-[42vw] md:w-[30vw] lg:w-[22vw]"
-          >
-            <div
-              className="relative h-full w-full overflow-hidden rounded-lg ring-1 ring-white/10 transition duration-500 group-hover:shadow-[0_20px_60px_rgba(0,0,0,0.6),0_0_0_1px_rgba(255,61,90,0.6)]"
-              style={{ background: `radial-gradient(120% 120% at 15% 0%, ${item.palette.via}, ${item.palette.from} 60%, ${item.palette.to})` }}
-            >
-              <div className="sr-scan absolute inset-0 opacity-20" />
-              <span aria-hidden="true" className="absolute -right-2 -top-6 font-display text-[8rem] leading-none text-white/[0.07] sm:text-[9rem]">
-                {item.code}
-              </span>
-              <div className="absolute inset-0 flex flex-col justify-end p-4">
-                <p className="mb-1 text-[10px] font-bold uppercase tracking-[0.3em] text-crimson-2">{item.label}</p>
-                <p className="font-display text-2xl leading-none tracking-wide text-bone transition-transform duration-500 group-hover:-translate-y-1 sm:text-3xl">
-                  {item.title}
-                </p>
-                <p className="mt-1 text-xs text-mist">{item.meta}</p>
+          <a key={item.code} href={item.href} onClick={onLink} className="group relative w-[74vw] shrink-0 snap-start sm:w-[44vw] md:w-[31vw] lg:w-[23vw]">
+            <div className="hover-lit quick-tile relative flex h-full min-h-[172px] flex-col rounded-lg transition duration-500">
+              <div aria-hidden="true" className="quick-tile-glare" />
+              <div className="relative flex flex-1 items-start justify-between p-4">
+                <span className="text-[10px] font-bold uppercase tracking-[0.28em] text-crimson-2">{item.code} · {item.label}</span>
+                <span aria-hidden="true" className="text-lg text-bone/45 transition group-hover:translate-x-0.5 group-hover:text-bone">↗</span>
               </div>
-              <span
-                aria-hidden="true"
-                className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full border border-white/40 bg-black/40 text-xs text-bone backdrop-blur transition duration-500 group-hover:scale-110 group-hover:border-bone group-hover:bg-bone group-hover:text-ink"
-              >
-                ▶
-              </span>
+              <div className="relative border-t border-white/10 bg-black/25 p-4">
+                <p className="text-[15px] font-semibold leading-snug text-bone">{item.title}</p>
+                <p className="mt-1 text-[11px] text-mist">{item.meta}</p>
+              </div>
             </div>
           </a>
         ))}
@@ -62,36 +49,36 @@ function ContinueRail() {
   );
 }
 
-function AboutSection() {
+function AboutSection({ content }: { content: ReturnType<typeof useContent> }) {
   return (
-    <section id="about" className="gutter mx-auto max-w-[1440px] scroll-mt-24 py-20 lg:py-28">
-      <SectionHead kicker="The Pilot" title="ABOUT ME" synopsis={info.intro} />
+    <section id="about" data-edit-section="about" className="gutter mx-auto max-w-[1440px] scroll-mt-24 py-20 lg:py-28">
+      <SectionHead kicker="Profile" title="ABOUT ME" synopsis={content.intro} editId="about" motion="slide" />
       <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
-        <div className="mx-auto w-full max-w-md lg:max-w-none">
+        <div className="sr-slide-in mx-auto w-full max-w-md lg:max-w-none">
           <div className="relative aspect-[4/5] overflow-hidden rounded-2xl ring-1 ring-white/10">
             <img
               src="/images/shahan-ali-portrait-800.jpg"
-              alt={info.portrait.alt}
+              alt={`${content.name} (${content.brand}) — ${content.role} in ${content.location}`}
               width={info.portrait.width}
               height={info.portrait.height}
               loading="lazy"
               decoding="async"
-              className="absolute inset-0 h-full w-full object-cover object-top"
+              className="absolute inset-0 h-full w-full object-cover object-[50%_18%]"
             />
             <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/90 to-transparent" />
             <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between">
               <div>
-                <p className="text-[10px] font-bold tracking-[0.3em] text-crimson-2">{info.brand}</p>
-                <p className="font-display text-3xl leading-none text-bone">{info.name}</p>
+                <p className="text-[10px] font-bold tracking-[0.3em] text-crimson-2">{content.brand}</p>
+                <p className="font-display text-3xl leading-none text-bone">{content.name}</p>
               </div>
               <span className="rounded border border-white/30 px-1.5 text-[10px] font-bold text-bone">PK</span>
             </div>
           </div>
         </div>
         <div className="sr-reveal">
-          <p className="font-serif text-[clamp(1.6rem,3.2vw,2.6rem)] italic leading-[1.15] text-bone">{info.introEmphasis}</p>
+          <p data-edit="about-emphasis" className="font-serif text-[clamp(1.6rem,3.2vw,2.6rem)] italic leading-[1.15] text-bone">{content.introEmphasis}</p>
           <div className="sr-prose mt-4">
-            {info.about.map((paragraph) => (
+            {content.about.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
@@ -120,10 +107,12 @@ function AboutSection() {
 
 function ServicesSection() {
   return (
-    <section id="services" className="scroll-mt-24 py-20 lg:py-28">
+    <section id="services" data-edit-section="services" className="scroll-mt-24 py-20 lg:py-28">
       <SectionHead
-        kicker="Genres"
+        kicker="Capabilities"
         title="SERVICES"
+        editId="services"
+        motion="slide"
         synopsis="Four primary commercial services, backed by dedicated frontend UI engineering."
         action={
           <a href="/services" onClick={onLink} className="sr-btn-ghost">
@@ -180,7 +169,7 @@ function SkillsSection() {
   const group = info.skillGroups[active];
   return (
     <section id="skills" className="gutter mx-auto max-w-[1440px] scroll-mt-24 py-20 lg:py-28">
-      <SectionHead kicker="Cast & Crew" title="SKILLS" synopsis="The stack behind the services, grouped by discipline." />
+      <SectionHead kicker="Technical expertise" title="SKILLS" synopsis="The stack behind the services, grouped by discipline." editId="skills" motion="slide" />
       <div className="grid gap-8 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-14">
         <div
           role="tablist"
@@ -227,12 +216,14 @@ function SkillsSection() {
   );
 }
 
-function ProjectsSection({ onDetails }: { onDetails: (project: Project) => void }) {
+function ProjectsSection({ onDetails, list }: { onDetails: (project: Project) => void; list: Project[] }) {
   return (
-    <section id="projects" className="scroll-mt-24 py-20 lg:py-28">
+    <section id="projects" data-edit-section="projects" className="scroll-mt-24 py-20 lg:py-28">
       <SectionHead
-        kicker="Originals"
+        kicker="Selected work"
         title="PROJECTS"
+        editId="projects"
+        motion="slide"
         synopsis="Real builds you can inspect: source, documentation and working routes. Sample demos are listed separately."
         action={
           <a href="/projects" onClick={onLink} className="sr-btn-ghost">
@@ -241,7 +232,7 @@ function ProjectsSection({ onDetails }: { onDetails: (project: Project) => void 
         }
       />
       <Rail label="Projects">
-        {projects.map((project) => (
+        {list.map((project) => (
           <ProjectCard key={project.slug} project={project} onDetails={onDetails} />
         ))}
       </Rail>
@@ -251,10 +242,12 @@ function ProjectsSection({ onDetails }: { onDetails: (project: Project) => void 
 
 function DemosSection() {
   return (
-    <section id="demos" className="scroll-mt-24 py-20 lg:py-28">
+    <section id="demos" data-edit-section="demos" className="scroll-mt-24 py-20 lg:py-28">
       <SectionHead
-        kicker="Episodes"
+        kicker="Interactive examples"
         title="LIVE DEMOS"
+        editId="demos"
+        motion="slide"
         synopsis="Self-contained interactive interface demonstrations with sample data only — not client deployments."
         action={
           <a href="/demos" onClick={onLink} className="sr-btn-ghost">
@@ -285,8 +278,8 @@ function DemosSection() {
 function CertificatesSection() {
   const certificate = info.certificate;
   return (
-    <section id="certificates" className="gutter mx-auto max-w-[1440px] scroll-mt-24 py-20 lg:py-28">
-      <SectionHead kicker="Moments" title="CREDENTIALS" synopsis={certificate.subtitle} />
+    <section id="certificates" data-edit-section="certificates" className="gutter mx-auto max-w-[1440px] scroll-mt-24 py-20 lg:py-28">
+      <SectionHead kicker="Recognition" title="CREDENTIALS" synopsis={certificate.subtitle} editId="certificates" motion="zoom" />
       <div className="grid gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
         <div className="sr-reveal overflow-hidden rounded-2xl ring-1 ring-gold/25">
           <img
@@ -319,8 +312,8 @@ function CertificatesSection() {
 
 function QaSection() {
   return (
-    <section id="qa" className="gutter mx-auto max-w-[1440px] scroll-mt-24 py-20 lg:py-28">
-      <SectionHead kicker="Episodes" title="QUESTIONS" synopsis="Straight answers about who this is, what is built and how to hire." />
+    <section id="qa" data-edit-section="qa" className="gutter mx-auto max-w-[1440px] scroll-mt-24 py-20 lg:py-28">
+      <SectionHead kicker="Direct answers" title="QUESTIONS" editId="qa" motion="slide" synopsis="Straight answers about who this is, what is built and how to hire." />
       <div className="sr-reveal mx-auto max-w-4xl divide-y divide-white/10 border-y border-white/10">
         {info.faq.map((item, i) => (
           <details key={item.q} className="group py-5" open={i === 0}>
@@ -343,9 +336,9 @@ function QaSection() {
 
 function ContactSection() {
   return (
-    <section id="contact" className="relative flex min-h-[80svh] flex-col items-center justify-center overflow-hidden px-4 py-24 text-center">
+    <section id="contact" data-edit-section="contact" className="relative flex min-h-[80svh] flex-col items-center justify-center overflow-hidden px-4 py-24 text-center">
       <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_60%,rgba(229,19,43,0.18),transparent_70%)]" />
-      <p className="sr-kicker relative">Final episode</p>
+      <p className="sr-kicker relative sr-reveal">Let&apos;s work together</p>
       <h2 className="relative mt-4 font-display text-[clamp(3.6rem,11vw,9rem)] leading-[0.85] text-bone">LET&apos;S BUILD SOMETHING RELIABLE</h2>
       <p className="relative mt-6 max-w-xl text-base leading-relaxed text-mist">{info.heroEmphasis}</p>
       <div className="relative mt-10 flex flex-wrap justify-center gap-3">
@@ -379,14 +372,16 @@ function ContactSection() {
 }
 
 export default function Home() {
+  const content = useContent();
+  const publicProjects = usePublicProjects();
   const profile = useProfile();
   const order = (viewerProfiles.find((item) => item.id === profile) ?? viewerProfiles[0]).order;
   const [intro, setIntro] = useState(false);
   const [project, setProject] = useState<Project | null>(null);
 
   useSeo({
-    title: info.seo.title,
-    description: info.seo.description,
+    title: content.seoTitle || info.seo.title,
+    description: content.seoDescription || info.seo.description,
     path: "/",
     ogType: "profile",
     jsonLd: [
@@ -404,8 +399,8 @@ export default function Home() {
       {
         "@context": "https://schema.org",
         "@type": "ItemList",
-        name: "Real Projects by Shahan Ali (PROBOY)",
-        itemListElement: projects.map((p, i) => ({
+        name: `Projects by ${content.name} (${content.brand})`,
+        itemListElement: publicProjects.map((p, i) => ({
           "@type": "ListItem",
           position: i + 1,
           name: p.title,
@@ -425,10 +420,10 @@ export default function Home() {
   });
 
   const sections: Record<SectionId, ReactNode> = {
-    about: <AboutSection />,
+    about: <AboutSection content={content} />,
     services: <ServicesSection />,
     skills: <SkillsSection />,
-    projects: <ProjectsSection onDetails={setProject} />,
+    projects: <ProjectsSection onDetails={setProject} list={publicProjects} />,
     demos: <DemosSection />,
     certificates: <CertificatesSection />,
     qa: <QaSection />,
@@ -438,7 +433,7 @@ export default function Home() {
   return (
     <>
       <HeroBillboard onPlay={() => setIntro(true)} />
-      <ContinueRail />
+      <QuickLinks stats={info.stats} />
       {order.map((id) => (
         <div key={id}>{sections[id]}</div>
       ))}
