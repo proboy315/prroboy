@@ -1,0 +1,374 @@
+# Shahan Ali (PROBOY) — Full Public Content Index
+
+Generated from repository content on 2026-12-04. Official website: https://proboy.vercel.app/. This is first-party content, not independent verification.
+
+## Project: ProBoy-MD
+
+URL: https://proboy.vercel.app/projects/proboy-md
+Category: WhatsApp Bot
+Year: 2026
+Summary: Open-source Node.js WhatsApp Multi-Device bot built by Shahan Ali (PROBOY) on Baileys, with 224 verified command files, pairing-code auth, and role-gated dispatch.
+Repository: https://github.com/ProBoy315/ProBoy-MD
+Demo: https://proboy-md.gt.tc/
+
+ProBoy-MD is a modular Node.js WhatsApp Multi-Device automation bot built with @whiskeysockets/baileys (7.0.0-rc.9 declared) by Shahan Ali (PROBOY / proboy315).
+
+At audited commit c05d3225, the repository holds 224 JavaScript command modules across eight physical folders (ai: 49, dev: 28, fun: 43, general: 26, group: 30, media: 12, textmaker: 19, utility: 17). Commands are loaded by utils/commandLoader.js and gated in handler.js across owner, sudo, moderator, group-admin, and bot-admin permission tiers.
+
+Connection uses WhatsApp's phone-number pairing code flow (via proboy-md.gt.tc or terminal prompt) with per-session settings directories. Note that ProBoy-MD uses the unofficial Baileys library rather than the official Meta WhatsApp Business Platform API, and at commit c05d3225 the declared package.json start file index.js is absent in the repository tree.
+
+Features:
+- Baileys Multi-Device WebSocket session handling with pairing-code authentication
+- 224 verified JavaScript command modules with alias collision handling
+- Owner, sudo, moderator, group-admin, and bot-admin permission gates
+- Interactive button layer (gifted-btns), media utilities, and Gemini/AI proxy helpers
+
+Technologies: Node.js, JavaScript, Baileys Multi-Device, REST Webhooks, Linux / PM2
+
+## Project: ProBoy Encrypt & Decrypt
+
+URL: https://proboy.vercel.app/projects/proboy-encrypt-decrypt
+Category: Security & Privacy
+Year: 2026
+Summary: Browser-native Web Crypto AES-256-GCM encryption suite with PBKDF2 key derivation, PNG LSB image steganography, and local encrypted history vault.
+Demo: /encrypt&decrypt.html
+
+ProBoy Encrypt & Decrypt runs encryption and decryption completely inside your browser via the native Web Crypto API (crypto.subtle) using AES-256-GCM authenticated encryption, without uploading plaintext messages or passphrases to any server.
+
+It also supports Least Significant Bit (LSB) PNG image steganography to embed cipher payloads inside PNG pixel data alongside a local browser history vault.
+
+Security model & threat boundaries: All cryptographic operations run client-side and depend on browser trust and host device integrity (if a device is compromised or untrusted scripts are injected, browser memory cannot protect secrets). Steganography conceals payload presence inside PNGs rather than adding cryptographic strength on its own — always pair it with strong AES-256-GCM passphrases. This tool is a privacy utility, not a third-party security audit or certification.
+
+Features:
+- Client-side AES-256-GCM authenticated encryption via Web Crypto API
+- PNG LSB image steganography payload embedding and extraction
+- Zero server-side payload or passphrase transmission
+- Local browser encrypted vault with inspectable threat assumptions
+
+Technologies: Web Crypto API, AES-256-GCM, Canvas LSB Steganography, JavaScript
+
+## Project: ProBoy JS Obfuscator
+
+URL: https://proboy.vercel.app/projects/proboy-js-obfuscator
+Category: Developer Tools
+Year: 2026
+Summary: Client-side JavaScript code transformation utility for identifier mangling, string encoding, and local download without uploading source files.
+Demo: /obfuscator/
+
+ProBoy JS Obfuscator is a browser-based JavaScript transformation tool that renames identifiers, transforms literals, and formats compact output locally in the browser without uploading source files to an external backend.
+
+Important engineering boundary: JavaScript obfuscation only raises casual reverse-engineering friction and reduces readability. It is NOT encryption, NOT access control, and NOT a security guarantee — never ship API keys, database credentials, or secret business logic in client-delivered JavaScript.
+
+Features:
+- 100% browser-side JavaScript AST / string transformation
+- Configurable identifier mangling and literal encoding
+- Instant side-by-side preview, copy, and .js file export
+- Honest documentation distinguishing obfuscation from real security
+
+Technologies: JavaScript, AST / Code Transform, Browser Developer Utility, HTML5 / CSS3
+
+## Project: ProBoy-SiM_Database
+
+URL: https://proboy.vercel.app/projects/proboy-sim-database
+Category: Legacy Browser Tool
+Year: 2026
+Summary: Archived notes about a lookup concept. It is not used as proof of a working database, backend, or third-party data access.
+Demo: /sim.html
+
+The legacy page describes a telecom lookup concept. It does not contain a verifiable MySQL schema or an auditable database implementation. No live lookup is offered on this project page.
+
+For full-stack proof, see the portfolio architecture case study and its public source.
+
+Features:
+- Legacy frontend concept, not a supported data service
+- No claim of ownership, authorized access, or database integration
+
+Technologies: HTML, CSS
+
+## Service: React & Node.js Full-Stack Development
+
+URL: https://proboy.vercel.app/services/full-stack-web-development
+Summary: Shahan Ali (PROBOY) builds React, TypeScript, and Node.js full-stack apps with REST APIs, authentication, and MySQL, Firestore, or Redis databases.
+Ideal for: Founders, agencies, and product teams who need a custom SaaS MVP, internal control panel, database-backed portal, or REST API integration engineered end-to-end.
+Full-stack engineering connects a fast, accessible browser interface to a validated backend, persistent database, and secure deployment configuration. I build React and TypeScript frontends backed by Node.js serverless or server APIs with explicit request validation, session protection, and clean error states.
+
+Every engagement includes clear database modeling, documented API contracts, environment separation (never exposing secrets in client bundles), and clean deployment handover on Vercel, Netlify, or Render.
+
+Deliverables:
+- Custom React + TypeScript application architecture with route-level code splitting
+- Node.js REST APIs, webhook handlers, rate limiting, and server-side validation
+- Database design and integration (MySQL relational schemas, Firebase/Firestore, or Upstash Redis)
+- Authentication flows (HttpOnly session cookies, scrypt password hashing, TOTP/HMAC verification)
+- Admin dashboards, CRUD workflows, technical SEO setup, and documented handover
+
+Technologies: React 19, TypeScript, Vite, Tailwind CSS, Node.js, MySQL, Firebase / Firestore, Upstash Redis, Vercel / Netlify
+
+## Service: Frontend & UI Engineering
+
+URL: https://proboy.vercel.app/services/frontend-development
+Summary: Responsive React and TypeScript frontend engineering with complete loading, empty, and error states, keyboard accessibility, and fast assets.
+Ideal for: Product teams, SaaS founders, and designers who have APIs or Figma specs ready and need clean, accessible, high-speed React frontend implementation.
+When a team already has a backend or API and needs high-craft frontend engineering, this service focuses specifically on UI architecture, design-to-code fidelity, interactive state completeness, and browser performance.
+
+Unlike generic template customization, every component handles loading skeletons, zero-match empty states with reset paths, explicit network error fallbacks, full keyboard focus control, reduced-motion compliance, and route-level JavaScript/CSS splitting.
+
+Deliverables:
+- Responsive React + TypeScript + Tailwind CSS UI systems and interactive workspaces
+- Complete state design: loading skeletons, empty states, validation errors, and retry controls
+- Keyboard navigation, modal focus traps, semantic landmarks, and prefers-reduced-motion support
+- Asset optimization (responsive AVIF/WebP <picture>, width/height reservation, lazy loading)
+- Interactive dashboards, Kanban boards, configurators, and 360° product angle viewers
+
+Technologies: React, TypeScript, HTML5 / CSS3, Tailwind CSS, Vite, Web Crypto API, SVG Data Visualization, Core Web Vitals
+
+## Service: Shopify Liquid & E-commerce Development
+
+URL: https://proboy.vercel.app/services/shopify-development
+Summary: Custom Shopify Online Store 2.0 themes, Liquid section schemas, variant pickers, AJAX Cart API drawers, and mobile storefront speed.
+Ideal for: D2C merchants and Shopify store owners who need custom Online Store 2.0 Liquid sections, cleaner mobile product/cart UX, or faster storefront loading without heavy app bloat.
+Shopify stores lose conversions when bloated page-builder apps slow down mobile rendering or break variant and cart UX. I write clean Online Store 2.0 Liquid templates, JSON section schemas, and lightweight vanilla JavaScript interactions using Shopify's native AJAX Cart API.
+
+Honesty check: While interactive browser storefront demos on this portfolio (LuxeCart, Atelier Noir, Voltix Gear) demonstrate product filtering, variant selection, and cart drawer UX in React, they use fictional sample data and are not live paid Shopify client stores.
+
+Deliverables:
+- Custom Shopify Online Store 2.0 Liquid sections with merchant-editable {% schema %} blocks
+- Mobile-first product templates, swatch variant selectors, and slide-out AJAX Cart API drawers
+- Collection filtering, sorting, predictive search UX, and responsive AVIF/WebP image srcset
+- Webhook-based order/inventory sync to Node.js services or notification channels
+
+Technologies: Shopify Online Store 2.0, Shopify Liquid, Shopify AJAX Cart API, JavaScript (ES2020+), CSS3 / Tailwind, REST Webhooks
+
+## Service: WhatsApp Bot Development
+
+URL: https://proboy.vercel.app/services/whatsapp-bot-development
+Summary: Modular Node.js + Baileys Multi-Device WhatsApp bots with pairing codes, role permissions, and group tools, backed by ProBoy-MD.
+Ideal for: Developers, community admins, and operators looking for custom Baileys multi-device command routing, pairing workflows, group automation, or API-connected bot plugins.
+Informed directly by maintaining ProBoy-MD (224 command files across eight directories on GitHub), I design clean WhatsApp automation bots where each command lives in its own module with explicit aliases, usage validation, and handler-level permission guards.
+
+Important platform distinction: My documented public bot engineering uses @whiskeysockets/baileys (an unofficial WhatsApp Web Multi-Device WebSocket library), which is separate from the official Meta WhatsApp Business Platform Cloud API. I explicitly document Baileys limitations and ToS considerations rather than claiming official Meta Business Partner integrations without evidence.
+
+Deliverables:
+- Modular Node.js + Baileys Multi-Device command architecture with deterministic loader
+- Phone-number pairing-code onboarding, multi-session state isolation, and deduplication guards
+- Owner, sudo, moderator, and group-admin permission gating
+- Custom auto-responders, group moderation rules, media pipelines, and REST/AI command plugins
+- Process management (PM2 / Linux VPS / Render) setup and repository documentation
+
+Technologies: Node.js, JavaScript, @whiskeysockets/baileys, Pairing-Code Auth, gifted-btns, PM2 / Linux VPS / Render
+
+## Service: Gemini AI & API Automation
+
+URL: https://proboy.vercel.app/services/ai-integrations-automation
+Summary: Server-side Google Gemini API integrations, structured JSON validation, and Input -> Validation -> Storage -> Notification automation workflows.
+Ideal for: Founders and small teams adding practical Gemini assistants, structured document/text processing, or automated form-to-database-to-notification workflows.
+Reliable AI and automation software treats LLM calls and external APIs as untrusted network I/O: requests validate user inputs first, enforce server-side API key boundaries, validate structured JSON output before rendering or saving, and surface explicit fallback states on timeouts or 429 rate limits.
+
+The ProBoy-MD source shows a Gemini proxy integration, while Synth Studio is a browser simulation. ProBoy-CONTACT source shows an email relay, not verified inbox delivery. No direct live Gemini API integration or deployed workflow is presented as proof.
+
+Deliverables:
+- Server-side Google Gemini API endpoints with strict prompt/schema validation and never-exposed API keys
+- Structured JSON response parsing with fallback handling for malformed outputs or rate limits
+- Multi-step workflow pipelines: Input -> Validation -> Database/State -> Email/WhatsApp Notification
+- Retry/backoff patterns, webhook signature checks, and error-logging without recording sensitive user payloads
+
+Technologies: Google Gemini API, Node.js, TypeScript, REST Webhooks, Resend / Email APIs, Structured Prompt Engineering
+
+## Article: ProBoy-MD: A Source-First Guide to the Bot and Its Limits
+
+URL: https://proboy.vercel.app/blog/proboy-md-source-audit
+Direct answer: ProBoy-MD is a Node.js WhatsApp bot project built around Baileys and modular command files. Its repository contains a message handler, configuration, pairing guidance and commands organized by category. The checked revision also has a missing startup file, so read the source and verify your deployment before assuming the README setup commands work unchanged.
+
+## Article: Designing a WhatsApp Bot Command Handler
+
+URL: https://proboy.vercel.app/blog/whatsapp-bot-command-handler
+Direct answer: A command handler turns an incoming message into a safe, authorized action. It should normalize the message, check a configured prefix, resolve a registered name or alias, validate context and permissions, then execute with explicit error handling. ProBoy-MD's handler.js and commandLoader.js show these stages, though individual commands may add their own checks.
+
+## Article: Baileys Sessions: Authentication State and Safe Handling
+
+URL: https://proboy.vercel.app/blog/baileys-session-safety
+Direct answer: A Baileys session holds authentication state for a linked WhatsApp device. Treat it as a credential: keep it out of Git, client bundles, logs and shared screenshots. Pairing creates or restores device state, but a pairing code is not a long-term backup. Recover by restoring protected state or re-linking, according to the bot's supported flow.
+
+## Article: How to Document a Large Open-Source Bot Command Library
+
+URL: https://proboy.vercel.app/blog/documenting-open-source-command-library
+Direct answer: Document a command library from executable source, not a menu headline. Record the file, exported name, aliases, usage, flags and input checks separately. Count files, distinct names and callable tokens as different things; report collisions and failures rather than inflating totals. Recheck each claim when the repository changes.
+
+## Article: React SEO: Rendering, Metadata and Crawlable Content
+
+URL: https://proboy.vercel.app/blog/react-seo-rendered-content
+Direct answer: A React route is more reliably crawlable when its important text, links, title and metadata arrive in the HTTP response. Client-side rendering can work for Google, but it adds a rendering step and is not identical across crawlers. This portfolio uses build-time React server rendering for route HTML, then hydrates interactive controls in the browser.
+
+## Article: Portfolio Structured Data Without Fake Authority
+
+URL: https://proboy.vercel.app/blog/structured-data-developer-portfolio
+Direct answer: Structured data should describe what a page actually presents. A developer portfolio can describe its real author as a Person, its navigational path as BreadcrumbList, and a published article as BlogPosting with genuine dates. It cannot substitute for quality content, prove third-party recognition, or guarantee a search feature or AI citation.
+
+## Article: Accessible Interactive Interfaces: Focus, Forms and Motion
+
+URL: https://proboy.vercel.app/blog/accessible-interactive-interfaces
+Direct answer: An accessible interface remains usable without a mouse. Give every control a name, keep focus visible, use native buttons and links, and return focus when a modal closes. Search should report results and have a meaningful empty state. Honor reduced-motion preferences and test real keyboard flows rather than relying on visual appearance alone.
+
+## Article: How to Present Developer Projects Without Inventing Results
+
+URL: https://proboy.vercel.app/blog/presenting-developer-projects
+Direct answer: A useful project page explains the problem, the intended user, what was built, how to try it and what remains unverified. Link to code or a working demo when available. Separate sample-data demonstrations from deployed products, and describe outcomes only when you have measurements or client permission to share them.
+
+## Article: ProBoy Technical SEO, AEO & Performance Case Study
+
+URL: https://proboy.vercel.app/blog/proboy-technical-seo-performance-audit
+Direct answer: Using the Issue -> Evidence -> Impact -> Fix -> Retest diagnostic loop on 2026-11-27, the local candidate adds valid card and icon files for production URLs that were returning HTTP 404, removed React 19 duplicate portrait preload tags inside #root, rendered all FAQ answers in initial SSR HTML for AEO crawlability, compressed multi-megabyte project images to responsive AVIF/WebP, split route-level JS/CSS bundles, and configured immutable caching for fingerprinted assets. Local fixes do not change the live deployment.
+
+## Article: GEO & LLMO Baseline: AI Visibility & Disambiguation
+
+URL: https://proboy.vercel.app/blog/geo-llmo-ai-visibility-baseline
+Direct answer: Tested on 2026-11-27: branded web search surfaces proboy.vercel.app and GitHub proboy315/ProBoy-MD, alongside name collisions with unrelated Shahan Ali profiles. Unbranded searches for React/Node.js developers in Pakistan, Baileys bots, Shopify Liquid, and Gemini integrations reveal concrete proof gaps rather than guaranteed citations. This portfolio separates real source proofs from sample demos and keeps crawler policies transparent.
+
+## ProBoy-MD documentation: Documentation home
+
+URL: https://proboy.vercel.app/proboy-md/docs
+A source-checked guide to ProBoy-MD. Begin with the overview, check requirements, then read the pairing and security guidance before using any command. This site is documentation, not a connected WhatsApp session.
+
+## ProBoy-MD documentation: Project overview and use cases
+
+URL: https://proboy.vercel.app/proboy-md/docs/overview
+ProBoy-MD is a modular Node.js bot using Baileys to handle WhatsApp messages. Its handler dispatches commands from category directories; authenticated users run commands in a linked WhatsApp session, not on this website.
+
+## ProBoy-MD documentation: Capabilities and limitations
+
+URL: https://proboy.vercel.app/proboy-md/docs/features
+The repository includes commands for chat utilities, AI integrations, group moderation, media and developer controls. Availability depends on the host, active session, remote APIs and each command's own input checks.
+
+## ProBoy-MD documentation: System requirements
+
+URL: https://proboy.vercel.app/proboy-md/docs/requirements
+The README advertises Node.js 20+ and Baileys 7.0.0-rc.9. Native dependencies and hosting requirements need validation on your target platform before deployment.
+
+## ProBoy-MD documentation: Installation and setup caveat
+
+URL: https://proboy.vercel.app/proboy-md/docs/installation
+Clone and install from the real repository, but do not assume npm start succeeds at the audited commit: its declared index.js entry point is missing.
+
+## ProBoy-MD documentation: Configuration and environment
+
+URL: https://proboy.vercel.app/proboy-md/docs/configuration
+config.js declares the default '.' prefix, owner and sudo settings, selfMode, sessionName and sessionID from process.env.SESSION_ID. settings/apis.js contains provider URLs and environment-variable lookups.
+
+## ProBoy-MD documentation: Pairing and first connection
+
+URL: https://proboy.vercel.app/proboy-md/docs/pairing
+The README documents a separate pairing-code site and a terminal fallback. This documentation does not request, store or transmit your number or credentials.
+
+## ProBoy-MD documentation: Session storage and recovery
+
+URL: https://proboy.vercel.app/proboy-md/docs/session-storage
+Authentication state lets a linked device reconnect. Back it up only in encrypted, access-controlled storage; a pairing code or screenshot is not a safe backup.
+
+## ProBoy-MD documentation: Start, stop and restart
+
+URL: https://proboy.vercel.app/proboy-md/docs/process
+Process management is host-specific. The README suggests npm start and PM2, but both reference missing index.js at the audited commit.
+
+## ProBoy-MD documentation: Command syntax and parsing
+
+URL: https://proboy.vercel.app/proboy-md/docs/command-syntax
+handler.js reads config.prefix ('.' by default), splits the remainder on whitespace and uses the first lowercased token to look up a command. The rest of the words are passed to the command.
+
+## ProBoy-MD documentation: Aliases and command search
+
+URL: https://proboy.vercel.app/proboy-md/docs/aliases
+A module may declare aliases, but a declared alias is not guaranteed to register when it collides with an existing command token.
+
+## ProBoy-MD documentation: Categories and count audit
+
+URL: https://proboy.vercel.app/proboy-md/docs/command-categories
+The checked source has 224 JavaScript command files across eight physical folders. The older website snapshot reports nine logical categories, including admin, with different per-category distributions.
+
+## ProBoy-MD documentation: AI commands
+
+URL: https://proboy.vercel.app/proboy-md/docs/ai-commands
+49 JavaScript files are in commands/ai at the checked commit. These integrations may rely on external providers and should not be described as guaranteed live services.
+
+## ProBoy-MD documentation: Developer and owner commands
+
+URL: https://proboy.vercel.app/proboy-md/docs/dev-commands
+28 JavaScript files sit in commands/dev at this commit. They include connect, restart, install, uninstall and settings-related controls; do not treat them as public commands.
+
+## ProBoy-MD documentation: Fun commands
+
+URL: https://proboy.vercel.app/proboy-md/docs/fun-commands
+43 JavaScript files are in commands/fun. The directory groups entertainment-oriented handlers, not an access level or uptime promise.
+
+## ProBoy-MD documentation: General commands
+
+URL: https://proboy.vercel.app/proboy-md/docs/general-commands
+26 JavaScript files are in commands/general at the checked commit. An example is ping.js, which declares name ping, alias p, usage .ping and a reply-based response-time check.
+
+## ProBoy-MD documentation: Group commands
+
+URL: https://proboy.vercel.app/proboy-md/docs/group-commands
+30 JavaScript files are in commands/group. These files deal with group context, but permissions vary by export and may include further runtime checks.
+
+## ProBoy-MD documentation: Media commands
+
+URL: https://proboy.vercel.app/proboy-md/docs/media-commands
+12 JavaScript files are in commands/media. Source modules include download-related handlers; external media sites, rights and service availability can change.
+
+## ProBoy-MD documentation: Text-maker commands
+
+URL: https://proboy.vercel.app/proboy-md/docs/textmaker-commands
+19 JavaScript files are in commands/textmaker. Effects can depend on remote rendering providers, so results are not guaranteed by the existence of a source file.
+
+## ProBoy-MD documentation: Utility commands
+
+URL: https://proboy.vercel.app/proboy-md/docs/utility-commands
+17 JavaScript files are in commands/utility at the checked commit. Utilities can include pairing and general helpers; each file's flags and dependencies must be checked separately.
+
+## ProBoy-MD documentation: Admin category status
+
+URL: https://proboy.vercel.app/proboy-md/docs/admin-commands
+There is no commands/admin directory in the checked repository tree. The older website commands.json contains an admin logical category with three entries; do not treat it as a verified physical category at this commit.
+
+## ProBoy-MD documentation: Permissions and access control
+
+URL: https://proboy.vercel.app/proboy-md/docs/permissions
+handler.js distinguishes owner, sudo, moderator, group admin, bot admin, group-only and private-only checks. Some commands impose stricter conditions inside execute.
+
+## ProBoy-MD documentation: Multiple sessions
+
+URL: https://proboy.vercel.app/proboy-md/docs/multi-session
+The README documents multiple session strings and a primary-owner .connect command. A running manager is required, and account management should never be exposed in a browser demo.
+
+## ProBoy-MD documentation: Plugin installation and removal
+
+URL: https://proboy.vercel.app/proboy-md/docs/plugins
+The checked tree has commands/dev/install.js and uninstall.js, and the README describes file-based command modules. These actions may change executable code.
+
+## ProBoy-MD documentation: Troubleshooting connection and commands
+
+URL: https://proboy.vercel.app/proboy-md/docs/troubleshooting
+Separate install, authentication, connection, dispatch and provider failures. A missing entry point cannot be fixed by re-pairing a phone.
+
+## ProBoy-MD documentation: Logs, health and diagnostics
+
+URL: https://proboy.vercel.app/proboy-md/docs/diagnostics
+handler.js logs dispatch information and the repository includes commands/dev/health.js. Neither proves a public uptime dashboard or a live service status.
+
+## ProBoy-MD documentation: Security and privacy
+
+URL: https://proboy.vercel.app/proboy-md/docs/security
+A linked WhatsApp session and provider keys are sensitive. Do not publish them in Vite variables, public docs, screenshots or logs; do not automate unsolicited messaging.
+
+## ProBoy-MD documentation: Hosting guidance
+
+URL: https://proboy.vercel.app/proboy-md/docs/deployment
+The README recommends a Node-capable host and a process manager. Persistent, private authentication storage is essential; this static Vite portfolio is not a bot host.
+
+## ProBoy-MD documentation: Updating and compatibility
+
+URL: https://proboy.vercel.app/proboy-md/docs/updating
+The README and metadata disagree about the version. Pin a known-good commit for deployment and review changes before updating command modules or Baileys.
+
+## ProBoy-MD documentation: FAQ, contribution and support
+
+URL: https://proboy.vercel.app/proboy-md/docs/faq-support
+Start with the source and its README, then ask a narrowly scoped question with a redacted error and commit ID. Never include session data or phone numbers in a public issue.
