@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import Icon from "../Icon";
 import { info, socials } from "../../lib/data";
 import { useContent } from "../../lib/studioStore";
+import { requestIntroReplay } from "../../lib/intro";
 import { navigate, onLink } from "../../lib/router";
 import { setProfile, useProfile, viewerProfiles, type ProfileId } from "./profile";
 
@@ -238,9 +239,12 @@ export function SeriesFooter() {
         </div>
       </div>
       <div className="gutter mx-auto flex max-w-[1440px] flex-wrap justify-between gap-3 border-t border-white/5 py-6 text-xs text-smoke">
-        <p>
-          © {year} {content.name} ({content.brand}). All rights reserved.
-        </p>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <p>© {year} {content.name} ({content.brand}). All rights reserved.</p>
+          <button type="button" onClick={requestIntroReplay} className="text-[11px] font-semibold tracking-[0.14em] text-smoke underline decoration-white/15 underline-offset-4 transition hover:text-bone">
+            Replay intro
+          </button>
+        </div>
         <p>Built with React, TypeScript and Vite.</p>
       </div>
     </footer>
