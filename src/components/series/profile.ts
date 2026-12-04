@@ -1,5 +1,4 @@
-// Viewer profiles for the series theme. The profile only changes the order of the home sections;
-// nothing is hidden and no content differs between profiles.
+// View preferences. A preference only changes the order of home sections; nothing is hidden.
 import { useSyncExternalStore } from "react";
 
 export type ProfileId = "proboy" | "recruiter" | "client" | "developer";
@@ -15,8 +14,8 @@ export const viewerProfiles: {
 }[] = [
   {
     id: "proboy",
-    name: "ProBoy",
-    blurb: "The full series, in order",
+    name: "Full portfolio",
+    blurb: "Every section, in the original order",
     color: "#e5132b",
     icon: "user",
     order: ["about", "services", "skills", "projects", "demos", "certificates", "qa", "contact"],
@@ -70,8 +69,9 @@ const storage = {
 const isProfile = (value: string | null): value is ProfileId => viewerProfiles.some((p) => p.id === value);
 
 let current: ProfileId = typeof window !== "undefined" && isProfile(storage.get(PROFILE_KEY)) ? (storage.get(PROFILE_KEY) as ProfileId) : "proboy";
-// The opening sequence plays once per session, and only when the visit starts on the home page.
-let gateOpen = typeof window !== "undefined" && window.location.pathname === "/" && !storage.get(GATE_KEY);
+// The previous movie-style "Who is watching?" gate interrupted visits and hid the professional
+// introduction. The site now opens directly; the preferred section order is still remembered.
+let gateOpen = false;
 
 const listeners = new Set<() => void>();
 const emit = () => listeners.forEach((fn) => fn());
