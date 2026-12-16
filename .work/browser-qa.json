@@ -1,0 +1,1505 @@
+{
+  "bad": [],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "report": [
+    {
+      "path": "/",
+      "raw": {
+        "status": 200,
+        "title": "Shahan Ali (PROBOY) | Full-Stack & Frontend Developer",
+        "description": "Shahan Ali (PROBOY) is a Full-Stack and Frontend Developer in Burewala, Pakistan building React & Node.js apps, Shopify Liquid themes, ProBoy-MD, and Gemini AI tools.",
+        "h1": [
+          "SHAHAN ALI"
+        ],
+        "canonical": "https://proboy.vercel.app/",
+        "robots": "index, follow",
+        "types": [
+          "FAQPage",
+          "ImageObject",
+          "ItemList",
+          "Person",
+          "ProfilePage",
+          "SoftwareSourceCode",
+          "WebSite"
+        ],
+        "entityCount": 7
+      },
+      "dom": {
+        "title": "Shahan Ali (PROBOY) | Full-Stack & Frontend Developer",
+        "description": "Shahan Ali (PROBOY) is a Full-Stack and Frontend Developer in Burewala, Pakistan building React & Node.js apps, Shopify Liquid themes, ProBoy-MD, and Gemini AI tools.",
+        "h1": [
+          "SHAHAN ALI"
+        ],
+        "canonical": "https://proboy.vercel.app/",
+        "robots": "noindex, nofollow",
+        "types": [
+          "FAQPage",
+          "ImageObject",
+          "ItemList",
+          "Person",
+          "ProfilePage",
+          "SoftwareSourceCode",
+          "WebSite"
+        ],
+        "ldStaticPresent": true,
+        "ldPresent": false,
+        "ldScripts": 1,
+        "overflow": 0,
+        "route": "/",
+        "rootPrerendered": "true",
+        "reactMounted": true,
+        "visibleH1": 1,
+        "headerNavCurrent": "Home"
+      },
+      "checks": {
+        "status": 200,
+        "rawStatus": 200,
+        "titleMatch": true,
+        "descriptionMatch": true,
+        "h1Match": true,
+        "canonicalMatch": true,
+        "ldTypesMatch": true,
+        "ldEntityCountMatch": true,
+        "robots": {
+          "raw": "index, follow",
+          "renderedOnPreview": "noindex, nofollow"
+        },
+        "h1Count": 1,
+        "visibleH1": 1,
+        "ldScripts": 1,
+        "overflow": 0,
+        "reactMounted": true,
+        "rootPrerendered": "true",
+        "headSealed": true,
+        "routeAttr": "/",
+        "headerNavCurrent": "Home"
+      }
+    },
+    {
+      "path": "/about",
+      "raw": {
+        "status": 200,
+        "title": "About Shahan Ali | Developer in Burewala",
+        "description": "Meet Shahan Ali (PROBOY), a developer and ICS student in Burewala. Read about his work, ProBoy-MD, education and contact links.",
+        "h1": [
+          "ABOUT SHAHAN ALI"
+        ],
+        "canonical": "https://proboy.vercel.app/about",
+        "robots": "index, follow",
+        "types": [
+          "BreadcrumbList",
+          "Person",
+          "ProfilePage"
+        ],
+        "entityCount": 3
+      },
+      "dom": {
+        "title": "About Shahan Ali | Developer in Burewala",
+        "description": "Meet Shahan Ali (PROBOY), a developer and ICS student in Burewala. Read about his work, ProBoy-MD, education and contact links.",
+        "h1": [
+          "ABOUT SHAHAN ALI"
+        ],
+        "canonical": "https://proboy.vercel.app/about",
+        "robots": "noindex, nofollow",
+        "types": [
+          "BreadcrumbList",
+          "Person",
+          "ProfilePage"
+        ],
+        "ldStaticPresent": true,
+        "ldPresent": false,
+        "ldScripts": 1,
+        "overflow": 0,
+        "route": "/about",
+        "rootPrerendered": "true",
+        "reactMounted": true,
+        "visibleH1": 1,
+        "headerNavCurrent": "About"
+      },
+      "checks": {
+        "status": 200,
+        "rawStatus": 200,
+        "titleMatch": true,
+        "descriptionMatch": true,
+        "h1Match": true,
+        "canonicalMatch": true,
+        "ldTypesMatch": true,
+        "ldEntityCountMatch": true,
+        "robots": {
+          "raw": "index, follow",
+          "renderedOnPreview": "noindex, nofollow"
+        },
+        "h1Count": 1,
+        "visibleH1": 1,
+        "ldScripts": 1,
+        "overflow": 0,
+        "reactMounted": true,
+        "rootPrerendered": "true",
+        "headSealed": true,
+        "routeAttr": "/about",
+        "headerNavCurrent": "About"
+      }
+    },
+    {
+      "path": "/services",
+      "raw": {
+        "status": 200,
+        "title": "Development Services | Shahan Ali (PROBOY)",
+        "description": "React and Node.js full-stack development, frontend engineering, Shopify Liquid, Baileys bots and Gemini automation services by Shahan Ali.",
+        "h1": [
+          "FULL-STACK, FRONTEND, SHOPIFY, BOTS & AI"
+        ],
+        "canonical": "https://proboy.vercel.app/services",
+        "robots": "index, follow",
+        "types": [
+          "BreadcrumbList",
+          "Person",
+          "Service",
+          "Service",
+          "Service",
+          "Service",
+          "Service"
+        ],
+        "entityCount": 7
+      },
+      "dom": {
+        "title": "Development Services | Shahan Ali (PROBOY)",
+        "description": "React and Node.js full-stack development, frontend engineering, Shopify Liquid, Baileys bots and Gemini automation services by Shahan Ali.",
+        "h1": [
+          "FULL-STACK, FRONTEND, SHOPIFY, BOTS & AI"
+        ],
+        "canonical": "https://proboy.vercel.app/services",
+        "robots": "noindex, nofollow",
+        "types": [
+          "BreadcrumbList",
+          "Person",
+          "Service",
+          "Service",
+          "Service",
+          "Service",
+          "Service"
+        ],
+        "ldStaticPresent": true,
+        "ldPresent": false,
+        "ldScripts": 1,
+        "overflow": 0,
+        "route": "/services",
+        "rootPrerendered": "true",
+        "reactMounted": true,
+        "visibleH1": 1,
+        "headerNavCurrent": "Services"
+      },
+      "checks": {
+        "status": 200,
+        "rawStatus": 200,
+        "titleMatch": true,
+        "descriptionMatch": true,
+        "h1Match": true,
+        "canonicalMatch": true,
+        "ldTypesMatch": true,
+        "ldEntityCountMatch": true,
+        "robots": {
+          "raw": "index, follow",
+          "renderedOnPreview": "noindex, nofollow"
+        },
+        "h1Count": 1,
+        "visibleH1": 1,
+        "ldScripts": 1,
+        "overflow": 0,
+        "reactMounted": true,
+        "rootPrerendered": "true",
+        "headSealed": true,
+        "routeAttr": "/services",
+        "headerNavCurrent": "Services"
+      }
+    },
+    {
+      "path": "/services/frontend-development",
+      "raw": {
+        "status": 200,
+        "title": "Frontend & UI Engineering | Shahan Ali (PROBOY)",
+        "description": "Responsive React and TypeScript frontend engineering with complete loading, empty, and error states, keyboard accessibility, and fast assets.",
+        "h1": [
+          "Frontend & UI Engineering"
+        ],
+        "canonical": "https://proboy.vercel.app/services/frontend-development",
+        "robots": "index, follow",
+        "types": [
+          "BreadcrumbList",
+          "FAQPage",
+          "Service"
+        ],
+        "entityCount": 3
+      },
+      "dom": {
+        "title": "Frontend & UI Engineering | Shahan Ali (PROBOY)",
+        "description": "Responsive React and TypeScript frontend engineering with complete loading, empty, and error states, keyboard accessibility, and fast assets.",
+        "h1": [
+          "Frontend & UI Engineering"
+        ],
+        "canonical": "https://proboy.vercel.app/services/frontend-development",
+        "robots": "noindex, nofollow",
+        "types": [
+          "BreadcrumbList",
+          "FAQPage",
+          "Service"
+        ],
+        "ldStaticPresent": true,
+        "ldPresent": false,
+        "ldScripts": 1,
+        "overflow": 0,
+        "route": "/services/frontend-development",
+        "rootPrerendered": "true",
+        "reactMounted": true,
+        "visibleH1": 1,
+        "headerNavCurrent": "Services"
+      },
+      "checks": {
+        "status": 200,
+        "rawStatus": 200,
+        "titleMatch": true,
+        "descriptionMatch": true,
+        "h1Match": true,
+        "canonicalMatch": true,
+        "ldTypesMatch": true,
+        "ldEntityCountMatch": true,
+        "robots": {
+          "raw": "index, follow",
+          "renderedOnPreview": "noindex, nofollow"
+        },
+        "h1Count": 1,
+        "visibleH1": 1,
+        "ldScripts": 1,
+        "overflow": 0,
+        "reactMounted": true,
+        "rootPrerendered": "true",
+        "headSealed": true,
+        "routeAttr": "/services/frontend-development",
+        "headerNavCurrent": "Services"
+      }
+    },
+    {
+      "path": "/projects",
+      "raw": {
+        "status": 200,
+        "title": "Projects | Shahan Ali (PROBOY)",
+        "description": "Explore Shahan Ali's real projects: ProBoy-MD, web tools and browser utilities. See what each build does and try the separate interactive demos.",
+        "h1": [
+          "REAL PROJECTS BY SHAHAN ALI"
+        ],
+        "canonical": "https://proboy.vercel.app/projects",
+        "robots": "index, follow",
+        "types": [
+          "BreadcrumbList",
+          "CollectionPage",
+          "Person"
+        ],
+        "entityCount": 3
+      },
+      "dom": {
+        "title": "Projects | Shahan Ali (PROBOY)",
+        "description": "Explore Shahan Ali's real projects: ProBoy-MD, web tools and browser utilities. See what each build does and try the separate interactive demos.",
+        "h1": [
+          "REAL PROJECTS BY SHAHAN ALI"
+        ],
+        "canonical": "https://proboy.vercel.app/projects",
+        "robots": "noindex, nofollow",
+        "types": [
+          "BreadcrumbList",
+          "CollectionPage",
+          "Person"
+        ],
+        "ldStaticPresent": true,
+        "ldPresent": false,
+        "ldScripts": 1,
+        "overflow": 0,
+        "route": "/projects",
+        "rootPrerendered": "true",
+        "reactMounted": true,
+        "visibleH1": 1,
+        "headerNavCurrent": "Projects"
+      },
+      "checks": {
+        "status": 200,
+        "rawStatus": 200,
+        "titleMatch": true,
+        "descriptionMatch": true,
+        "h1Match": true,
+        "canonicalMatch": true,
+        "ldTypesMatch": true,
+        "ldEntityCountMatch": true,
+        "robots": {
+          "raw": "index, follow",
+          "renderedOnPreview": "noindex, nofollow"
+        },
+        "h1Count": 1,
+        "visibleH1": 1,
+        "ldScripts": 1,
+        "overflow": 0,
+        "reactMounted": true,
+        "rootPrerendered": "true",
+        "headSealed": true,
+        "routeAttr": "/projects",
+        "headerNavCurrent": "Projects"
+      }
+    },
+    {
+      "path": "/projects/proboy-md",
+      "raw": {
+        "status": 200,
+        "title": "ProBoy-MD | Shahan Ali (PROBOY)",
+        "description": "Open-source Node.js WhatsApp Multi-Device bot built by Shahan Ali (PROBOY) on Baileys, with 224 verified command files, pairing-code auth, and role-gated dispatch.",
+        "h1": [
+          "ProBoy-MD"
+        ],
+        "canonical": "https://proboy.vercel.app/projects/proboy-md",
+        "robots": "index, follow",
+        "types": [
+          "BreadcrumbList",
+          "SoftwareSourceCode"
+        ],
+        "entityCount": 2
+      },
+      "dom": {
+        "title": "ProBoy-MD | Shahan Ali (PROBOY)",
+        "description": "Open-source Node.js WhatsApp Multi-Device bot built by Shahan Ali (PROBOY) on Baileys, with 224 verified command files, pairing-code auth, and role-gated dispatch.",
+        "h1": [
+          "ProBoy-MD"
+        ],
+        "canonical": "https://proboy.vercel.app/projects/proboy-md",
+        "robots": "noindex, nofollow",
+        "types": [
+          "BreadcrumbList",
+          "SoftwareSourceCode"
+        ],
+        "ldStaticPresent": true,
+        "ldPresent": false,
+        "ldScripts": 1,
+        "overflow": 0,
+        "route": "/projects/proboy-md",
+        "rootPrerendered": "true",
+        "reactMounted": true,
+        "visibleH1": 1,
+        "headerNavCurrent": "Projects"
+      },
+      "checks": {
+        "status": 200,
+        "rawStatus": 200,
+        "titleMatch": true,
+        "descriptionMatch": true,
+        "h1Match": true,
+        "canonicalMatch": true,
+        "ldTypesMatch": true,
+        "ldEntityCountMatch": true,
+        "robots": {
+          "raw": "index, follow",
+          "renderedOnPreview": "noindex, nofollow"
+        },
+        "h1Count": 1,
+        "visibleH1": 1,
+        "ldScripts": 1,
+        "overflow": 0,
+        "reactMounted": true,
+        "rootPrerendered": "true",
+        "headSealed": true,
+        "routeAttr": "/projects/proboy-md",
+        "headerNavCurrent": "Projects"
+      }
+    },
+    {
+      "path": "/projects/proboy-encrypt-decrypt",
+      "raw": {
+        "status": 200,
+        "title": "ProBoy Encrypt & Decrypt | Shahan Ali (PROBOY)",
+        "description": "Browser-native Web Crypto AES-256-GCM encryption suite with PBKDF2 key derivation, PNG LSB image steganography, and local encrypted history vault.",
+        "h1": [
+          "ProBoy Encrypt & Decrypt"
+        ],
+        "canonical": "https://proboy.vercel.app/projects/proboy-encrypt-decrypt",
+        "robots": "index, follow",
+        "types": [
+          "BreadcrumbList",
+          "SoftwareApplication"
+        ],
+        "entityCount": 2
+      },
+      "dom": {
+        "title": "ProBoy Encrypt & Decrypt | Shahan Ali (PROBOY)",
+        "description": "Browser-native Web Crypto AES-256-GCM encryption suite with PBKDF2 key derivation, PNG LSB image steganography, and local encrypted history vault.",
+        "h1": [
+          "ProBoy Encrypt & Decrypt"
+        ],
+        "canonical": "https://proboy.vercel.app/projects/proboy-encrypt-decrypt",
+        "robots": "noindex, nofollow",
+        "types": [
+          "BreadcrumbList",
+          "SoftwareApplication"
+        ],
+        "ldStaticPresent": true,
+        "ldPresent": false,
+        "ldScripts": 1,
+        "overflow": 0,
+        "route": "/projects/proboy-encrypt-decrypt",
+        "rootPrerendered": "true",
+        "reactMounted": true,
+        "visibleH1": 1,
+        "headerNavCurrent": "Projects"
+      },
+      "checks": {
+        "status": 200,
+        "rawStatus": 200,
+        "titleMatch": true,
+        "descriptionMatch": true,
+        "h1Match": true,
+        "canonicalMatch": true,
+        "ldTypesMatch": true,
+        "ldEntityCountMatch": true,
+        "robots": {
+          "raw": "index, follow",
+          "renderedOnPreview": "noindex, nofollow"
+        },
+        "h1Count": 1,
+        "visibleH1": 1,
+        "ldScripts": 1,
+        "overflow": 0,
+        "reactMounted": true,
+        "rootPrerendered": "true",
+        "headSealed": true,
+        "routeAttr": "/projects/proboy-encrypt-decrypt",
+        "headerNavCurrent": "Projects"
+      }
+    },
+    {
+      "path": "/projects/proboy-js-obfuscator",
+      "raw": {
+        "status": 200,
+        "title": "ProBoy JS Obfuscator | Shahan Ali (PROBOY)",
+        "description": "Client-side JavaScript code transformation utility for identifier mangling, string encoding, and local download without uploading source files.",
+        "h1": [
+          "ProBoy JS Obfuscator"
+        ],
+        "canonical": "https://proboy.vercel.app/projects/proboy-js-obfuscator",
+        "robots": "index, follow",
+        "types": [
+          "BreadcrumbList",
+          "SoftwareApplication"
+        ],
+        "entityCount": 2
+      },
+      "dom": {
+        "title": "ProBoy JS Obfuscator | Shahan Ali (PROBOY)",
+        "description": "Client-side JavaScript code transformation utility for identifier mangling, string encoding, and local download without uploading source files.",
+        "h1": [
+          "ProBoy JS Obfuscator"
+        ],
+        "canonical": "https://proboy.vercel.app/projects/proboy-js-obfuscator",
+        "robots": "noindex, nofollow",
+        "types": [
+          "BreadcrumbList",
+          "SoftwareApplication"
+        ],
+        "ldStaticPresent": true,
+        "ldPresent": false,
+        "ldScripts": 1,
+        "overflow": 0,
+        "route": "/projects/proboy-js-obfuscator",
+        "rootPrerendered": "true",
+        "reactMounted": true,
+        "visibleH1": 1,
+        "headerNavCurrent": "Projects"
+      },
+      "checks": {
+        "status": 200,
+        "rawStatus": 200,
+        "titleMatch": true,
+        "descriptionMatch": true,
+        "h1Match": true,
+        "canonicalMatch": true,
+        "ldTypesMatch": true,
+        "ldEntityCountMatch": true,
+        "robots": {
+          "raw": "index, follow",
+          "renderedOnPreview": "noindex, nofollow"
+        },
+        "h1Count": 1,
+        "visibleH1": 1,
+        "ldScripts": 1,
+        "overflow": 0,
+        "reactMounted": true,
+        "rootPrerendered": "true",
+        "headSealed": true,
+        "routeAttr": "/projects/proboy-js-obfuscator",
+        "headerNavCurrent": "Projects"
+      }
+    },
+    {
+      "path": "/blog",
+      "raw": {
+        "status": 200,
+        "title": "Engineering Notes | Shahan Ali (PROBOY)",
+        "description": "Source-checked guides on ProBoy-MD, React SEO, accessibility and honest developer project practice.",
+        "h1": [
+          "Engineering notes, with receipts."
+        ],
+        "canonical": "https://proboy.vercel.app/blog",
+        "robots": "index, follow",
+        "types": [
+          "Blog",
+          "BreadcrumbList",
+          "Person"
+        ],
+        "entityCount": 3
+      },
+      "dom": {
+        "title": "Engineering Notes | Shahan Ali (PROBOY)",
+        "description": "Source-checked guides on ProBoy-MD, React SEO, accessibility and honest developer project practice.",
+        "h1": [
+          "Engineering notes, with receipts."
+        ],
+        "canonical": "https://proboy.vercel.app/blog",
+        "robots": "noindex, nofollow",
+        "types": [
+          "Blog",
+          "BreadcrumbList",
+          "Person"
+        ],
+        "ldStaticPresent": true,
+        "ldPresent": false,
+        "ldScripts": 1,
+        "overflow": 0,
+        "route": "/blog",
+        "rootPrerendered": "true",
+        "reactMounted": true,
+        "visibleH1": 1,
+        "headerNavCurrent": "Blog"
+      },
+      "checks": {
+        "status": 200,
+        "rawStatus": 200,
+        "titleMatch": true,
+        "descriptionMatch": true,
+        "h1Match": true,
+        "canonicalMatch": true,
+        "ldTypesMatch": true,
+        "ldEntityCountMatch": true,
+        "robots": {
+          "raw": "index, follow",
+          "renderedOnPreview": "noindex, nofollow"
+        },
+        "h1Count": 1,
+        "visibleH1": 1,
+        "ldScripts": 1,
+        "overflow": 0,
+        "reactMounted": true,
+        "rootPrerendered": "true",
+        "headSealed": true,
+        "routeAttr": "/blog",
+        "headerNavCurrent": "Blog"
+      }
+    },
+    {
+      "path": "/blog/proboy-md-source-audit",
+      "raw": {
+        "status": 200,
+        "title": "ProBoy-MD: A Source-First Guide to the Bot and Its Limits | PROBOY",
+        "description": "How to explore the current ProBoy-MD source, command loader and pairing flow without confusing repository metadata with a working deployment.",
+        "h1": [
+          "ProBoy-MD: A Source-First Guide to the Bot and Its Limits"
+        ],
+        "canonical": "https://proboy.vercel.app/blog/proboy-md-source-audit",
+        "robots": "index, follow",
+        "types": [
+          "BlogPosting",
+          "BreadcrumbList"
+        ],
+        "entityCount": 2
+      },
+      "dom": {
+        "title": "ProBoy-MD: A Source-First Guide to the Bot and Its Limits | PROBOY",
+        "description": "How to explore the current ProBoy-MD source, command loader and pairing flow without confusing repository metadata with a working deployment.",
+        "h1": [
+          "ProBoy-MD: A Source-First Guide to the Bot and Its Limits"
+        ],
+        "canonical": "https://proboy.vercel.app/blog/proboy-md-source-audit",
+        "robots": "noindex, nofollow",
+        "types": [
+          "BlogPosting",
+          "BreadcrumbList"
+        ],
+        "ldStaticPresent": true,
+        "ldPresent": false,
+        "ldScripts": 1,
+        "overflow": 0,
+        "route": "/blog/proboy-md-source-audit",
+        "rootPrerendered": "true",
+        "reactMounted": true,
+        "visibleH1": 1,
+        "headerNavCurrent": "Blog"
+      },
+      "checks": {
+        "status": 200,
+        "rawStatus": 200,
+        "titleMatch": true,
+        "descriptionMatch": true,
+        "h1Match": true,
+        "canonicalMatch": true,
+        "ldTypesMatch": true,
+        "ldEntityCountMatch": true,
+        "robots": {
+          "raw": "index, follow",
+          "renderedOnPreview": "noindex, nofollow"
+        },
+        "h1Count": 1,
+        "visibleH1": 1,
+        "ldScripts": 1,
+        "overflow": 0,
+        "reactMounted": true,
+        "rootPrerendered": "true",
+        "headSealed": true,
+        "routeAttr": "/blog/proboy-md-source-audit",
+        "headerNavCurrent": "Blog"
+      }
+    },
+    {
+      "path": "/proboy-md",
+      "raw": {
+        "status": 200,
+        "title": "ProBoy-MD Commands & Pairing | Shahan Ali",
+        "description": "Explore ProBoy-MD, Shahan Ali's open-source WhatsApp bot. Search 224 command files and find pairing and source links.",
+        "h1": [
+          "ProBoy-MD"
+        ],
+        "canonical": "https://proboy.vercel.app/proboy-md",
+        "robots": "index, follow",
+        "types": [
+          "BreadcrumbList",
+          "FAQPage",
+          "Person",
+          "SoftwareSourceCode"
+        ],
+        "entityCount": 4
+      },
+      "dom": {
+        "title": "ProBoy-MD Commands & Pairing | Shahan Ali",
+        "description": "Explore ProBoy-MD, Shahan Ali's open-source WhatsApp bot. Search 224 command files and find pairing and source links.",
+        "h1": [
+          "ProBoy-MD"
+        ],
+        "canonical": "https://proboy.vercel.app/proboy-md",
+        "robots": "noindex, nofollow",
+        "types": [
+          "BreadcrumbList",
+          "FAQPage",
+          "Person",
+          "SoftwareSourceCode"
+        ],
+        "ldStaticPresent": true,
+        "ldPresent": false,
+        "ldScripts": 1,
+        "overflow": 0,
+        "route": "/proboy-md",
+        "rootPrerendered": "true",
+        "reactMounted": true,
+        "visibleH1": 1,
+        "headerNavCurrent": "ProBoy-MD"
+      },
+      "checks": {
+        "status": 200,
+        "rawStatus": 200,
+        "titleMatch": true,
+        "descriptionMatch": true,
+        "h1Match": true,
+        "canonicalMatch": true,
+        "ldTypesMatch": true,
+        "ldEntityCountMatch": true,
+        "robots": {
+          "raw": "index, follow",
+          "renderedOnPreview": "noindex, nofollow"
+        },
+        "h1Count": 1,
+        "visibleH1": 1,
+        "ldScripts": 1,
+        "overflow": 0,
+        "reactMounted": true,
+        "rootPrerendered": "true",
+        "headSealed": true,
+        "routeAttr": "/proboy-md",
+        "headerNavCurrent": "ProBoy-MD"
+      }
+    },
+    {
+      "path": "/proboy-md/docs",
+      "raw": {
+        "status": 200,
+        "title": "Documentation home | ProBoy-MD Docs",
+        "description": "A source-checked guide to ProBoy-MD. Begin with the overview, check requirements, then read the pairing and security guidance before using any command. Thi",
+        "h1": [
+          "Documentation home"
+        ],
+        "canonical": "https://proboy.vercel.app/proboy-md/docs",
+        "robots": "index, follow",
+        "types": [
+          "BreadcrumbList",
+          "Person",
+          "SoftwareSourceCode",
+          "TechArticle"
+        ],
+        "entityCount": 4
+      },
+      "dom": {
+        "title": "Documentation home | ProBoy-MD Docs",
+        "description": "A source-checked guide to ProBoy-MD. Begin with the overview, check requirements, then read the pairing and security guidance before using any command. Thi",
+        "h1": [
+          "Documentation home"
+        ],
+        "canonical": "https://proboy.vercel.app/proboy-md/docs",
+        "robots": "noindex, nofollow",
+        "types": [
+          "BreadcrumbList",
+          "Person",
+          "SoftwareSourceCode",
+          "TechArticle"
+        ],
+        "ldStaticPresent": true,
+        "ldPresent": false,
+        "ldScripts": 1,
+        "overflow": 0,
+        "route": "/proboy-md/docs",
+        "rootPrerendered": "true",
+        "reactMounted": true,
+        "visibleH1": 1,
+        "headerNavCurrent": "ProBoy-MD"
+      },
+      "checks": {
+        "status": 200,
+        "rawStatus": 200,
+        "titleMatch": true,
+        "descriptionMatch": true,
+        "h1Match": true,
+        "canonicalMatch": true,
+        "ldTypesMatch": true,
+        "ldEntityCountMatch": true,
+        "robots": {
+          "raw": "index, follow",
+          "renderedOnPreview": "noindex, nofollow"
+        },
+        "h1Count": 1,
+        "visibleH1": 1,
+        "ldScripts": 1,
+        "overflow": 0,
+        "reactMounted": true,
+        "rootPrerendered": "true",
+        "headSealed": true,
+        "routeAttr": "/proboy-md/docs",
+        "headerNavCurrent": "ProBoy-MD"
+      }
+    },
+    {
+      "path": "/proboy-md/docs/overview",
+      "raw": {
+        "status": 200,
+        "title": "Project overview and use cases | ProBoy-MD Docs",
+        "description": "ProBoy-MD is a modular Node.js bot using Baileys to handle WhatsApp messages. Its handler dispatches commands from category directories; authenticated user",
+        "h1": [
+          "Project overview and use cases"
+        ],
+        "canonical": "https://proboy.vercel.app/proboy-md/docs/overview",
+        "robots": "index, follow",
+        "types": [
+          "BreadcrumbList",
+          "Person",
+          "SoftwareSourceCode",
+          "TechArticle"
+        ],
+        "entityCount": 4
+      },
+      "dom": {
+        "title": "Project overview and use cases | ProBoy-MD Docs",
+        "description": "ProBoy-MD is a modular Node.js bot using Baileys to handle WhatsApp messages. Its handler dispatches commands from category directories; authenticated user",
+        "h1": [
+          "Project overview and use cases"
+        ],
+        "canonical": "https://proboy.vercel.app/proboy-md/docs/overview",
+        "robots": "noindex, nofollow",
+        "types": [
+          "BreadcrumbList",
+          "Person",
+          "SoftwareSourceCode",
+          "TechArticle"
+        ],
+        "ldStaticPresent": true,
+        "ldPresent": false,
+        "ldScripts": 1,
+        "overflow": 0,
+        "route": "/proboy-md/docs/overview",
+        "rootPrerendered": "true",
+        "reactMounted": true,
+        "visibleH1": 1,
+        "headerNavCurrent": "ProBoy-MD"
+      },
+      "checks": {
+        "status": 200,
+        "rawStatus": 200,
+        "titleMatch": true,
+        "descriptionMatch": true,
+        "h1Match": true,
+        "canonicalMatch": true,
+        "ldTypesMatch": true,
+        "ldEntityCountMatch": true,
+        "robots": {
+          "raw": "index, follow",
+          "renderedOnPreview": "noindex, nofollow"
+        },
+        "h1Count": 1,
+        "visibleH1": 1,
+        "ldScripts": 1,
+        "overflow": 0,
+        "reactMounted": true,
+        "rootPrerendered": "true",
+        "headSealed": true,
+        "routeAttr": "/proboy-md/docs/overview",
+        "headerNavCurrent": "ProBoy-MD"
+      }
+    },
+    {
+      "path": "/contact",
+      "raw": {
+        "status": 200,
+        "title": "Contact Shahan Ali | Web, Bots & Shopify",
+        "description": "Contact Shahan Ali (PROBOY) about web apps, WhatsApp bots, Shopify stores or AI tools. Use the form, email or WhatsApp.",
+        "h1": [
+          "START A CONVERSATION"
+        ],
+        "canonical": "https://proboy.vercel.app/contact",
+        "robots": "index, follow",
+        "types": [
+          "BreadcrumbList",
+          "ContactPage",
+          "Person"
+        ],
+        "entityCount": 3
+      },
+      "dom": {
+        "title": "Contact Shahan Ali | Web, Bots & Shopify",
+        "description": "Contact Shahan Ali (PROBOY) about web apps, WhatsApp bots, Shopify stores or AI tools. Use the form, email or WhatsApp.",
+        "h1": [
+          "START A CONVERSATION"
+        ],
+        "canonical": "https://proboy.vercel.app/contact",
+        "robots": "noindex, nofollow",
+        "types": [
+          "BreadcrumbList",
+          "ContactPage",
+          "Person"
+        ],
+        "ldStaticPresent": true,
+        "ldPresent": false,
+        "ldScripts": 1,
+        "overflow": 0,
+        "route": "/contact",
+        "rootPrerendered": "true",
+        "reactMounted": true,
+        "visibleH1": 1,
+        "headerNavCurrent": "Contact"
+      },
+      "checks": {
+        "status": 200,
+        "rawStatus": 200,
+        "titleMatch": true,
+        "descriptionMatch": true,
+        "h1Match": true,
+        "canonicalMatch": true,
+        "ldTypesMatch": true,
+        "ldEntityCountMatch": true,
+        "robots": {
+          "raw": "index, follow",
+          "renderedOnPreview": "noindex, nofollow"
+        },
+        "h1Count": 1,
+        "visibleH1": 1,
+        "ldScripts": 1,
+        "overflow": 0,
+        "reactMounted": true,
+        "rootPrerendered": "true",
+        "headSealed": true,
+        "routeAttr": "/contact",
+        "headerNavCurrent": "Contact"
+      }
+    },
+    {
+      "path": "/demos",
+      "raw": {
+        "status": 200,
+        "title": "Interactive Demos (24) | Shahan Ali (PROBOY)",
+        "description": "Explore 24 interactive website and app demos by Shahan Ali (PROBOY) across e-commerce, SaaS, AI, hospitality, real estate, and developer tools.",
+        "h1": [
+          "24 working product & interface demos"
+        ],
+        "canonical": "https://proboy.vercel.app/demos",
+        "robots": "index, follow",
+        "types": [
+          "BreadcrumbList",
+          "CollectionPage",
+          "Person"
+        ],
+        "entityCount": 3
+      },
+      "dom": {
+        "title": "Interactive Demos (24) | Shahan Ali (PROBOY)",
+        "description": "Explore 24 interactive website and app demos by Shahan Ali (PROBOY) across e-commerce, SaaS, AI, hospitality, real estate, and developer tools.",
+        "h1": [
+          "24 working product & interface demos"
+        ],
+        "canonical": "https://proboy.vercel.app/demos",
+        "robots": "noindex, nofollow",
+        "types": [
+          "BreadcrumbList",
+          "CollectionPage",
+          "Person"
+        ],
+        "ldStaticPresent": true,
+        "ldPresent": false,
+        "ldScripts": 1,
+        "overflow": 0,
+        "route": "/demos",
+        "rootPrerendered": "true",
+        "reactMounted": true,
+        "visibleH1": 1,
+        "headerNavCurrent": "Demos"
+      },
+      "checks": {
+        "status": 200,
+        "rawStatus": 200,
+        "titleMatch": true,
+        "descriptionMatch": true,
+        "h1Match": true,
+        "canonicalMatch": true,
+        "ldTypesMatch": true,
+        "ldEntityCountMatch": true,
+        "robots": {
+          "raw": "index, follow",
+          "renderedOnPreview": "noindex, nofollow"
+        },
+        "h1Count": 1,
+        "visibleH1": 1,
+        "ldScripts": 1,
+        "overflow": 0,
+        "reactMounted": true,
+        "rootPrerendered": "true",
+        "headSealed": true,
+        "routeAttr": "/demos",
+        "headerNavCurrent": "Demos"
+      }
+    },
+    {
+      "path": "/demos/luxecart-store",
+      "raw": {
+        "status": 200,
+        "title": "LuxeCart Demo | Shahan Ali (PROBOY)",
+        "description": "Try LuxeCart, a Luxury timepiece storefront demo by Shahan Ali. Explore working controls with sample data; this is not a client project.",
+        "h1": [
+          "LuxeCart"
+        ],
+        "canonical": "https://proboy.vercel.app/demos/luxecart-store",
+        "robots": "index, follow",
+        "types": [
+          "SoftwareApplication"
+        ],
+        "entityCount": 1
+      },
+      "dom": {
+        "title": "LuxeCart Demo | Shahan Ali (PROBOY)",
+        "description": "Try LuxeCart, a Luxury timepiece storefront demo by Shahan Ali. Explore working controls with sample data; this is not a client project.",
+        "h1": [
+          "LuxeCart"
+        ],
+        "canonical": "https://proboy.vercel.app/demos/luxecart-store",
+        "robots": "noindex, nofollow",
+        "types": [
+          "SoftwareApplication"
+        ],
+        "ldStaticPresent": true,
+        "ldPresent": false,
+        "ldScripts": 1,
+        "overflow": 0,
+        "route": "/demos/luxecart-store",
+        "rootPrerendered": "true",
+        "reactMounted": true,
+        "visibleH1": 1,
+        "headerNavCurrent": "Demos"
+      },
+      "checks": {
+        "status": 200,
+        "rawStatus": 200,
+        "titleMatch": true,
+        "descriptionMatch": true,
+        "h1Match": true,
+        "canonicalMatch": true,
+        "ldTypesMatch": true,
+        "ldEntityCountMatch": true,
+        "robots": {
+          "raw": "index, follow",
+          "renderedOnPreview": "noindex, nofollow"
+        },
+        "h1Count": 1,
+        "visibleH1": 1,
+        "ldScripts": 1,
+        "overflow": 0,
+        "reactMounted": true,
+        "rootPrerendered": "true",
+        "headSealed": true,
+        "routeAttr": "/demos/luxecart-store",
+        "headerNavCurrent": "Demos"
+      }
+    },
+    {
+      "path": "/demos/pulse-dashboard",
+      "raw": {
+        "status": 200,
+        "title": "Pulse Demo | Shahan Ali (PROBOY)",
+        "description": "Try Pulse, a SaaS subscription analytics demo by Shahan Ali. Explore working controls with sample data; this is not a client project.",
+        "h1": [
+          "Pulse"
+        ],
+        "canonical": "https://proboy.vercel.app/demos/pulse-dashboard",
+        "robots": "index, follow",
+        "types": [
+          "SoftwareApplication"
+        ],
+        "entityCount": 1
+      },
+      "dom": {
+        "title": "Pulse Demo | Shahan Ali (PROBOY)",
+        "description": "Try Pulse, a SaaS subscription analytics demo by Shahan Ali. Explore working controls with sample data; this is not a client project.",
+        "h1": [
+          "Pulse"
+        ],
+        "canonical": "https://proboy.vercel.app/demos/pulse-dashboard",
+        "robots": "noindex, nofollow",
+        "types": [
+          "SoftwareApplication"
+        ],
+        "ldStaticPresent": true,
+        "ldPresent": false,
+        "ldScripts": 1,
+        "overflow": 0,
+        "route": "/demos/pulse-dashboard",
+        "rootPrerendered": "true",
+        "reactMounted": true,
+        "visibleH1": 1,
+        "headerNavCurrent": "Demos"
+      },
+      "checks": {
+        "status": 200,
+        "rawStatus": 200,
+        "titleMatch": true,
+        "descriptionMatch": true,
+        "h1Match": true,
+        "canonicalMatch": true,
+        "ldTypesMatch": true,
+        "ldEntityCountMatch": true,
+        "robots": {
+          "raw": "index, follow",
+          "renderedOnPreview": "noindex, nofollow"
+        },
+        "h1Count": 1,
+        "visibleH1": 1,
+        "ldScripts": 1,
+        "overflow": 0,
+        "reactMounted": true,
+        "rootPrerendered": "true",
+        "headSealed": true,
+        "routeAttr": "/demos/pulse-dashboard",
+        "headerNavCurrent": "Demos"
+      }
+    },
+    {
+      "path": "/press",
+      "raw": {
+        "status": 200,
+        "title": "Press Kit & Brand Facts | Shahan Ali (PROBOY)",
+        "description": "Approved bios, verified brand facts, project notes and asset links for Shahan Ali (PROBOY), full-stack developer from Burewala, Pakistan. Facts checked against public source.",
+        "h1": [
+          "Press kit and brand facts."
+        ],
+        "canonical": "https://proboy.vercel.app/press",
+        "robots": "index, follow",
+        "types": [
+          "BreadcrumbList",
+          "Person",
+          "WebPage"
+        ],
+        "entityCount": 3
+      },
+      "dom": {
+        "title": "Press Kit & Brand Facts | Shahan Ali (PROBOY)",
+        "description": "Approved bios, verified brand facts, project notes and asset links for Shahan Ali (PROBOY), full-stack developer from Burewala, Pakistan. Facts checked against public source.",
+        "h1": [
+          "Press kit and brand facts."
+        ],
+        "canonical": "https://proboy.vercel.app/press",
+        "robots": "noindex, nofollow",
+        "types": [
+          "BreadcrumbList",
+          "Person",
+          "WebPage"
+        ],
+        "ldStaticPresent": true,
+        "ldPresent": false,
+        "ldScripts": 1,
+        "overflow": 0,
+        "route": "/press",
+        "rootPrerendered": "true",
+        "reactMounted": true,
+        "visibleH1": 1,
+        "headerNavCurrent": null
+      },
+      "checks": {
+        "status": 200,
+        "rawStatus": 200,
+        "titleMatch": true,
+        "descriptionMatch": true,
+        "h1Match": true,
+        "canonicalMatch": true,
+        "ldTypesMatch": true,
+        "ldEntityCountMatch": true,
+        "robots": {
+          "raw": "index, follow",
+          "renderedOnPreview": "noindex, nofollow"
+        },
+        "h1Count": 1,
+        "visibleH1": 1,
+        "ldScripts": 1,
+        "overflow": 0,
+        "reactMounted": true,
+        "rootPrerendered": "true",
+        "headSealed": true,
+        "routeAttr": "/press",
+        "headerNavCurrent": null
+      }
+    },
+    {
+      "path": "/mentions",
+      "raw": {
+        "status": 200,
+        "title": "Mentions & Publications | Shahan Ali (PROBOY)",
+        "description": "Verified third-party mentions, owned profiles, and citation verification policy for Shahan Ali (PROBOY) in Burewala, Pakistan.",
+        "h1": [
+          "Mentions & publications."
+        ],
+        "canonical": "https://proboy.vercel.app/mentions",
+        "robots": "index, follow",
+        "types": [
+          "BreadcrumbList",
+          "CollectionPage",
+          "Person"
+        ],
+        "entityCount": 3
+      },
+      "dom": {
+        "title": "Mentions & Publications | Shahan Ali (PROBOY)",
+        "description": "Verified third-party mentions, owned profiles, and citation verification policy for Shahan Ali (PROBOY) in Burewala, Pakistan.",
+        "h1": [
+          "Mentions & publications."
+        ],
+        "canonical": "https://proboy.vercel.app/mentions",
+        "robots": "noindex, nofollow",
+        "types": [
+          "BreadcrumbList",
+          "CollectionPage",
+          "Person"
+        ],
+        "ldStaticPresent": true,
+        "ldPresent": false,
+        "ldScripts": 1,
+        "overflow": 0,
+        "route": "/mentions",
+        "rootPrerendered": "true",
+        "reactMounted": true,
+        "visibleH1": 1,
+        "headerNavCurrent": null
+      },
+      "checks": {
+        "status": 200,
+        "rawStatus": 200,
+        "titleMatch": true,
+        "descriptionMatch": true,
+        "h1Match": true,
+        "canonicalMatch": true,
+        "ldTypesMatch": true,
+        "ldEntityCountMatch": true,
+        "robots": {
+          "raw": "index, follow",
+          "renderedOnPreview": "noindex, nofollow"
+        },
+        "h1Count": 1,
+        "visibleH1": 1,
+        "ldScripts": 1,
+        "overflow": 0,
+        "reactMounted": true,
+        "rootPrerendered": "true",
+        "headSealed": true,
+        "routeAttr": "/mentions",
+        "headerNavCurrent": null
+      }
+    },
+    {
+      "path": "/privacy",
+      "raw": {
+        "status": 200,
+        "title": "Privacy & Analytics | ProBoy — Shahan Ali",
+        "description": "How ProBoy (Shahan Ali) handles visitor data: cookie-free, aggregate first-party analytics with opt-out, no IP storage and no advertising trackers.",
+        "h1": [
+          "Privacy & analytics."
+        ],
+        "canonical": "https://proboy.vercel.app/privacy",
+        "robots": "index, follow",
+        "types": [
+          "BreadcrumbList",
+          "WebPage"
+        ],
+        "entityCount": 2
+      },
+      "dom": {
+        "title": "Privacy & Analytics | ProBoy — Shahan Ali",
+        "description": "How ProBoy (Shahan Ali) handles visitor data: cookie-free, aggregate first-party analytics with opt-out, no IP storage and no advertising trackers.",
+        "h1": [
+          "Privacy & analytics."
+        ],
+        "canonical": "https://proboy.vercel.app/privacy",
+        "robots": "noindex, nofollow",
+        "types": [
+          "BreadcrumbList",
+          "WebPage"
+        ],
+        "ldStaticPresent": true,
+        "ldPresent": false,
+        "ldScripts": 1,
+        "overflow": 0,
+        "route": "/privacy",
+        "rootPrerendered": "true",
+        "reactMounted": true,
+        "visibleH1": 1,
+        "headerNavCurrent": null
+      },
+      "checks": {
+        "status": 200,
+        "rawStatus": 200,
+        "titleMatch": true,
+        "descriptionMatch": true,
+        "h1Match": true,
+        "canonicalMatch": true,
+        "ldTypesMatch": true,
+        "ldEntityCountMatch": true,
+        "robots": {
+          "raw": "index, follow",
+          "renderedOnPreview": "noindex, nofollow"
+        },
+        "h1Count": 1,
+        "visibleH1": 1,
+        "ldScripts": 1,
+        "overflow": 0,
+        "reactMounted": true,
+        "rootPrerendered": "true",
+        "headSealed": true,
+        "routeAttr": "/privacy",
+        "headerNavCurrent": null
+      }
+    }
+  ],
+  "spa": [
+    {
+      "label": "About",
+      "path": "/about",
+      "titleMatch": true,
+      "descriptionMatch": true,
+      "h1Match": true,
+      "canonicalMatch": true,
+      "ldTypesMatch": true,
+      "h1": [
+        "ABOUT SHAHAN ALI"
+      ],
+      "types": [
+        "BreadcrumbList",
+        "Person",
+        "ProfilePage"
+      ],
+      "ldPresent": true,
+      "ldStaticPresent": false,
+      "markerKept": true,
+      "overflow": 0,
+      "headerNavCurrent": "About",
+      "title": "About Shahan Ali | Developer in Burewala",
+      "canonical": "https://proboy.vercel.app/about"
+    },
+    {
+      "label": "Services",
+      "path": "/services",
+      "titleMatch": true,
+      "descriptionMatch": true,
+      "h1Match": true,
+      "canonicalMatch": true,
+      "ldTypesMatch": true,
+      "h1": [
+        "FULL-STACK, FRONTEND, SHOPIFY, BOTS & AI"
+      ],
+      "types": [
+        "BreadcrumbList",
+        "Person",
+        "Service",
+        "Service",
+        "Service",
+        "Service",
+        "Service"
+      ],
+      "ldPresent": true,
+      "ldStaticPresent": false,
+      "markerKept": true,
+      "overflow": 0,
+      "headerNavCurrent": "Services",
+      "title": "Development Services | Shahan Ali (PROBOY)",
+      "canonical": "https://proboy.vercel.app/services"
+    },
+    {
+      "label": "ProBoy-MD",
+      "path": "/proboy-md",
+      "titleMatch": true,
+      "descriptionMatch": true,
+      "h1Match": true,
+      "canonicalMatch": true,
+      "ldTypesMatch": true,
+      "h1": [
+        "ProBoy-MD"
+      ],
+      "types": [
+        "BreadcrumbList",
+        "FAQPage",
+        "Person",
+        "SoftwareSourceCode"
+      ],
+      "ldPresent": true,
+      "ldStaticPresent": false,
+      "markerKept": true,
+      "overflow": 0,
+      "headerNavCurrent": "ProBoy-MD",
+      "title": "ProBoy-MD Commands & Pairing | Shahan Ali",
+      "canonical": "https://proboy.vercel.app/proboy-md"
+    },
+    {
+      "label": "Blog",
+      "path": "/blog",
+      "titleMatch": true,
+      "descriptionMatch": true,
+      "h1Match": true,
+      "canonicalMatch": true,
+      "ldTypesMatch": true,
+      "h1": [
+        "Engineering notes, with receipts."
+      ],
+      "types": [
+        "Blog",
+        "BreadcrumbList",
+        "Person"
+      ],
+      "ldPresent": true,
+      "ldStaticPresent": false,
+      "markerKept": true,
+      "overflow": 0,
+      "headerNavCurrent": "Blog",
+      "title": "Engineering Notes | Shahan Ali (PROBOY)",
+      "canonical": "https://proboy.vercel.app/blog"
+    },
+    {
+      "label": "Home",
+      "path": "/",
+      "titleMatch": true,
+      "descriptionMatch": true,
+      "h1Match": true,
+      "canonicalMatch": true,
+      "ldTypesMatch": true,
+      "h1": [
+        "SHAHAN ALI"
+      ],
+      "types": [
+        "FAQPage",
+        "ImageObject",
+        "ItemList",
+        "Person",
+        "ProfilePage",
+        "SoftwareSourceCode",
+        "WebSite"
+      ],
+      "ldPresent": true,
+      "ldStaticPresent": false,
+      "markerKept": true,
+      "overflow": 0,
+      "headerNavCurrent": "Home",
+      "title": "Shahan Ali (PROBOY) | Full-Stack & Frontend Developer",
+      "canonical": "https://proboy.vercel.app/"
+    }
+  ],
+  "mobileOverflow": [
+    {
+      "path": "/",
+      "overflow": 0,
+      "h1": 1,
+      "h1Visible": 1
+    },
+    {
+      "path": "mobile-menu",
+      "visible": true,
+      "overflow": 0
+    },
+    {
+      "path": "/about",
+      "overflow": 0,
+      "h1": 1,
+      "h1Visible": 1
+    },
+    {
+      "path": "/services",
+      "overflow": 0,
+      "h1": 1,
+      "h1Visible": 1
+    },
+    {
+      "path": "/projects",
+      "overflow": 0,
+      "h1": 1,
+      "h1Visible": 1
+    },
+    {
+      "path": "/blog",
+      "overflow": 0,
+      "h1": 1,
+      "h1Visible": 1
+    },
+    {
+      "path": "/contact",
+      "overflow": 0,
+      "h1": 1,
+      "h1Visible": 1
+    },
+    {
+      "path": "/proboy-md",
+      "overflow": 0,
+      "h1": 1,
+      "h1Visible": 1
+    },
+    {
+      "path": "/demos",
+      "overflow": 0,
+      "h1": 1,
+      "h1Visible": 1
+    },
+    {
+      "path": "/privacy",
+      "overflow": 0,
+      "h1": 1,
+      "h1Visible": 1
+    }
+  ],
+  "mobileErrors": []
+}
