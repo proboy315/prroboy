@@ -1,7 +1,7 @@
 import { Suspense, lazy, type ComponentType, type ReactElement } from "react";
 import { DemoShell } from "../components/DemoPrimitives";
 import { demos, getDemo } from "../lib/data";
-import { useSeo } from "../lib/seo";
+import { breadcrumbLd, demoLd, useSeo } from "../lib/seo";
 import { NotFound } from "./Detail";
 import "./demos.css";
 
@@ -99,14 +99,12 @@ export default function Demos({
     noindex: !d,
     jsonLd: d
       ? [
-          {
-            "@context": "https://schema.org",
-            "@type": "SoftwareApplication",
-            name: d.name,
-            applicationCategory: d.category,
-            description: d.summary,
-            creator: { "@type": "Person", name: "Shahan Ali", alternateName: ["ProBoy", "ProBoy315"] },
-          },
+          breadcrumbLd([
+            ["Home", "/"],
+            ["Demos", "/demos"],
+            [d.name, `/demos/${d.slug}`],
+          ]),
+          demoLd(d),
         ]
       : [],
   });
