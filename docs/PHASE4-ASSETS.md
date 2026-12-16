@@ -42,9 +42,9 @@ Paste into `github.com/ProBoy315` → profile README. Replace `REPO_URL` with th
 Full-stack developer · AI & WhatsApp Bot Architect · Shopify Expert
 Based in Burewala, Punjab, Pakistan · Working on ProBoy-MD, an open-source WhatsApp multi-device bot in Node.js.
 
-- Portfolio and engineering notes: https://proboy.vercel.app/
+- Portfolio and engineering notes: https://shahan.is-a.dev/
 - ProBoy-MD (source): https://github.com/proboy315/ProBoy-MD
-- Documentation for ProBoy-MD: https://proboy.vercel.app/proboy-md/docs
+- Documentation for ProBoy-MD: https://shahan.is-a.dev/proboy-md/docs
 - Telegram: https://t.me/itx_proboy
 - Email: shahanali.dev@gmail.com
 
@@ -97,7 +97,7 @@ show that it is maintained honestly, and make the honest limitations visible bef
 7. **Command contract** — a minimal `module.exports` example showing `name`, `aliases`, `category`, `description`,
    `usage`, and the permission flags the handler honours (`ownerOnly`, `modOnly`, `groupOnly`, `privateOnly`,
    `adminOnly`, `botAdminNeeded`).
-8. **Documentation link** — point to https://proboy.vercel.app/proboy-md/docs as the extended guide.
+8. **Documentation link** — point to https://shahan.is-a.dev/proboy-md/docs as the extended guide.
 9. **Contributing** — how to add a command, the review expectations, and the rule that a new command must document its
    own inputs and permissions.
 10. **License** — keep MIT visible and correct.
@@ -112,7 +112,7 @@ distinguishes this repository from a promotional one.
 
 **Working title:** *Designing a WhatsApp bot command handler that stays safe as it grows*
 **Tags:** `node`, `whatsapp`, `architecture`, `tutorial` (four is the maximum — check that each tag exists and fits)
-**Canonical URL:** `https://proboy.vercel.app/blog/whatsapp-bot-command-handler`
+**Canonical URL:** `https://shahan.is-a.dev/blog/whatsapp-bot-command-handler`
 
 **Outline**
 
@@ -167,7 +167,7 @@ module.exports = {
 
 **Working title:** *What a WhatsApp bot session actually is, and why it should never leave your server*
 **Tags:** `node`, `security`, `tutorial`, `baileys` (verify the tag exists)
-**Canonical URL:** `https://proboy.vercel.app/blog/baileys-session-safety`
+**Canonical URL:** `https://shahan.is-a.dev/blog/baileys-session-safety`
 
 **Outline**
 
@@ -198,7 +198,7 @@ location that is never served to the frontend.
 
 **Working title:** *Serving real HTML from a Vite + React site without a server*
 **Tags:** `react`, `vite`, `seo`, `webdev`
-**Canonical URL:** `https://proboy.vercel.app/blog/react-seo-rendered-content`
+**Canonical URL:** `https://shahan.is-a.dev/blog/react-seo-rendered-content`
 
 **Outline**
 
@@ -365,7 +365,7 @@ journalist's name or address. Keep it under 200 words.
 > useful, and I will not follow up more than once.
 >
 > Shahan Ali (PROBOY)
-> Portfolio: https://proboy.vercel.app/
+> Portfolio: https://shahan.is-a.dev/
 > Repository: https://github.com/proboy315/ProBoy-MD
 > Email: shahanali.dev@gmail.com
 
@@ -392,7 +392,7 @@ journalist's name or address. Keep it under 200 words.
 >
 > Is this a fit for your editorial calendar? If so, I will send a draft outline and then the full piece.
 >
-> Shahan Ali (PROBOY) — https://proboy.vercel.app/
+> Shahan Ali (PROBOY) — https://shahan.is-a.dev/
 
 ---
 
@@ -408,7 +408,7 @@ journalist's name or address. Keep it under 200 words.
 > and the deployment caveats I hit — including a start script that pointed at a file that was not in the repository.
 >
 > Everything shown comes from the current source at https://github.com/proboy315/ProBoy-MD. Written notes and the full
-> documentation: https://proboy.vercel.app/proboy-md/docs
+> documentation: https://shahan.is-a.dev/proboy-md/docs
 >
 > 00:00 The problem with one big switch statement
 > 04:10 How a message becomes a command
@@ -451,7 +451,7 @@ blur any identifier; keep the pace slow enough to follow while reading code.
 | Audited counts | 224 JavaScript command files across 8 physical directories at commit `c05d3225` (2026-11-07) |
 | Known caveats | Start script points at an absent `index.js`; package.json (1.0.0) and config.js (3.0.42) disagree; an older snapshot claimed 9 categories / 537 tokens / 531 menu commands |
 | Recognition | Certificate of Recognition — Google Gemini QuizOff 2026, organised by CampusCrew and hosted on Unstop, 19 July 2026 (participation recognition, not a Google award) |
-| Portfolio | https://proboy.vercel.app/ |
+| Portfolio | https://shahan.is-a.dev/ |
 | Contact | shahanali.dev@gmail.com · +92 326 1684315 |
 | Disambiguation | "This Shahan Ali is the PROBOY developer in Burewala, Punjab, Pakistan, owner of the ProBoy-MD repository. This refers only to that person and makes no claim about anyone else sharing the name." |
 
@@ -468,7 +468,7 @@ and anything else.
 | Avatar | Same brand mark everywhere; no third-party logos, no impersonated org avatars | Portfolio favicon set published; profile avatars not checked from this workspace |
 | Bio | Short bio from §1 verbatim; no inflated titles | Needs updating on Dev.to, Reddit, YouTube (not yet created) |
 | Location | "Burewala, Punjab, Pakistan" — same wording everywhere | Portfolio, llms.txt and press kit consistent |
-| Website | https://proboy.vercel.app/ (exact URL with trailing slash) | Consistent |
+| Website | https://shahan.is-a.dev/ (exact URL with trailing slash) | Consistent |
 | GitHub | https://github.com/ProBoy315 — reachable (HTTP 200 confirmed) | Verified |
 | LinkedIn | No verified profile URL supplied — omitted from the site | Removed 2026-11-07: the previously listed URL was unrelated to Shahan Ali; do not re-add without a user-supplied verified URL |
 | Telegram | https://t.me/itx_proboy — reachable (HTTP 200 confirmed) | Verified, and used in the Person `sameAs` set |
