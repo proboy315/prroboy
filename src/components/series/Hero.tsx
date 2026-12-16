@@ -24,12 +24,12 @@ export function HeroBillboard({ onPlay }: { onPlay: () => void }) {
       <div aria-hidden="true" className="light-streak left-[55%] top-[44%] w-[30vw]" />
 
       <div className="pb-hero-visual absolute inset-x-0 top-0 h-[66svh] lg:inset-y-0 lg:left-auto lg:right-0 lg:h-auto lg:w-[60vw]">
-        <picture>
+        <picture data-portrait-picture>
           <source type="image/avif" srcSet={`${PORTRAIT}-480.avif 480w, ${PORTRAIT}-800.avif 800w, ${PORTRAIT}-1200.avif 1200w`} sizes={SIZES} />
           <source type="image/webp" srcSet={`${PORTRAIT}-480.webp 480w, ${PORTRAIT}-800.webp 800w, ${PORTRAIT}-1200.webp 1200w`} sizes={SIZES} />
           <img
             src={`${PORTRAIT}-800.jpg`}
-            srcSet={`${PORTRAIT}-480.jpg 480w, ${PORTRAIT}-800.jpg 800w, ${PORTRAIT}-1200.jpg 1200w`}
+            srcSet={`${PORTRAIT}-480.jpg 480w, ${PORTRAIT}-800.jpg 800w`}
             sizes={SIZES}
             alt={c.name + " (" + c.brand + "), " + c.role + " from " + c.location}
             width={1696}
