@@ -20,7 +20,7 @@ const json = (file) => JSON.parse(read(file));
 const clean = (value) => String(value ?? "").replace(/\s+/g, " ").trim();
 const escapeXml = (value) => String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-const SITE = "https://proboy.vercel.app";
+const SITE = "https://shahan.is-a.dev";
 const DATE = new Date().toISOString().slice(0, 10);
 const info = json("src/data/info.json");
 const rawProjects = json("src/data/projects.json");
