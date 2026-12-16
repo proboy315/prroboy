@@ -110,7 +110,7 @@ convert([
   "-draw", "text 488,454 'QuizOff 2026 Cert'",
   // Location & URL
   "-font", "DejaVu-Sans", "-pointsize", "17", "-fill", "#a1a1aa",
-  "-draw", "text 72,534 'Burewala, Punjab, Pakistan   ·   proboy.vercel.app'",
+  "-draw", "text 72,534 'Burewala, Punjab, Pakistan   ·   shahan.is-a.dev'",
   ogBasePng,
 ]);
 
@@ -149,7 +149,7 @@ function buildFramedProjectCover(artPath, outBase, badge, title, subtitle, accen
     "-font", "DejaVu-Sans", "-pointsize", "21", "-fill", "#e4e4e7",
     "-draw", `text 64,378 '${subtitle}'`,
     "-font", "DejaVu-Sans-Mono", "-pointsize", "18", "-fill", "#a1a1aa",
-    "-draw", "text 64,430 'Shahan Ali (PROBOY)  ·  proboy.vercel.app'",
+    "-draw", "text 64,430 'Shahan Ali (PROBOY)  ·  shahan.is-a.dev'",
     bgPng,
   ]);
   convert([bgPng, artSmall, "-gravity", "East", "-geometry", "+74+0", "-compose", "Over", "-composite", full1280]);
@@ -191,7 +191,7 @@ function buildGraphicCover(outBase, badge, title, subtitle, lines, accentHex) {
     "-font", "DejaVu-Sans", "-pointsize", "21", "-fill", "#e4e4e7",
     "-draw", `text 64,378 '${subtitle}'`,
     "-font", "DejaVu-Sans-Mono", "-pointsize", "17", "-fill", "#a1a1aa",
-    "-draw", "text 64,430 'Shahan Ali (PROBOY)  ·  proboy.vercel.app'",
+    "-draw", "text 64,430 'Shahan Ali (PROBOY)  ·  shahan.is-a.dev'",
     "-fill", "#0d0e14", "-stroke", "#ffffff28", "-strokewidth", "1.5",
     "-draw", "roundrectangle 644,160 1212,560 22,22",
     "-stroke", "none",
