@@ -8,7 +8,7 @@ import type { StudioProject } from "./studioStore";
 
 const clean = (value: unknown) => String(value ?? "").replace(/\s+/g, " ").trim();
 const escapeXml = (value: string) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const origin = (site || "https://proboy.vercel.app").replace(/\/$/, "");
+const origin = (site || "https://shahan.is-a.dev").replace(/\/$/, "");
 const today = () => new Date().toISOString().slice(0, 10);
 const full = (path: string) => (path === "/" ? `${origin}/` : `${origin}${path}`);
 
