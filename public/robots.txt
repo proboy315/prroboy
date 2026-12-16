@@ -1,4 +1,4 @@
-# Crawl policy for https://proboy.vercel.app/
+# Crawl policy for https://shahan.is-a.dev/
 # Robots rules are not access control. Private authoring and APIs are protected server-side.
 
 User-agent: *
@@ -35,5 +35,5 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
-Sitemap: https://proboy.vercel.app/sitemap.xml
-Host: https://proboy.vercel.app
+Sitemap: https://shahan.is-a.dev/sitemap.xml
+Host: https://shahan.is-a.dev
