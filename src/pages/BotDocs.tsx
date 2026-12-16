@@ -3,7 +3,7 @@ import { botDocs, botRepo, botAuditCommit, getBotDoc } from "../data/botDocs";
 import { articles } from "../data/editorial";
 import { info, site } from "../lib/data";
 import { onLink } from "../lib/router";
-import { breadcrumbLd, useSeo } from "../lib/seo";
+import { botLd, breadcrumbLd, personLd, useSeo } from "../lib/seo";
 import { track } from "../lib/measure";
 import { CodeCopy, Crumbs } from "../components/Reading";
 import "./reading.css";
@@ -29,7 +29,7 @@ export const docSeo = (slug: string) => {
   const path = doc ? urlFor(doc.slug) : `${home}/${slug}`;
   return doc ? {
     title: `${doc.title} | ProBoy-MD Docs`, description: doc.intro.slice(0, 155), path,
-    jsonLd: [breadcrumbLd([["Home", "/"], ["ProBoy-MD", "/proboy-md"], ["Docs", home], ...(slug === "documentation-home" ? [] : [[doc.title, path] as [string, string]])]), {
+    jsonLd: [breadcrumbLd([["Home", "/"], ["ProBoy-MD", "/proboy-md"], ["Docs", home], ...(slug === "documentation-home" ? [] : [[doc.title, path] as [string, string]])]), personLd(), botLd(), {
       "@context": "https://schema.org", "@type": "TechArticle", headline: doc.title, description: doc.intro,
       url: `${site}${path}`, dateModified: "2026-11-07", author: { "@type": "Person", "@id": `${site}/#person`, name: info.name },
       about: { "@type": "SoftwareApplication", name: "ProBoy-MD", codeRepository: botRepo }
