@@ -7,7 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const DIST = path.resolve("dist");
-const SITE = "https://proboy.vercel.app";
+const SITE = "https://shahan.is-a.dev";
 const vercel = JSON.parse(fs.readFileSync("vercel.json", "utf8"));
 const redirects = new Map((vercel.redirects || []).map((r) => [r.source, r.destination]));
 
