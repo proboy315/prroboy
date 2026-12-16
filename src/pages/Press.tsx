@@ -1,6 +1,6 @@
 import { site } from "../lib/data";
 import { onLink } from "../lib/router";
-import { breadcrumbLd, useSeo } from "../lib/seo";
+import { breadcrumbLd, personLd, useSeo } from "../lib/seo";
 import { track } from "../lib/measure";
 import { CopyText, Crumbs, LinkList } from "../components/Reading";
 import { AUDIT_DATE, bios, BOT_REPO, contactChannels, factSheet, pressAssets, projectFacts } from "../data/press";
@@ -28,6 +28,7 @@ export default function Press() {
         mainEntity: { "@id": `${site}/#person` },
         dateModified: AUDIT_DATE,
       },
+      personLd(),
     ],
   });
 
