@@ -2,8 +2,8 @@
  * ProBoy Web Editor - Complete Standalone JavaScript
  * Version: 3.0.0
  * Single file, no dependencies, auto-initializing visual website editor.
- * Host at: https://proboy.vercel.app/web-editor.js
- * Inject: <script src="https://proboy.vercel.app/web-editor.js"></script>
+ * Host at: https://shahan.is-a.dev/web-editor.js
+ * Inject: <script src="https://shahan.is-a.dev/web-editor.js"></script>
  */
 (function() {
     'use strict';
