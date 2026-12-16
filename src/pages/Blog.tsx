@@ -11,11 +11,11 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(
 export const articleMinutes = (post: Article) => Math.max(1, Math.ceil((post.answer + post.audience + post.sections.map(s => s.heading + s.paragraphs.join(" ") + (s.code || "")).join(" ")).trim().split(/\s+/).length / 200));
 export const articleSeo = (post: Article) => ({
   title: `${post.title} | PROBOY`, description: post.summary, path: `/blog/${post.slug}`, ogType: "article" as const,
-  jsonLd: [breadcrumbLd([["Home", "/"], ["Blog", "/blog"], [post.title, `/blog/${post.slug}`]]), {
+  jsonLd: [breadcrumbLd([["Home", "/"], ["Blog", "/blog"], [post.title, `/blog/${post.slug}`]]), personLd(), {
     "@context": "https://schema.org", "@type": "BlogPosting", headline: post.title, description: post.summary,
     datePublished: post.publishedAt, dateModified: post.updatedAt, url: `${site}/blog/${post.slug}`,
-    author: { "@type": "Person", "@id": `${site}/#person`, name: info.name },
-    publisher: { "@type": "Person", "@id": `${site}/#person`, name: info.name },
+    author: { "@id": `${site}/#person` },
+    publisher: { "@id": `${site}/#person` },
   }],
 });
 
