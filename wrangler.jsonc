@@ -2,10 +2,10 @@
   // Cloudflare Workers + Static Assets configuration.
   // Deploy via Git ("Workers & Pages -> Create -> Import a repository") or CLI (`npx wrangler deploy`).
   //
-  // `npm run build` writes a single-page app to ./dist: one index.html (app inlined) plus the files from public/.
-  // Every page route (/about, /projects/..., /blog/...) is rendered by the app, so the asset server only has to
-  // answer unknown paths with index.html. No per-route HTML files and no _redirects rules are generated, so
-  // nothing can send a page back to itself (the old "redirected you too many times" loop on sub-pages).
+  // `npm run build` writes route-specific prerendered HTML (one document per public route, plus 404.html),
+  // fingerprinted assets and the files from public/ into ./dist. Extensionless routes are matched to their
+  // generated HTML; trailing slashes are dropped. Unknown paths get the real 404.html with HTTP 404.
+  // There is no SPA fallback. `_headers` / `_redirects` in dist/ apply to asset responses.
   "name": "proboy",
   "main": "./worker/index.mjs",
   "compatibility_date": "2026-04-01",
@@ -16,8 +16,8 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "html_handling": "none",
-    "not_found_handling": "single-page-application",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page",
     "run_worker_first": ["/api/*"]
   },
   "observability": {
