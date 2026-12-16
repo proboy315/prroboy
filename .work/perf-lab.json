@@ -1,0 +1,64 @@
+[
+  {
+    "name": "desktop-fast",
+    "viewport": "1440x900",
+    "throttling": "no throttling; cache disabled",
+    "httpStatus": 200,
+    "lcpMs": 332,
+    "cls": 0,
+    "longTasks": 1,
+    "longTaskMs": 70,
+    "fcpMs": 252,
+    "ttfbMs": 3,
+    "domContentLoadedMs": 156,
+    "loadEventMs": 165,
+    "resourceCount": 8,
+    "h1": 1,
+    "title": "Shahan Ali (PROBOY) | Full-Stack & Frontend Developer",
+    "bytes": {
+      "total": 420229,
+      "doc": 18196,
+      "js": 108778,
+      "css": 24235,
+      "img": 210084,
+      "font": 57636,
+      "other": 1300
+    },
+    "requestCount": 10,
+    "statuses": {
+      "200": 10
+    },
+    "wallClockToLoadMs": 168
+  },
+  {
+    "name": "mobile-slow4g-cpu4x",
+    "viewport": "390x844",
+    "throttling": "CDP: 150ms latency, 1.6 Mbps down / 750 Kbps up, 4x CPU slowdown; cache disabled",
+    "httpStatus": 200,
+    "lcpMs": 1240,
+    "cls": 0,
+    "longTasks": 2,
+    "longTaskMs": 279,
+    "fcpMs": 1164,
+    "ttfbMs": 151,
+    "domContentLoadedMs": 1975,
+    "loadEventMs": 2210,
+    "resourceCount": 8,
+    "h1": 1,
+    "title": "Shahan Ali (PROBOY) | Full-Stack & Frontend Developer",
+    "bytes": {
+      "total": 383270,
+      "doc": 18196,
+      "js": 108778,
+      "css": 24235,
+      "img": 173125,
+      "font": 57636,
+      "other": 1300
+    },
+    "requestCount": 10,
+    "statuses": {
+      "200": 10
+    },
+    "wallClockToLoadMs": 2213
+  }
+]
