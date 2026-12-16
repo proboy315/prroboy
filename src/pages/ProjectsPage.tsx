@@ -1,10 +1,29 @@
 import { useMemo, useState } from "react";
 import Icon from "../components/Icon";
+import { Img } from "../components/Layout";
 import { demos, info, site } from "../lib/data";
 import { usePublicProjects } from "../lib/studioStore";
 import { onLink } from "../lib/router";
-import { breadcrumbLd, personLd, useSeo } from "../lib/seo";
+import { breadcrumbLd, faqLd, personLd, useSeo } from "../lib/seo";
 import { Crumbs, EpisodeCard, Rail } from "../components/series/primitives";
+
+export const projectFaq = [
+  {
+    id: "what-has-shahan-ali-built",
+    q: "What has Shahan Ali built?",
+    a: "Shahan Ali (PROBOY) has built four documented projects: ProBoy-MD, an open-source Node.js WhatsApp bot; ProBoy Encrypt & Decrypt, a browser-based encryption tool; ProBoy JS Obfuscator, a client-side code transformer; and the legacy ProBoy-SiM_Database concept page. This portfolio is also a full-stack case study.",
+  },
+  {
+    id: "are-the-demos-client-projects",
+    q: "Are the interactive demos client projects?",
+    a: "No. The demos are sample interfaces with fictional data. Shahan Ali built them to show layout, state handling and interaction design. They are not client stores, shipped products or proof of commercial deployments.",
+  },
+  {
+    id: "how-can-i-verify-the-work",
+    q: "How can I verify Shahan Ali's project work?",
+    a: "Open each project page for its source link, working route and technical notes. ProBoy-MD links to its public GitHub repository, and the portfolio source is public. The press kit and mentions register list the facts approved for citation.",
+  },
+];
 
 export default function ProjectsPage() {
   const projects = usePublicProjects();
@@ -23,6 +42,7 @@ export default function ProjectsPage() {
     jsonLd: [
       breadcrumbLd(trail),
       personLd(),
+      faqLd(projectFaq, "/projects"),
       {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
@@ -108,13 +128,13 @@ export default function ProjectsPage() {
             <a href={`/projects/${p.slug}`} onClick={onLink} className="block p-3 pb-0 sm:p-4 sm:pb-0">
               <div className="screenshot-card">
                 <div className="screenshot-chrome" aria-hidden="true"><i /><i /><i /><span>/projects/{p.slug}</span></div>
-                <img
+                <Img
                   src={p.image}
                   alt={`${p.title} interface screenshot`}
-                  loading="lazy"
-                  decoding="async"
                   width={1000}
                   height={563}
+                  sizes="(max-width: 767px) 92vw, (max-width: 1279px) 46vw, 600px"
+                  loading="lazy"
                   className="transition-transform duration-700 group-hover:scale-[1.02]"
                 />
               </div>
@@ -216,6 +236,22 @@ export default function ProjectsPage() {
               />
             ))}
           </Rail>
+        </div>
+
+      </section>
+
+      <section id="project-faq" className="mt-20 scroll-mt-28" aria-labelledby="project-faq-heading">
+        <p className="sr-kicker">Direct answers</p>
+        <h2 id="project-faq-heading" className="mt-3 font-display text-[clamp(2.4rem,5vw,4rem)] leading-[0.9] text-bone">
+          Project questions
+        </h2>
+        <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          {projectFaq.map((item) => (
+            <section key={item.id} className="sr-card p-6" aria-labelledby={item.id}>
+              <h3 id={item.id} className="font-display text-2xl leading-[0.95] tracking-wide text-bone">{item.q}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-bone/75">{item.a}</p>
+            </section>
+          ))}
         </div>
       </section>
     </article>
