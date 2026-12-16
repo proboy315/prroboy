@@ -79,7 +79,7 @@ const block = [
   `<link rel="canonical" href="${site}/" />`,
   portraitUrl ? `<link rel="preload" as="image" href="${escapeAttribute(info.profileImage)}" fetchpriority="high" />` : "",
   '<meta property="og:type" content="profile" />',
-  `<meta property="og:site_name" content="${escapeAttribute(info.name + " / " + info.brand)}" />`,
+  `<meta property="og:site_name" content="${escapeAttribute(info.name + " (" + info.brand + ")")}" />`,
   `<meta property="og:title" content="${escapeAttribute(info.seo.title)}" />`,
   `<meta property="og:description" content="${escapeAttribute(info.seo.description)}" />`,
   `<meta property="og:url" content="${site}/" />`,
