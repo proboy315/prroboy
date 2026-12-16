@@ -3,7 +3,7 @@
  * ==========================================================
  * PROBOY DEV PROTECTION v2.0
  * Author: Shahan Ali
- * Website: proboy.vercel.app
+ * Website: shahan.is-a.dev
  * ==========================================================
  */
 
