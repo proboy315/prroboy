@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { articles, type Article } from "../data/editorial";
 import { info, site } from "../lib/data";
 import { onLink } from "../lib/router";
-import { breadcrumbLd, useSeo } from "../lib/seo";
+import { breadcrumbLd, personLd, useSeo } from "../lib/seo";
 import { track } from "../lib/measure";
 import { CodeCopy, Crumbs, LinkList } from "../components/Reading";
 import "./reading.css";
@@ -25,7 +25,7 @@ export function BlogIndexPage() {
   const categories = ["All", ...new Set(articles.map(a => a.category))];
   const results = useMemo(() => articles.filter(a => (category === "All" || a.category === category) &&
     `${a.title} ${a.summary} ${a.tags.join(" ")} ${a.sections.map(s => s.paragraphs.join(" ")).join(" ")}`.toLowerCase().includes(q.trim().toLowerCase())), [q, category]);
-  useSeo({ title: "Engineering Notes | Shahan Ali (PROBOY)", description: "Source-checked guides on ProBoy-MD, React SEO, accessibility and honest developer project practice.", path: "/blog", jsonLd: [breadcrumbLd([["Home", "/"], ["Blog", "/blog"]]), { "@context": "https://schema.org", "@type": "Blog", name: "PROBOY Engineering Notes", url: `${site}/blog`, author: { "@id": `${site}/#person` } }] });
+  useSeo({ title: "Engineering Notes | Shahan Ali (PROBOY)", description: "Source-checked guides on ProBoy-MD, React SEO, accessibility and honest developer project practice.", path: "/blog", jsonLd: [breadcrumbLd([["Home", "/"], ["Blog", "/blog"]]), personLd(), { "@context": "https://schema.org", "@type": "Blog", name: "PROBOY Engineering Notes", url: `${site}/blog`, author: { "@id": `${site}/#person` } }] });
   return <div className="reading-shell">
     <Crumbs items={[["Home", "/"], ["Blog", "/blog"]]} />
     <header className="reading-hero"><p className="reading-kicker">The PROBOY journal</p><h1>Engineering notes, with receipts.</h1><p>Practical guides grounded in code, primary documentation and real limitations. Written by <a href="/about" onClick={onLink}>Shahan Ali</a>.</p></header>
