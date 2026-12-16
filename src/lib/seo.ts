@@ -38,9 +38,17 @@ export function applyPreviewRobots() {
   if (window.location.origin !== site) meta("name", "robots", "noindex, nofollow");
 }
 
+// The prerendered document already carries the correct title, description, canonical and JSON-LD.
+// Keep that head for the first paint (no duplicate work, no schema drift), then resume head updates
+// for later client-side navigations and Studio content changes.
+let initialHeadSealed = false;
+
 export function useSeo(o: SeoConfig) {
   useEffect(() => {
-    if (document.getElementById("root")?.dataset.prerendered === "true") return;
+    if (!initialHeadSealed) {
+      initialHeadSealed = true;
+      if (document.getElementById("root")?.dataset.prerendered === "true") return;
+    }
     document.title = o.title;
     const cleanPath = o.path === "/" ? "/" : o.path.replace(/\/$/, "");
     const url = site ? site + cleanPath : "";
@@ -226,6 +234,8 @@ export const projectLd = (project: Project) => ({
   ...(project.repo || project.slug === "proboy-sim-database" ? {} : { applicationCategory: project.category }),
   description: project.summary,
   url: `${site}/projects/${project.slug}`,
+  mainEntityOfPage: `${site}/projects/${project.slug}`,
+  isPartOf: { "@id": `${site}/#website` },
   author: { "@id": `${site}/#person`, "@type": "Person", name: info.name },
   ...(project.repo ? { codeRepository: project.repo } : {}),
 });
