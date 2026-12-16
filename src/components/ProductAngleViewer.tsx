@@ -138,7 +138,10 @@ export function ProductAngleViewer({
           <img
             src={activeFrame.src}
             alt={activeFrame.caption}
+            width={960}
+            height={640}
             loading="lazy"
+            decoding="async"
             draggable={false}
             style={{ transform: activeFrame.transform || undefined }}
             onError={() => setFailedSrcs((prev) => ({ ...prev, [activeFrame.src]: true }))}
