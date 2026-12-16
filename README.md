@@ -75,7 +75,7 @@ React, TypeScript, Vite and Tailwind portfolio. Public pages are prerendered; th
 ## Commands
 - `npm ci`, `npm run dev`, and `npm run build` (production-style `dist/`).
 - `npm run preview -- --port 4180` serves the built files over HTTP with clean URLs and a real 404. Vite's development server is not a release check.
-- `npm run build -- --preview` adds `noindex, nofollow` to generated documents and omits the sitemap. Vercel and Netlify also use this behavior for nonproduction builds. The canonical origin remains `https://proboy.vercel.app`.
+- `npm run build -- --preview` adds `noindex, nofollow` to generated documents and omits the sitemap. Vercel and Netlify also use this behavior for nonproduction builds. The canonical origin is `https://shahan.is-a.dev`; the legacy host `https://proboy.vercel.app` (same Vercel project) responds with a host-scoped 301 redirect that preserves every path and query string (see `vercel.json`).
 
 ## Content (src/data/)
 | File | Purpose |
