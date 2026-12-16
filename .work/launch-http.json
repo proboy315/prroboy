@@ -1,0 +1,973 @@
+{
+  "base": "http://127.0.0.1:4191",
+  "rows": [
+    {
+      "path": "/",
+      "status": 200,
+      "correct": true,
+      "h1": "SHAHAN ALI",
+      "title": "Shahan Ali (PROBOY) | Full-Stack &amp; Frontend Developer"
+    },
+    {
+      "path": "/404",
+      "status": 404,
+      "correct": true,
+      "h1": "Page Not Found",
+      "title": "404 — Page Not Found | PROBOY"
+    },
+    {
+      "path": "/about",
+      "status": 200,
+      "correct": true,
+      "h1": "ABOUT SHAHAN ALI",
+      "title": "About Shahan Ali | Developer in Burewala"
+    },
+    {
+      "path": "/admin",
+      "status": 200,
+      "correct": true,
+      "h1": "Create your studio login.",
+      "title": "Admin Control Panel | PROBOY"
+    },
+    {
+      "path": "/blog",
+      "status": 200,
+      "correct": true,
+      "h1": "Engineering notes, with receipts.",
+      "title": "Engineering Notes | Shahan Ali (PROBOY)"
+    },
+    {
+      "path": "/blog/accessible-interactive-interfaces",
+      "status": 200,
+      "correct": true,
+      "h1": "Accessible Interactive Interfaces: Focus, Forms and Motion",
+      "title": "Accessible Interactive Interfaces: Focus, Forms and Motion | PROBOY"
+    },
+    {
+      "path": "/blog/baileys-session-safety",
+      "status": 200,
+      "correct": true,
+      "h1": "Baileys Sessions: Authentication State and Safe Handling",
+      "title": "Baileys Sessions: Authentication State and Safe Handling | PROBOY"
+    },
+    {
+      "path": "/blog/documenting-open-source-command-library",
+      "status": 200,
+      "correct": true,
+      "h1": "How to Document a Large Open-Source Bot Command Library",
+      "title": "How to Document a Large Open-Source Bot Command Library | PROBOY"
+    },
+    {
+      "path": "/blog/geo-llmo-ai-visibility-baseline",
+      "status": 200,
+      "correct": true,
+      "h1": "GEO &amp; LLMO Baseline: AI Visibility &amp; Disambiguation",
+      "title": "GEO &amp; LLMO Baseline: AI Visibility &amp; Disambiguation | PROBOY"
+    },
+    {
+      "path": "/blog/presenting-developer-projects",
+      "status": 200,
+      "correct": true,
+      "h1": "How to Present Developer Projects Without Inventing Results",
+      "title": "How to Present Developer Projects Without Inventing Results | PROBOY"
+    },
+    {
+      "path": "/blog/proboy-md-source-audit",
+      "status": 200,
+      "correct": true,
+      "h1": "ProBoy-MD: A Source-First Guide to the Bot and Its Limits",
+      "title": "ProBoy-MD: A Source-First Guide to the Bot and Its Limits | PROBOY"
+    },
+    {
+      "path": "/blog/proboy-technical-seo-performance-audit",
+      "status": 200,
+      "correct": true,
+      "h1": "ProBoy Technical SEO, AEO &amp; Performance Case Study",
+      "title": "ProBoy Technical SEO, AEO &amp; Performance Case Study | PROBOY"
+    },
+    {
+      "path": "/blog/react-seo-rendered-content",
+      "status": 200,
+      "correct": true,
+      "h1": "React SEO: Rendering, Metadata and Crawlable Content",
+      "title": "React SEO: Rendering, Metadata and Crawlable Content | PROBOY"
+    },
+    {
+      "path": "/blog/structured-data-developer-portfolio",
+      "status": 200,
+      "correct": true,
+      "h1": "Portfolio Structured Data Without Fake Authority",
+      "title": "Portfolio Structured Data Without Fake Authority | PROBOY"
+    },
+    {
+      "path": "/blog/whatsapp-bot-command-handler",
+      "status": 200,
+      "correct": true,
+      "h1": "Designing a WhatsApp Bot Command Handler",
+      "title": "Designing a WhatsApp Bot Command Handler | PROBOY"
+    },
+    {
+      "path": "/contact",
+      "status": 200,
+      "correct": true,
+      "h1": "START A CONVERSATION",
+      "title": "Contact Shahan Ali | Web, Bots &amp; Shopify"
+    },
+    {
+      "path": "/demos",
+      "status": 200,
+      "correct": true,
+      "h1": "24 working product &amp; interface demos",
+      "title": "Interactive Demos (24) | Shahan Ali (PROBOY)"
+    },
+    {
+      "path": "/demos/apex-motors",
+      "status": 200,
+      "correct": true,
+      "h1": "Apex Motors",
+      "title": "Apex Motors Demo | Shahan Ali (PROBOY)"
+    },
+    {
+      "path": "/demos/atelier-noir",
+      "status": 200,
+      "correct": true,
+      "h1": "Atelier Noir",
+      "title": "Atelier Noir Demo | Shahan Ali (PROBOY)"
+    },
+    {
+      "path": "/demos/clientflow-crm",
+      "status": 200,
+      "correct": true,
+      "h1": "ClientFlow CRM",
+      "title": "ClientFlow CRM Demo | Shahan Ali (PROBOY)"
+    },
+    {
+      "path": "/demos/control-room",
+      "status": 200,
+      "correct": true,
+      "h1": "Demo Control Room",
+      "title": "Demo Control Room | Shahan Ali (PROBOY)"
+    },
+    {
+      "path": "/demos/ember-kitchen",
+      "status": 200,
+      "correct": true,
+      "h1": "Ember Kitchen",
+      "title": "Ember Kitchen Demo | Shahan Ali (PROBOY)"
+    },
+    {
+      "path": "/demos/forge-docs",
+      "status": 200,
+      "correct": true,
+      "h1": "Forge Docs",
+      "title": "Forge Docs Demo | Shahan Ali (PROBOY)"
+    },
+    {
+      "path": "/demos/freshcart-market",
+      "status": 200,
+      "correct": true,
+      "h1": "FreshCart",
+      "title": "FreshCart Demo | Shahan Ali (PROBOY)"
+    },
+    {
+      "path": "/demos/haven-properties",
+      "status": 200,
+      "correct": true,
+      "h1": "Haven",
+      "title": "Haven Demo | Shahan Ali (PROBOY)"
+    },
+    {
+      "path": "/demos/ironpulse-club",
+      "status": 200,
+      "correct": true,
+      "h1": "IronPulse",
+      "title": "IronPulse Demo | Shahan Ali (PROBOY)"
+    },
+    {
+      "path": "/demos/kanso-living",
+      "status": 200,
+      "correct": true,
+      "h1": "Kanso Living",
+      "title": "Kanso Living Demo | Shahan Ali (PROBOY)"
+    },
+    {
+      "path": "/demos/ledgernote-finance",
+      "status": 200,
+      "correct": true,
+      "h1": "LedgerNote",
+      "title": "LedgerNote Demo | Shahan Ali (PROBOY)"
+    },
+    {
+      "path": "/demos/lumina-botanicals",
+      "status": 200,
+      "correct": true,
+      "h1": "Lumina Botanicals",
+      "title": "Lumina Botanicals Demo | Shahan Ali (PROBOY)"
+    },
+    {
+      "path": "/demos/luxecart-store",
+      "status": 200,
+      "correct": true,
+      "h1": "LuxeCart",
+      "title": "LuxeCart Demo | Shahan Ali (PROBOY)"
+    },
+    {
+      "path": "/demos/medicare-connect",
+      "status": 200,
+      "correct": true,
+      "h1": "CarePoint Clinic",
+      "title": "CarePoint Clinic Demo | Shahan Ali (PROBOY)"
+    },
+    {
+      "path": "/demos/memberstack-hub",
+      "status": 200,
+      "correct": true,
+      "h1": "MemberVault",
+      "title": "MemberVault Demo | Shahan Ali (PROBOY)"
+    },
+    {
+      "path": "/demos/meridian-press",
+      "status": 200,
+      "correct": true,
+      "h1": "Meridian Press",
+      "title": "Meridian Press Demo | Shahan Ali (PROBOY)"
+    },
+    {
+      "path": "/demos/northline-agency",
+      "status": 200,
+      "correct": true,
+      "h1": "Northline",
+      "title": "Northline Demo | Shahan Ali (PROBOY)"
+    },
+    {
+      "path": "/demos/pulse-dashboard",
+      "status": 200,
+      "correct": true,
+      "h1": "Pulse",
+      "title": "Pulse Demo | Shahan Ali (PROBOY)"
+    },
+    {
+      "path": "/demos/skillforge-lms",
+      "status": 200,
+      "correct": true,
+      "h1": "SkillForge",
+      "title": "SkillForge Demo | Shahan Ali (PROBOY)"
+    },
+    {
+      "path": "/demos/solis-stays",
+      "status": 200,
+      "correct": true,
+      "h1": "Solis Stays",
+      "title": "Solis Stays Demo | Shahan Ali (PROBOY)"
+    },
+    {
+      "path": "/demos/sprintboard-kanban",
+      "status": 200,
+      "correct": true,
+      "h1": "SprintBoard",
+      "title": "SprintBoard Demo | Shahan Ali (PROBOY)"
+    },
+    {
+      "path": "/demos/stagepass-live",
+      "status": 200,
+      "correct": true,
+      "h1": "StagePass",
+      "title": "StagePass Demo | Shahan Ali (PROBOY)"
+    },
+    {
+      "path": "/demos/synth-ai-studio",
+      "status": 200,
+      "correct": true,
+      "h1": "Synth Studio",
+      "title": "Synth Studio Demo | Shahan Ali (PROBOY)"
+    },
+    {
+      "path": "/demos/talentgrid-jobs",
+      "status": 200,
+      "correct": true,
+      "h1": "TalentGrid",
+      "title": "TalentGrid Demo | Shahan Ali (PROBOY)"
+    },
+    {
+      "path": "/demos/voltix-gear",
+      "status": 200,
+      "correct": true,
+      "h1": "Voltix Gear",
+      "title": "Voltix Gear Demo | Shahan Ali (PROBOY)"
+    },
+    {
+      "path": "/mentions",
+      "status": 200,
+      "correct": true,
+      "h1": "Mentions &amp; publications.",
+      "title": "Mentions &amp; Publications | Shahan Ali (PROBOY)"
+    },
+    {
+      "path": "/press",
+      "status": 200,
+      "correct": true,
+      "h1": "Press kit and brand facts.",
+      "title": "Press Kit &amp; Brand Facts | Shahan Ali (PROBOY)"
+    },
+    {
+      "path": "/privacy",
+      "status": 200,
+      "correct": true,
+      "h1": "Privacy &amp; analytics.",
+      "title": "Privacy &amp; Analytics | ProBoy — Shahan Ali"
+    },
+    {
+      "path": "/proboy-md",
+      "status": 200,
+      "correct": true,
+      "h1": "ProBoy-MD",
+      "title": "ProBoy-MD Commands &amp; Pairing | Shahan Ali"
+    },
+    {
+      "path": "/proboy-md/docs",
+      "status": 200,
+      "correct": true,
+      "h1": "Documentation home",
+      "title": "Documentation home | ProBoy-MD Docs"
+    },
+    {
+      "path": "/proboy-md/docs/admin-commands",
+      "status": 200,
+      "correct": true,
+      "h1": "Admin category status",
+      "title": "Admin category status | ProBoy-MD Docs"
+    },
+    {
+      "path": "/proboy-md/docs/ai-commands",
+      "status": 200,
+      "correct": true,
+      "h1": "AI commands",
+      "title": "AI commands | ProBoy-MD Docs"
+    },
+    {
+      "path": "/proboy-md/docs/aliases",
+      "status": 200,
+      "correct": true,
+      "h1": "Aliases and command search",
+      "title": "Aliases and command search | ProBoy-MD Docs"
+    },
+    {
+      "path": "/proboy-md/docs/command-categories",
+      "status": 200,
+      "correct": true,
+      "h1": "Categories and count audit",
+      "title": "Categories and count audit | ProBoy-MD Docs"
+    },
+    {
+      "path": "/proboy-md/docs/command-syntax",
+      "status": 200,
+      "correct": true,
+      "h1": "Command syntax and parsing",
+      "title": "Command syntax and parsing | ProBoy-MD Docs"
+    },
+    {
+      "path": "/proboy-md/docs/configuration",
+      "status": 200,
+      "correct": true,
+      "h1": "Configuration and environment",
+      "title": "Configuration and environment | ProBoy-MD Docs"
+    },
+    {
+      "path": "/proboy-md/docs/deployment",
+      "status": 200,
+      "correct": true,
+      "h1": "Hosting guidance",
+      "title": "Hosting guidance | ProBoy-MD Docs"
+    },
+    {
+      "path": "/proboy-md/docs/dev-commands",
+      "status": 200,
+      "correct": true,
+      "h1": "Developer and owner commands",
+      "title": "Developer and owner commands | ProBoy-MD Docs"
+    },
+    {
+      "path": "/proboy-md/docs/diagnostics",
+      "status": 200,
+      "correct": true,
+      "h1": "Logs, health and diagnostics",
+      "title": "Logs, health and diagnostics | ProBoy-MD Docs"
+    },
+    {
+      "path": "/proboy-md/docs/faq-support",
+      "status": 200,
+      "correct": true,
+      "h1": "FAQ, contribution and support",
+      "title": "FAQ, contribution and support | ProBoy-MD Docs"
+    },
+    {
+      "path": "/proboy-md/docs/features",
+      "status": 200,
+      "correct": true,
+      "h1": "Capabilities and limitations",
+      "title": "Capabilities and limitations | ProBoy-MD Docs"
+    },
+    {
+      "path": "/proboy-md/docs/fun-commands",
+      "status": 200,
+      "correct": true,
+      "h1": "Fun commands",
+      "title": "Fun commands | ProBoy-MD Docs"
+    },
+    {
+      "path": "/proboy-md/docs/general-commands",
+      "status": 200,
+      "correct": true,
+      "h1": "General commands",
+      "title": "General commands | ProBoy-MD Docs"
+    },
+    {
+      "path": "/proboy-md/docs/group-commands",
+      "status": 200,
+      "correct": true,
+      "h1": "Group commands",
+      "title": "Group commands | ProBoy-MD Docs"
+    },
+    {
+      "path": "/proboy-md/docs/installation",
+      "status": 200,
+      "correct": true,
+      "h1": "Installation and setup caveat",
+      "title": "Installation and setup caveat | ProBoy-MD Docs"
+    },
+    {
+      "path": "/proboy-md/docs/media-commands",
+      "status": 200,
+      "correct": true,
+      "h1": "Media commands",
+      "title": "Media commands | ProBoy-MD Docs"
+    },
+    {
+      "path": "/proboy-md/docs/multi-session",
+      "status": 200,
+      "correct": true,
+      "h1": "Multiple sessions",
+      "title": "Multiple sessions | ProBoy-MD Docs"
+    },
+    {
+      "path": "/proboy-md/docs/overview",
+      "status": 200,
+      "correct": true,
+      "h1": "Project overview and use cases",
+      "title": "Project overview and use cases | ProBoy-MD Docs"
+    },
+    {
+      "path": "/proboy-md/docs/pairing",
+      "status": 200,
+      "correct": true,
+      "h1": "Pairing and first connection",
+      "title": "Pairing and first connection | ProBoy-MD Docs"
+    },
+    {
+      "path": "/proboy-md/docs/permissions",
+      "status": 200,
+      "correct": true,
+      "h1": "Permissions and access control",
+      "title": "Permissions and access control | ProBoy-MD Docs"
+    },
+    {
+      "path": "/proboy-md/docs/plugins",
+      "status": 200,
+      "correct": true,
+      "h1": "Plugin installation and removal",
+      "title": "Plugin installation and removal | ProBoy-MD Docs"
+    },
+    {
+      "path": "/proboy-md/docs/process",
+      "status": 200,
+      "correct": true,
+      "h1": "Start, stop and restart",
+      "title": "Start, stop and restart | ProBoy-MD Docs"
+    },
+    {
+      "path": "/proboy-md/docs/requirements",
+      "status": 200,
+      "correct": true,
+      "h1": "System requirements",
+      "title": "System requirements | ProBoy-MD Docs"
+    },
+    {
+      "path": "/proboy-md/docs/security",
+      "status": 200,
+      "correct": true,
+      "h1": "Security and privacy",
+      "title": "Security and privacy | ProBoy-MD Docs"
+    },
+    {
+      "path": "/proboy-md/docs/session-storage",
+      "status": 200,
+      "correct": true,
+      "h1": "Session storage and recovery",
+      "title": "Session storage and recovery | ProBoy-MD Docs"
+    },
+    {
+      "path": "/proboy-md/docs/textmaker-commands",
+      "status": 200,
+      "correct": true,
+      "h1": "Text-maker commands",
+      "title": "Text-maker commands | ProBoy-MD Docs"
+    },
+    {
+      "path": "/proboy-md/docs/troubleshooting",
+      "status": 200,
+      "correct": true,
+      "h1": "Troubleshooting connection and commands",
+      "title": "Troubleshooting connection and commands | ProBoy-MD Docs"
+    },
+    {
+      "path": "/proboy-md/docs/updating",
+      "status": 200,
+      "correct": true,
+      "h1": "Updating and compatibility",
+      "title": "Updating and compatibility | ProBoy-MD Docs"
+    },
+    {
+      "path": "/proboy-md/docs/utility-commands",
+      "status": 200,
+      "correct": true,
+      "h1": "Utility commands",
+      "title": "Utility commands | ProBoy-MD Docs"
+    },
+    {
+      "path": "/projects",
+      "status": 200,
+      "correct": true,
+      "h1": "REAL PROJECTS BY SHAHAN ALI",
+      "title": "Projects | Shahan Ali (PROBOY)"
+    },
+    {
+      "path": "/projects/proboy-camlink",
+      "status": 200,
+      "correct": true,
+      "h1": "ProBoy CamLink",
+      "title": "ProBoy CamLink (Archived) | Shahan Ali"
+    },
+    {
+      "path": "/projects/proboy-encrypt-decrypt",
+      "status": 200,
+      "correct": true,
+      "h1": "ProBoy Encrypt &amp; Decrypt",
+      "title": "ProBoy Encrypt &amp; Decrypt | Shahan Ali (PROBOY)"
+    },
+    {
+      "path": "/projects/proboy-js-obfuscator",
+      "status": 200,
+      "correct": true,
+      "h1": "ProBoy JS Obfuscator",
+      "title": "ProBoy JS Obfuscator | Shahan Ali (PROBOY)"
+    },
+    {
+      "path": "/projects/proboy-md",
+      "status": 200,
+      "correct": true,
+      "h1": "ProBoy-MD",
+      "title": "ProBoy-MD | Shahan Ali (PROBOY)"
+    },
+    {
+      "path": "/projects/proboy-sim-database",
+      "status": 200,
+      "correct": true,
+      "h1": "ProBoy-SiM_Database",
+      "title": "ProBoy-SiM_Database | Shahan Ali (PROBOY)"
+    },
+    {
+      "path": "/services",
+      "status": 200,
+      "correct": true,
+      "h1": "FULL-STACK, FRONTEND, SHOPIFY, BOTS &amp; AI",
+      "title": "Development Services | Shahan Ali (PROBOY)"
+    },
+    {
+      "path": "/services/ai-integrations-automation",
+      "status": 200,
+      "correct": true,
+      "h1": "Gemini AI &amp; API Automation",
+      "title": "Gemini AI &amp; API Automation | Shahan Ali (PROBOY)"
+    },
+    {
+      "path": "/services/frontend-development",
+      "status": 200,
+      "correct": true,
+      "h1": "Frontend &amp; UI Engineering",
+      "title": "Frontend &amp; UI Engineering | Shahan Ali (PROBOY)"
+    },
+    {
+      "path": "/services/full-stack-web-development",
+      "status": 200,
+      "correct": true,
+      "h1": "React &amp; Node.js Full-Stack Development",
+      "title": "React &amp; Node.js Full-Stack Development | Shahan Ali (PROBOY)"
+    },
+    {
+      "path": "/services/shopify-development",
+      "status": 200,
+      "correct": true,
+      "h1": "Shopify Liquid &amp; E-commerce Development",
+      "title": "Shopify Liquid &amp; E-commerce Development | Shahan Ali (PROBOY)"
+    },
+    {
+      "path": "/services/whatsapp-bot-development",
+      "status": 200,
+      "correct": true,
+      "h1": "WhatsApp Bot Development",
+      "title": "WhatsApp Bot Development | Shahan Ali (PROBOY)"
+    }
+  ],
+  "standalone": [
+    {
+      "path": "/camera",
+      "status": 200
+    },
+    {
+      "path": "/chats",
+      "status": 200
+    },
+    {
+      "path": "/google5c7f0af3d1429ffe",
+      "status": 200
+    },
+    {
+      "path": "/obfuscater",
+      "status": 200
+    },
+    {
+      "path": "/prompt",
+      "status": 200
+    },
+    {
+      "path": "/encrypt&decrypt",
+      "status": 200
+    },
+    {
+      "path": "/seo",
+      "status": 200
+    },
+    {
+      "path": "/sim",
+      "status": 200
+    },
+    {
+      "path": "/test",
+      "status": 200
+    },
+    {
+      "path": "/structure",
+      "status": 200
+    },
+    {
+      "path": "/theme",
+      "status": 200
+    },
+    {
+      "path": "/Panel",
+      "status": 200
+    },
+    {
+      "path": "/ProBoy-MD",
+      "status": 200
+    },
+    {
+      "path": "/dashboard",
+      "status": 200
+    },
+    {
+      "path": "/obfuscator",
+      "status": 200
+    },
+    {
+      "path": "/wedingcard",
+      "status": 200
+    },
+    {
+      "path": "/scripts/test",
+      "status": 200
+    },
+    {
+      "path": "/showcase",
+      "status": 200
+    },
+    {
+      "path": "/pair",
+      "status": 200
+    },
+    {
+      "path": "/ui",
+      "status": 200
+    },
+    {
+      "path": "/toolkit",
+      "status": 200
+    },
+    {
+      "path": "/toolkit/o9ri9gin9al",
+      "status": 200
+    },
+    {
+      "path": "/ui/proboy-ui-kit-3d",
+      "status": 200
+    },
+    {
+      "path": "/ui/proboy-ui-kit-aurora",
+      "status": 200
+    },
+    {
+      "path": "/ui/proboy-ui-kit-bento-dark",
+      "status": 200
+    },
+    {
+      "path": "/ui/proboy-ui-kit-brutalist",
+      "status": 200
+    },
+    {
+      "path": "/ui/proboy-ui-kit-clay",
+      "status": 200
+    },
+    {
+      "path": "/ui/proboy-ui-kit-crt",
+      "status": 200
+    },
+    {
+      "path": "/ui/proboy-ui-kit-cyber",
+      "status": 200
+    },
+    {
+      "path": "/ui/proboy-ui-kit-editorial",
+      "status": 200
+    },
+    {
+      "path": "/ui/proboy-ui-kit-fluent-mica",
+      "status": 200
+    },
+    {
+      "path": "/ui/proboy-ui-kit-gel-pop",
+      "status": 200
+    },
+    {
+      "path": "/ui/proboy-ui-kit-holographic",
+      "status": 200
+    },
+    {
+      "path": "/ui/proboy-ui-kit-hud",
+      "status": 200
+    },
+    {
+      "path": "/ui/proboy-ui-kit-liquid-dark",
+      "status": 200
+    },
+    {
+      "path": "/ui/proboy-ui-kit-liquid",
+      "status": 200
+    },
+    {
+      "path": "/ui/proboy-ui-kit-luxury-gold",
+      "status": 200
+    },
+    {
+      "path": "/ui/proboy-ui-kit-material-you",
+      "status": 200
+    },
+    {
+      "path": "/ui/proboy-ui-kit-obsidian",
+      "status": 200
+    },
+    {
+      "path": "/ui/proboy-ui-kit-paper",
+      "status": 200
+    },
+    {
+      "path": "/ui/proboy-ui-kit-retro-os",
+      "status": 200
+    },
+    {
+      "path": "/ui/proboy-ui-kit-sakura",
+      "status": 200
+    },
+    {
+      "path": "/ui/proboy-ui-kit-studio-rack",
+      "status": 200
+    },
+    {
+      "path": "/ui/proboy-ui-kit-sunset",
+      "status": 200
+    },
+    {
+      "path": "/ui/proboy-ui-kit-synthwave",
+      "status": 200
+    },
+    {
+      "path": "/ui/proboy-ui-kit",
+      "status": 200
+    },
+    {
+      "path": "/showcase/artivio",
+      "status": 200
+    },
+    {
+      "path": "/vault",
+      "status": 200
+    },
+    {
+      "path": "/showcase/autovault",
+      "status": 200
+    },
+    {
+      "path": "/showcase/biterush",
+      "status": 200
+    },
+    {
+      "path": "/showcase/cloudpanel",
+      "status": 200
+    },
+    {
+      "path": "/showcase/cloudscale",
+      "status": 200
+    },
+    {
+      "path": "/showcase/devmarket",
+      "status": 200
+    },
+    {
+      "path": "/showcase/devpulse",
+      "status": 200
+    },
+    {
+      "path": "/showcase/finova",
+      "status": 200
+    },
+    {
+      "path": "/showcase/fitforge",
+      "status": 200
+    },
+    {
+      "path": "/showcase/hireflow",
+      "status": 200
+    },
+    {
+      "path": "/showcase/learnova",
+      "status": 200
+    },
+    {
+      "path": "/showcase/marketlens",
+      "status": 200
+    },
+    {
+      "path": "/showcase/medibook",
+      "status": 200
+    },
+    {
+      "path": "/showcase/nestora",
+      "status": 200
+    },
+    {
+      "path": "/showcase/luxecart",
+      "status": 200
+    },
+    {
+      "path": "/showcase/neuraldesk",
+      "status": 200
+    },
+    {
+      "path": "/showcase/prohub",
+      "status": 200
+    },
+    {
+      "path": "/showcase/securepass",
+      "status": 200
+    },
+    {
+      "path": "/showcase/shiptrack",
+      "status": 200
+    },
+    {
+      "path": "/showcase/shopadmin",
+      "status": 200
+    },
+    {
+      "path": "/showcase/soundpulse",
+      "status": 200
+    },
+    {
+      "path": "/showcase/stayora",
+      "status": 200
+    },
+    {
+      "path": "/showcase/tripora",
+      "status": 200
+    },
+    {
+      "path": "/showcase/vortex",
+      "status": 200
+    }
+  ],
+  "assets": [
+    "/assets/About-CE5YKNlQ.js",
+    "/assets/Admin-1wdfCyWa.js",
+    "/assets/Admin-BCerYmbE.css",
+    "/assets/Blog-Dgv0wz6e.js",
+    "/assets/BotDocs-CxXdR-X5.js",
+    "/assets/Contact-B6TojFM-.js",
+    "/assets/Demos-B9rqRhG1.js",
+    "/assets/DemosCommerce-fHG_4hAr.js",
+    "/assets/DemosWorkspaces-DI-29FQ9.js",
+    "/assets/Detail-2gly9YHK.js",
+    "/assets/Detail-B8yLy6Zb.css",
+    "/assets/Mentions-D7jt7itf.js",
+    "/assets/Press-BKHopOCL.js",
+    "/assets/Privacy-BnEdFEjg.js",
+    "/assets/ProBoyMd-CfPWwdVY.css",
+    "/assets/ProjectsPage-D-kd99cq.js",
+    "/assets/Services-DPYBd-LQ.js",
+    "/assets/botDocs-DDg5gYkL.js",
+    "/assets/botSource-CNDK-s0D.js",
+    "/assets/demos-i5HMEDqQ.css",
+    "/assets/editorial-BdlqjuIm.js",
+    "/assets/index-LTFgEksb.css",
+    "/assets/index-itrCh1x3.js",
+    "/assets/measure-D0RtsS4k.js",
+    "/assets/reading-DV4rPf9h.js",
+    "/assets/reading-YWXzGn6g.css",
+    "/favicon.ico",
+    "/images/og-shahan-ali.jpg",
+    "/images/proboy-encrypt-decrypt-1000.avif",
+    "/images/proboy-encrypt-decrypt-1000.jpg",
+    "/images/proboy-encrypt-decrypt-1000.webp",
+    "/images/proboy-encrypt-decrypt-640.avif",
+    "/images/proboy-encrypt-decrypt-640.jpg",
+    "/images/proboy-encrypt-decrypt-640.webp",
+    "/images/proboy-js-obfuscator-1000.avif",
+    "/images/proboy-js-obfuscator-1000.jpg",
+    "/images/proboy-js-obfuscator-1000.webp",
+    "/images/proboy-js-obfuscator-640.avif",
+    "/images/proboy-js-obfuscator-640.jpg",
+    "/images/proboy-js-obfuscator-640.webp",
+    "/images/proboy-md-cover-1000.avif",
+    "/images/proboy-md-cover-1000.jpg",
+    "/images/proboy-md-cover-1000.webp",
+    "/images/proboy-md-cover-640.avif",
+    "/images/proboy-md-cover-640.jpg",
+    "/images/proboy-md-cover-640.webp",
+    "/images/proboy-sim-database-1000.avif",
+    "/images/proboy-sim-database-1000.jpg",
+    "/images/proboy-sim-database-1000.webp",
+    "/images/proboy-sim-database-640.avif",
+    "/images/proboy-sim-database-640.jpg",
+    "/images/proboy-sim-database-640.webp",
+    "/images/pulse-desktop.webp",
+    "/images/quizoff-certificate-1000.jpg",
+    "/images/shahan-ali-portrait-1200.avif",
+    "/images/shahan-ali-portrait-1200.webp",
+    "/images/shahan-ali-portrait-480.avif",
+    "/images/shahan-ali-portrait-480.jpg",
+    "/images/shahan-ali-portrait-480.webp",
+    "/images/shahan-ali-portrait-800.avif",
+    "/images/shahan-ali-portrait-800.jpg",
+    "/images/shahan-ali-portrait-800.webp",
+    "/images/sprintboard-mobile.webp"
+  ],
+  "errors": []
+}
