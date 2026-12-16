@@ -19,6 +19,12 @@
 
 # Permanent redirects (301) — only where a relevant replacement exists
 [[redirects]]
+  from = "/Contact_Us"
+  to = "/contact"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/projects/camlink"
   to = "/projects/proboy-camlink"
   status = 301
