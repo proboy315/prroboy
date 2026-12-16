@@ -46,8 +46,8 @@ export const ownedProfiles: OwnedProfile[] = [
   {
     id: "portfolio",
     platform: "This site",
-    handle: "proboy.vercel.app",
-    url: "https://proboy.vercel.app/",
+    handle: "shahan.is-a.dev",
+    url: "https://shahan.is-a.dev/",
     purpose: "Primary owned site: portfolio, project pages, engineering blog and ProBoy-MD documentation.",
     verifiedOn: "2026-11-07",
   },
