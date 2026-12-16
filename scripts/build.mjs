@@ -3,7 +3,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSyn
 import { join, resolve } from "node:path";
 import { assertCleanDist, preserveBlockedPublicData, publicBlockedPaths } from "./private-paths.mjs";
 
-const SITE = "https://proboy.vercel.app";
+const SITE = "https://shahan.is-a.dev";
 const dist = resolve("dist");
 const read = (file) => readFileSync(file, "utf8");
 const info = JSON.parse(read("src/data/info.json"));
@@ -56,7 +56,11 @@ const sitemap = read(join(dist, "sitemap.xml"));
 const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url);
 const hasIntro = existsSync(join(dist, info.introAnimation.directory, `${info.introAnimation.framePrefix}0${info.introAnimation.frameExtension}`));
 const vercelRedirects = JSON.parse(read("vercel.json")).redirects || [];
-const redirects = vercelRedirects.map((r) => `${r.source} ${r.destination} ${r.permanent ? 301 : 302}`);
+// Host-scoped rules (has/missing) cannot be expressed in a host-agnostic _redirects file.
+// Copying them would send the primary domain to itself, so only unconditional rules are emitted.
+const redirects = vercelRedirects
+  .filter((r) => !r.has && !r.missing)
+  .map((r) => `${r.source} ${r.destination} ${r.permanent ? 301 : 302}`);
 
 function ensureFavicon() {
   const output = join(dist, "favicon.ico");
