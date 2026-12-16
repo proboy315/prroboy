@@ -6,7 +6,7 @@
         "rehman"
     ],
     "botName": "rehman",
-    "botimg": "https://proboy.vercel.app/bot/rehman/bot_image.jpg",
+    "botimg": "https://shahan.is-a.dev/bot/rehman/bot_image.jpg",
     "version": "1.0.0",
     "prefix": ".",
     "sessionName": "session",
@@ -14,6 +14,6 @@
     "newsletterJid": "123344@newsletter",
     "updateZipUrl": "https://github.com/proboy315/ProBoy-MD/archive/refs/heads/main.zip",
     "packname": "rehman",
-    "CONNECT_JSON_URL": "https://proboy.vercel.app/bot/rehman/connect.json",
+    "CONNECT_JSON_URL": "https://shahan.is-a.dev/bot/rehman/connect.json",
     "REMOTE_SESSIONS_URL": ""
 }
