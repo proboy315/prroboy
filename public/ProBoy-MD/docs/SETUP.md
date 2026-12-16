@@ -39,7 +39,7 @@ BOT_NAME=ProBoy-MD
 OWNER_NAME=Shahan
 MODE=public
 HANDLERS=.
-BOT_IMAGE_URL=https://proboy.vercel.app/botimg.png
+BOT_IMAGE_URL=https://shahan.is-a.dev/botimg.png
 FOOTER=> ProBoy-MD
 ```
 
