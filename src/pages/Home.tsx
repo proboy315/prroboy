@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { demos, gallery, info, services, site, type Project } from "../lib/data";
 import { onLink } from "../lib/router";
-import { botLd, faqLd, personLd, useSeo, websiteLd } from "../lib/seo";
+import { botLd, certificateLd, faqLd, personLd, profilePageLd, useSeo, websiteLd } from "../lib/seo";
 import { HeroBillboard } from "../components/series/Hero";
 import { EpisodeCard, PALETTES, ProjectCard, Rail, SectionHead } from "../components/series/primitives";
 import { IntroModal, ProjectModal } from "../components/series/Modals";
@@ -9,6 +9,7 @@ import { useProfile, viewerProfiles, type SectionId } from "../components/series
 import { useContent, usePublicProjects } from "../lib/studioStore";
 
 const mono = (label: string) => label.replace(/[^A-Za-z0-9+#]/g, "").slice(0, 2).toUpperCase() || label.slice(0, 2).toUpperCase();
+const FAQ_IDS = ["faq-who-is-shahan-ali", "faq-shahan-ali-identity", "faq-services", "faq-what-is-proboy-md", "faq-credential", "faq-contact"];
 
 function QuickLinks({ stats }: { stats: { label: string; value: string }[] }) {
   const items = [
@@ -78,15 +79,29 @@ function AboutSection({ content }: { content: ReturnType<typeof useContent> }) {
       <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
         <div className="sr-slide-in mx-auto w-full max-w-md lg:max-w-none">
           <div className="relative aspect-[4/5] overflow-hidden rounded-2xl ring-1 ring-white/10">
-            <img
-              src="/images/shahan-ali-portrait-800.jpg"
-              alt={`${content.name} (${content.brand}) — ${content.role} in ${content.location}`}
-              width={info.portrait.width}
-              height={info.portrait.height}
-              loading="lazy"
-              decoding="async"
-              className="absolute inset-0 h-full w-full object-cover object-[50%_18%]"
-            />
+            <picture className="absolute inset-0 block">
+              <source
+                type="image/avif"
+                srcSet="/images/shahan-ali-portrait-480.avif 480w, /images/shahan-ali-portrait-800.avif 800w, /images/shahan-ali-portrait-1200.avif 1200w"
+                sizes="(max-width: 1023px) 92vw, 42vw"
+              />
+              <source
+                type="image/webp"
+                srcSet="/images/shahan-ali-portrait-480.webp 480w, /images/shahan-ali-portrait-800.webp 800w, /images/shahan-ali-portrait-1200.webp 1200w"
+                sizes="(max-width: 1023px) 92vw, 42vw"
+              />
+              <img
+                src="/images/shahan-ali-portrait-800.jpg"
+                srcSet="/images/shahan-ali-portrait-480.jpg 480w, /images/shahan-ali-portrait-800.jpg 800w"
+                sizes="(max-width: 1023px) 92vw, 42vw"
+                alt={`${content.name} (${content.brand}) — ${content.role} in ${content.location}`}
+                width={info.portrait.width}
+                height={info.portrait.height}
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 h-full w-full object-cover object-[50%_18%]"
+              />
+            </picture>
             <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/90 to-transparent" />
             <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between">
               <div>
@@ -100,8 +115,8 @@ function AboutSection({ content }: { content: ReturnType<typeof useContent> }) {
         <div className="sr-reveal">
           <p data-edit="about-emphasis" className="font-serif text-[clamp(1.6rem,3.2vw,2.6rem)] italic leading-[1.15] text-bone">{content.introEmphasis}</p>
           <div className="sr-prose mt-4">
-            {content.about.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
+            {content.about.map((paragraph, index) => (
+              <p key={paragraph} id={index === 0 ? "who-is-shahan-ali" : undefined}>{paragraph}</p>
             ))}
           </div>
           <div className="sr-stagger mt-10 grid gap-px overflow-hidden rounded-xl bg-white/10 sm:grid-cols-2">
@@ -304,13 +319,21 @@ function CertificatesSection() {
       <SectionHead kicker="Recognition" title="CREDENTIALS" synopsis={certificate.subtitle} editId="certificates" motion="zoom" />
       <div className="grid gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
         <div className="sr-reveal overflow-hidden rounded-2xl ring-1 ring-gold/25">
-          <img
-            src={certificate.previewImage}
-            alt={gallery[0]?.alt || `${certificate.title} — ${certificate.awardedTo}`}
-            loading="lazy"
-            decoding="async"
-            className="h-full w-full object-cover"
-          />
+          <picture className="block w-full">
+            <source type="image/avif" srcSet="/images/quizoff-certificate-640.avif 640w, /images/quizoff-certificate-1000.avif 1000w" sizes="(max-width: 1023px) 92vw, 58vw" />
+            <source type="image/webp" srcSet="/images/quizoff-certificate-640.webp 640w, /images/quizoff-certificate-1000.webp 1000w" sizes="(max-width: 1023px) 92vw, 58vw" />
+            <img
+              src="/images/quizoff-certificate-1000.jpg"
+              srcSet="/images/quizoff-certificate-640.jpg 640w, /images/quizoff-certificate-1000.jpg 1000w"
+              sizes="(max-width: 1023px) 92vw, 58vw"
+              alt={gallery[0]?.alt || `${certificate.title} — ${certificate.awardedTo}`}
+              width={1000}
+              height={707}
+              loading="lazy"
+              decoding="async"
+              className="block h-auto w-full object-cover"
+            />
+          </picture>
         </div>
         <div className="sr-reveal relative flex flex-col overflow-hidden rounded-2xl bg-[radial-gradient(120%_80%_at_50%_0%,#2a1f10,#0d0b08_60%,#07070a)] p-6 ring-1 ring-gold/20 sm:p-8">
           <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/70 to-transparent" />
@@ -340,7 +363,7 @@ function QaSection() {
         {info.faq.map((item, i) => (
           <details key={item.q} className="group py-5" open={i === 0}>
             <summary className="flex cursor-pointer list-none items-center justify-between gap-6">
-              <span className="font-display text-2xl tracking-wide text-bone sm:text-3xl">{item.q}</span>
+              <h3 id={FAQ_IDS[i] || `faq-question-${i + 1}`} className="font-display text-2xl tracking-wide text-bone sm:text-3xl">{item.q}</h3>
               <span
                 aria-hidden="true"
                 className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/20 text-lg text-bone transition group-open:rotate-45 group-open:border-crimson-2 group-open:text-crimson-2"
@@ -407,17 +430,17 @@ export default function Home() {
     path: "/",
     ogType: "profile",
     jsonLd: [
-      {
-        "@context": "https://schema.org",
-        "@type": "ProfilePage",
+      profilePageLd({
+        path: "/",
         name: info.seo.title,
-        url: `${site}/`,
-        mainEntity: { "@id": `${site}/#person` },
-      },
+        description:
+          "Official profile of Shahan Ali (PROBOY), a full-stack and frontend developer in Burewala, Punjab, Pakistan. It links his background, services, projects, credentials and contact routes.",
+        speakable: ["#who-is-shahan-ali", "#qa"],
+      }),
       personLd(),
       websiteLd(),
       botLd(),
-      faqLd(info.faq),
+      faqLd(info.faq, "/"),
       {
         "@context": "https://schema.org",
         "@type": "ItemList",
@@ -430,14 +453,7 @@ export default function Home() {
           url: `${site}/projects/${p.slug}`,
         })),
       },
-      {
-        "@context": "https://schema.org",
-        "@type": "ImageObject",
-        name: info.certificate.title,
-        description: gallery[0]?.alt,
-        contentUrl: site ? new URL(info.certificate.image, site + "/").href : info.certificate.image,
-        creator: { "@id": `${site}/#person` },
-      },
+      certificateLd(),
     ],
   });
 
