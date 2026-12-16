@@ -137,7 +137,7 @@ for (let i = 0; i < legacy.length; i += 8) await Promise.all(legacy.slice(i, i +
 
 const homepage = read("index.html");
 const preload = tags(homepage, /(<link rel="preload" as="image"[^>]*>)/g);
-const portrait = homepage.match(/<picture class="portrait-picture">\s*<source type="image\/avif"[^>]*>/)?.[0] || "";
+const portrait = homepage.match(/<picture\b[^>]*\bdata-portrait-picture\b[^>]*>\s*<source type="image\/avif"[^>]*>/)?.[0] || "";
 assert.equal(preload.length, 1);
 assert.ok(portrait.includes(tags(preload[0], /imagesrcset="([^"]+)"/g)[0]), "preload candidates differ from picture");
 assert.ok(portrait.includes(tags(preload[0], /imagesizes="([^"]+)"/g)[0]), "preload size differs from picture");
