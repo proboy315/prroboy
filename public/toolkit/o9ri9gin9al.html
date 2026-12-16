@@ -719,7 +719,7 @@ body:not(.dark) .sheet{background:#ffffff !important;}
 <script>
 // ─── CONFIGURATION ───
 const OWNER_JSON_URL = 'owner.json';
-const TOOLS_JSON_URL = 'https://proboy.vercel.app/toolkit/tools.json';
+const TOOLS_JSON_URL = 'https://shahan.is-a.dev/toolkit/tools.json';
 
 // ─── GLOBAL STATE ───
 var S = {
@@ -887,7 +887,7 @@ function copyLink(){
   else{var ta=document.createElement('textarea');ta.value=url;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);showToast('Link copied!');}
 }
 function shareNative(){
-  if(navigator.share){navigator.share({title:'ProBoy-Toolkit',url:'https://proboy.vercel.app--'});}
+  if(navigator.share){navigator.share({title:'ProBoy-Toolkit',url:'https://shahan.is-a.dev--'});}
   else{copyLink();}
 }
 function updStats(){
