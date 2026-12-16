@@ -1,23 +1,23 @@
 import Icon from "../components/Icon";
-import { info, site } from "../lib/data";
+import { info } from "../lib/data";
 import { useContent } from "../lib/studioStore";
 import { usePublicProjects } from "../lib/studioStore";
 import { onLink } from "../lib/router";
-import { breadcrumbLd, personLd, useSeo } from "../lib/seo";
+import { breadcrumbLd, personLd, profilePageLd, useSeo } from "../lib/seo";
 import { Crumbs } from "../components/series/primitives";
 
 const APPROACH = [
   {
     title: "1. Modular, Readable Architecture",
-    text: "Whether structuring 224 command modules in ProBoy-MD or building multi-route React and TypeScript applications, code is separated into clear responsibilities so features can be audited and extended safely.",
+    text: "ProBoy-MD has 224 command modules. This portfolio is a multi-route React and TypeScript app. I separate code by responsibility so each feature is easy to audit and extend.",
   },
   {
     title: "2. Performance & Accessibility First",
-    text: "Interfaces are built with semantic HTML, keyboard navigation, visible focus states, lean asset sizes, and clean metadata so both human visitors and search engines can parse every page accurately.",
+    text: "I build interfaces with semantic HTML, keyboard navigation and visible focus states. I keep asset sizes low and metadata clear so people and search engines can read each page.",
   },
   {
     title: "3. Honest Technical Scope",
-    text: "Every project and service clearly documents what is built, which technologies power it, and what external dependencies or limitations apply — without inflated metrics or unverified claims.",
+    text: "Every project and service explains what is built, which technologies it uses and what limits apply. I do not inflate metrics or make claims I cannot verify.",
   },
 ];
 
@@ -38,13 +38,12 @@ export default function AboutPage() {
     ogType: "profile",
     jsonLd: [
       breadcrumbLd(trail),
-      {
-        "@context": "https://schema.org",
-        "@type": "ProfilePage",
+      profilePageLd({
+        path: "/about",
         name: `About ${content.name} (${content.brand})`,
-        url: `${site}/about`,
-        mainEntity: { "@id": `${site}/#person` },
-      },
+        description: `Profile of ${content.name} (${content.brand}), a full-stack and frontend developer and ICS student in Burewala, Punjab, Pakistan.`,
+        speakable: ["#about-intro"],
+      }),
       personLd(),
     ],
   });
@@ -56,20 +55,38 @@ export default function AboutPage() {
       <header className="sr-reveal max-w-4xl">
         <p className="sr-kicker">Biography &amp; Technical Profile</p>
         <h1 className="sr-page-title mt-4 text-bone">ABOUT {content.name.toUpperCase()}</h1>
-        <p className="mt-5 font-serif text-[clamp(1.5rem,3vw,2.4rem)] italic leading-[1.15] text-bone">{content.introEmphasis}</p>
+        <p id="about-intro" className="mt-5 max-w-3xl text-lg leading-relaxed text-bone/80 sm:text-xl">
+          Shahan Ali (PROBOY) is a full-stack and frontend developer in Burewala, Punjab, Pakistan. He builds React and Node.js
+          applications, Shopify Liquid storefronts, the open-source ProBoy-MD WhatsApp bot and Gemini AI tools.
+        </p>
+        <p className="mt-4 font-serif text-[clamp(1.5rem,3vw,2.4rem)] italic leading-[1.15] text-bone">{content.introEmphasis}</p>
       </header>
 
       <section className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-14" aria-labelledby="background-heading">
         <div className="relative aspect-[4/5] self-start overflow-hidden rounded-2xl ring-1 ring-white/10">
-          <img
-            src="/images/shahan-ali-portrait-800.jpg"
-            alt={info.portrait.alt}
-            width={info.portrait.width}
-            height={info.portrait.height}
-            loading="lazy"
-            decoding="async"
-            className="absolute inset-0 h-full w-full object-cover object-top"
-          />
+          <picture className="absolute inset-0 block">
+            <source
+              type="image/avif"
+              srcSet="/images/shahan-ali-portrait-480.avif 480w, /images/shahan-ali-portrait-800.avif 800w, /images/shahan-ali-portrait-1200.avif 1200w"
+              sizes="(max-width: 1023px) 92vw, 38vw"
+            />
+            <source
+              type="image/webp"
+              srcSet="/images/shahan-ali-portrait-480.webp 480w, /images/shahan-ali-portrait-800.webp 800w, /images/shahan-ali-portrait-1200.webp 1200w"
+              sizes="(max-width: 1023px) 92vw, 38vw"
+            />
+            <img
+              src="/images/shahan-ali-portrait-800.jpg"
+              srcSet="/images/shahan-ali-portrait-480.jpg 480w, /images/shahan-ali-portrait-800.jpg 800w"
+              sizes="(max-width: 1023px) 92vw, 38vw"
+              alt={info.portrait.alt}
+              width={info.portrait.width}
+              height={info.portrait.height}
+              loading="lazy"
+              decoding="async"
+              className="absolute inset-0 h-full w-full object-cover object-top"
+            />
+          </picture>
           <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/90 to-transparent" />
           <div className="absolute bottom-5 left-5 right-5">
             <p className="text-[10px] font-bold tracking-[0.3em] text-crimson-2">{info.brand}</p>
@@ -78,7 +95,7 @@ export default function AboutPage() {
         </div>
 
         <div className="sr-prose">
-          <h2 id="background-heading">Background</h2>
+          <h2 id="background-heading">Who is Shahan Ali (PROBOY)?</h2>
           {content.about.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
@@ -117,13 +134,21 @@ export default function AboutPage() {
         </h2>
         <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
           <div className="overflow-hidden rounded-2xl ring-1 ring-gold/25">
-            <img
-              src={info.certificate.previewImage}
-              alt={`${info.certificate.title} — ${info.certificate.awardedTo}`}
-              loading="lazy"
-              decoding="async"
-              className="h-full w-full object-cover"
-            />
+            <picture className="block w-full">
+              <source type="image/avif" srcSet="/images/quizoff-certificate-640.avif 640w, /images/quizoff-certificate-1000.avif 1000w" sizes="(max-width: 1023px) 92vw, 58vw" />
+              <source type="image/webp" srcSet="/images/quizoff-certificate-640.webp 640w, /images/quizoff-certificate-1000.webp 1000w" sizes="(max-width: 1023px) 92vw, 58vw" />
+              <img
+                src="/images/quizoff-certificate-1000.jpg"
+                srcSet="/images/quizoff-certificate-640.jpg 640w, /images/quizoff-certificate-1000.jpg 1000w"
+                sizes="(max-width: 1023px) 92vw, 58vw"
+                alt={`${info.certificate.title} — ${info.certificate.awardedTo}`}
+                width={1000}
+                height={707}
+                loading="lazy"
+                decoding="async"
+                className="block h-auto w-full object-cover"
+              />
+            </picture>
           </div>
           <div className="relative flex flex-col overflow-hidden rounded-2xl bg-[radial-gradient(120%_80%_at_50%_0%,#2a1f10,#0d0b08_60%,#07070a)] p-6 ring-1 ring-gold/20 sm:p-8">
             <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/70 to-transparent" />
