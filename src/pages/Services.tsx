@@ -25,8 +25,27 @@ const ENGAGEMENT_STEPS = [
   ["04 · Deployment & Handoff", "Deploy to Vercel, Netlify, Render, or Shopify with .env.example and clear documentation."],
 ];
 
+export const servicesFaq = [
+  {
+    id: "what-services-does-proboy-offer",
+    q: "What services does PROBOY offer?",
+    a: "PROBOY offers four core services: React and Node.js full-stack development, Shopify Liquid and e-commerce development, WhatsApp bot development with Node.js and Baileys, and Gemini AI and API automation. Frontend and UI engineering is also available as a supporting service for React interfaces, accessibility and performance.",
+  },
+  {
+    id: "how-do-i-choose-a-service",
+    q: "How do I choose the right service?",
+    a: "Start with the result you need. Choose full-stack for an app with APIs and a database, frontend for interface work on an existing product, Shopify for a storefront theme, WhatsApp bots for chat automation, or AI automation for Gemini and workflow integrations. A short scope check can confirm the fit.",
+  },
+  {
+    id: "how-do-i-request-a-quote",
+    q: "How can I request a quote for a project?",
+    a: "Send the goal, expected deliverables, timeline and any existing site or repository through the contact form, email or WhatsApp. Shahan Ali reviews that scope first, then replies with the recommended service and next steps.",
+  },
+];
+
 const sideHeading = "text-[11px] font-bold uppercase tracking-[0.28em] text-smoke";
 const sectionTitle = "mt-3 font-display text-[clamp(2.4rem,5vw,4rem)] leading-[0.9] text-bone";
+const faqAnchor = (q: string) => `faq-${q.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
 
 export function ServicesHub() {
   const trail: [string, string][] = [
@@ -41,7 +60,7 @@ export function ServicesHub() {
     title: `Development Services | Shahan Ali (PROBOY)`,
     description: `React and Node.js full-stack development, frontend engineering, Shopify Liquid, Baileys bots and Gemini automation services by Shahan Ali.`,
     path: "/services",
-    jsonLd: [breadcrumbLd(trail), personLd(), ...services.map(serviceLd)],
+    jsonLd: [breadcrumbLd(trail), personLd(), faqLd(servicesFaq, "/services"), ...services.map(serviceLd)],
   });
 
   return (
@@ -161,6 +180,20 @@ export function ServicesHub() {
             Press kit &amp; verified facts
           </a>
         </div>
+
+      </section>
+
+      <section id="service-faq" className="mt-20 scroll-mt-28" aria-labelledby="service-faq-heading">
+        <p className="sr-kicker">Direct answers</p>
+        <h2 id="service-faq-heading" className={sectionTitle}>Service questions</h2>
+        <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          {servicesFaq.map((item) => (
+            <section key={item.id} className="sr-card p-6" aria-labelledby={item.id}>
+              <h3 id={item.id} className="font-display text-2xl leading-[0.95] tracking-wide text-bone">{item.q}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-bone/75">{item.a}</p>
+            </section>
+          ))}
+        </div>
       </section>
     </article>
   );
@@ -186,7 +219,7 @@ export function ServiceDetailPage({ slug }: { slug: string }) {
     description: svc?.summary || "The requested service page could not be found.",
     path: `/services/${slug}`,
     noindex: !svc,
-    jsonLd: svc ? [breadcrumbLd(trail), serviceLd(svc), ...(svc.faqs?.length ? [faqLd(svc.faqs)] : [])] : [],
+    jsonLd: svc ? [breadcrumbLd(trail), serviceLd(svc), ...(svc.faqs?.length ? [faqLd(svc.faqs, `/services/${svc.slug}`)] : [])] : [],
   });
 
   if (!svc) return <NotFound />;
@@ -301,7 +334,7 @@ export function ServiceDetailPage({ slug }: { slug: string }) {
                 {svc.faqs.map((faq) => (
                   <details key={faq.q} className="group py-4">
                     <summary className="flex cursor-pointer list-none items-center justify-between gap-4">
-                      <h3 className="text-base font-semibold text-bone">{faq.q}</h3>
+                      <h3 id={faqAnchor(faq.q)} className="scroll-mt-28 text-base font-semibold text-bone">{faq.q}</h3>
                       <span aria-hidden="true" className="text-lg text-bone transition group-open:rotate-45 group-open:text-crimson-2">
                         +
                       </span>
