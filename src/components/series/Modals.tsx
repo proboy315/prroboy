@@ -175,7 +175,15 @@ export function ProjectModal({ project, onClose }: { project: Project; onClose: 
     <div className="sr-overlay" role="dialog" aria-modal="true" aria-label={project.title} onClick={onClose}>
       <div className="sr-dialog" onClick={(e) => e.stopPropagation()}>
         <div className="relative aspect-[16/9] overflow-hidden sm:aspect-[21/9]">
-          <img src={project.image} alt="" className="h-full w-full object-cover" />
+          <img
+            src={project.image}
+            alt={`${project.title} project preview`}
+            width={1000}
+            height={563}
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover"
+          />
           <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink-2 via-ink-2/55 to-transparent" />
           <button
             type="button"
