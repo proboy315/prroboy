@@ -39,7 +39,7 @@ export function ServicesHub() {
 
   useSeo({
     title: `Development Services | Shahan Ali (PROBOY)`,
-    description: `Full-Stack React & Node.js development, Frontend engineering, Shopify Liquid stores, Baileys WhatsApp bots, and Gemini AI automation by Shahan Ali.`,
+    description: `React and Node.js full-stack development, frontend engineering, Shopify Liquid, Baileys bots and Gemini automation services by Shahan Ali.`,
     path: "/services",
     jsonLd: [breadcrumbLd(trail), personLd(), ...services.map(serviceLd)],
   });
