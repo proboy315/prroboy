@@ -175,7 +175,7 @@ export const articles: Article[] = [
       {
         heading: "3. Crawling Policy & No Overpromises",
         paragraphs: [
-          "public/robots.txt permits indexing of public routes and declares the XML sitemap (https://proboy.vercel.app/sitemap.xml), while utility HTMLs and /admin carry X-Robots-Tag noindex headers. Search crawling, user-triggered page fetching, and model training are distinct mechanisms: neither JSON-LD nor llms.txt guarantees AI training inclusion or assistant recommendations."
+          "public/robots.txt permits indexing of public routes and declares the XML sitemap (https://shahan.is-a.dev/sitemap.xml), while utility HTMLs and /admin carry X-Robots-Tag noindex headers. Search crawling, user-triggered page fetching, and model training are distinct mechanisms: neither JSON-LD nor llms.txt guarantees AI training inclusion or assistant recommendations."
         ]
       }
     ],
