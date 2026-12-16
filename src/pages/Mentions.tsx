@@ -1,6 +1,6 @@
 import { site } from "../lib/data";
 import { onLink } from "../lib/router";
-import { breadcrumbLd, useSeo } from "../lib/seo";
+import { breadcrumbLd, personLd, useSeo } from "../lib/seo";
 import { track } from "../lib/measure";
 import { Crumbs } from "../components/Reading";
 import { mentionPolicy, ownedProfiles, verifiedMentions } from "../data/mentions";
@@ -29,6 +29,7 @@ export default function Mentions() {
         mainEntity: { "@id": `${site}/#person` },
         dateModified: "2026-11-07",
       },
+      personLd(),
     ],
   });
 
