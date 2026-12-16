@@ -1,6 +1,6 @@
 # Shahan Ali / PROBOY — SEO, AEO, GEO, LLMO and E-E-A-T Plan
 
-Scope: `https://proboy.vercel.app/`. Primary target query: **Shahan Ali**. Supporting queries: Shahan Ali developer, Shahan Ali full-stack developer, Shahan Ali Shopify expert, Shahan Ali bot architect, Shahan Ali WhatsApp bot developer, shahan315, proboy315, ProBoy-MD creator.
+Scope: `https://shahan.is-a.dev/`. Primary target query: **Shahan Ali**. Supporting queries: Shahan Ali developer, Shahan Ali full-stack developer, Shahan Ali Shopify expert, Shahan Ali bot architect, Shahan Ali WhatsApp bot developer, shahan315, proboy315, ProBoy-MD creator.
 
 Everything below is implemented in code unless marked *strategy*. No ranking position is guaranteed.
 
@@ -87,7 +87,7 @@ Validation done in-test by parsing every JSON-LD block. *Recommended:* run each 
 ## 9. 90-day plan
 
 ### Days 1–15 — technical baseline
-1. Deploy; verify `https://proboy.vercel.app` serves one document per URL (no shadowing).
+1. Deploy; verify `https://shahan.is-a.dev` serves one document per URL (no shadowing).
 2. Search Console + Bing; submit `/sitemap.xml`; confirm all 38 URLs in Coverage.
 3. Fix any non-indexable/soft-404 reports.
 4. Confirm Core Web Vitals on 4G mobile (page ≈ 472 kB total, 0 render-blocking third parties besides Inter).
@@ -102,7 +102,7 @@ Validation done in-test by parsing every JSON-LD block. *Recommended:* run each 
 9. GitHub profile README → portfolio link + pinned ProBoy-MD.
 10. Listing on dev directories (dev.to, Hashnode cross-post, DEV Community, Product Hunt-style listings for ProBoy-MD).
 11. Contribute real answers on Stack Overflow/Reddit where relevant — only genuine value, no spam.
-12. Repost articles to Medium/Substack with canonical back to `proboy.vercel.app`.
+12. Repost articles to Medium/Substack with canonical back to `shahan.is-a.dev`.
 
 ### Days 76–90 — measurement and iteration
 13. Track: branded impressions, `Shahan Ali developer`, `ProBoy-MD`, `WhatsApp bot Shahan`.
@@ -118,8 +118,8 @@ No purchased links, no fake reviews, no PBNs, no keyword stuffing, no AI-generat
 
 ## 10. Search Console setup
 
-1. Verify domain property (`proboy.vercel.app`) via DNS TXT record.
-2. Submit `https://proboy.vercel.app/sitemap.xml`.
+1. Verify domain property (`shahan.is-a.dev`) via DNS TXT record.
+2. Submit `https://shahan.is-a.dev/sitemap.xml`.
 3. URL Inspection → request indexing for `/`, `/proboy-md`, and two or three demos initially (not all at once).
 4. Bing Webmaster Tools → import from Search Console.
 
@@ -132,4 +132,4 @@ No purchased links, no fake reviews, no PBNs, no keyword stuffing, no AI-generat
 3. **CV/resume** file, if you want the Download CV button.
 4. **Testimonials** — current review names/roles are not verifiable; confirm or remove before public launch.
 5. **Stat numbers** (e.g. "531+ bot commands") — confirm which figure you want displayed as marketing.
-6. Confirm `siteUrl` stays `proboy.vercel.app` if you move to a custom domain.
+6. Confirm `siteUrl` stays `shahan.is-a.dev` if you move to a custom domain.
