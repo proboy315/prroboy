@@ -8,6 +8,7 @@ import { onLink } from "../lib/router";
 import "./proboy-md.css";
 
 const REPO = "https://github.com/ProBoy315/ProBoy-MD";
+const faqAnchor = (q: string) => `faq-${q.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
 const PAIRING = commandMeta.pairingUrl;
 
 const categories: [string, string][] = [
@@ -70,7 +71,7 @@ export default function ProBoyMd() {
     jsonLd: [
       personLd(),
       botLd(),
-      faqLd(botFaq),
+      faqLd(botFaq, "/proboy-md"),
       {
         "@context": "https://schema.org", "@type": "BreadcrumbList",
         itemListElement: [
@@ -239,7 +240,7 @@ export default function ProBoyMd() {
           <div className="pmd-faq-grid">
             {botFaq.map(({ q, a }) => (
               <article key={q} className="reveal">
-                <h3>{q}</h3>
+                <h3 id={faqAnchor(q)}>{q}</h3>
                 <p>{a}</p>
               </article>
             ))}
