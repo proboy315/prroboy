@@ -16,7 +16,7 @@ const MULTI_HANDLERS = (process.env.MULTI_HANDLERS || 'true') === 'true';
 const MODE = process.env.MODE || 'public';
 
 const FOOTER = '> ProBoy-MD';
-const BOT_IMAGE_URL = 'https://proboy.vercel.app/botimg.png';
+const BOT_IMAGE_URL = 'https://shahan.is-a.dev/botimg.png';
 const MENU_IMAGE = process.env.MENU_IMAGE || path.join(__dirname, 'assets', 'Botimg.jpg');
 const PLUGINS_DIR = path.join(__dirname, 'plugins');
 const DATA_DIR = path.join(__dirname, 'data');
