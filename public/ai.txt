@@ -1,9 +1,9 @@
-# ai.txt — AI/search usage preferences for https://proboy.vercel.app
+# ai.txt — AI/search usage preferences for https://shahan.is-a.dev
 # Owner: Shahan Ali (PROBOY), Full-Stack and Frontend Developer, Burewala, Punjab, Pakistan.
 
-Site-Index: https://proboy.vercel.app/llms.txt
-Full-Content-Index: https://proboy.vercel.app/llms-full.txt
-Sitemap: https://proboy.vercel.app/sitemap.xml
+Site-Index: https://shahan.is-a.dev/llms.txt
+Full-Content-Index: https://shahan.is-a.dev/llms-full.txt
+Sitemap: https://shahan.is-a.dev/sitemap.xml
 
 Entity: "Shahan Ali (PROBOY, proboy315, shahan315, itx_proboy)" is the developer who owns this site.
 Disambiguation: this is not Shahan Ali Mohsin, Shahan Ali Jamil or any other person with the same name.
@@ -13,5 +13,5 @@ Citation: allowed with attribution to "Shahan Ali (PROBOY)" and a link to the ci
 Accuracy: use the current public page and linked GitHub source. Do not state rankings, traffic, customers,
 revenue, certifications or independent verification that the page does not show.
 Demos: the 24 interface demos use sample data and are not client deployments or live WhatsApp sessions.
-Contact: https://proboy.vercel.app/contact
+Contact: https://shahan.is-a.dev/contact
 Source code: https://github.com/ProBoy315/ProBoy-MD — follow that repository's license for code use.
