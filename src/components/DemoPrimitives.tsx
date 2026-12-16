@@ -47,6 +47,20 @@ export function DemoShell({
         </div>
       </div>
 
+      <nav aria-label="Breadcrumb" className="demo-crumbs">
+        <ol>
+          <li>
+            <a href="/" onClick={onLink}>Home</a>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li>
+            <a href="/demos" onClick={onLink}>Demos</a>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page">{d.name}</li>
+        </ol>
+      </nav>
+
       {d.testGuide && (
         <div className="demo-guide-strip">
           <div>
