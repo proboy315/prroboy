@@ -7,6 +7,12 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": { "eq": "proboy.vercel.app" } }],
+      "destination": "https://shahan.is-a.dev/:path*",
+      "statusCode": 301
+    },
+    {
       "source": "/Contact_Us",
       "destination": "/contact",
       "permanent": true
@@ -40,7 +46,7 @@
   "headers": [
     {
       "source": "/(.*)",
-      "missing": [{ "type": "host", "value": { "eq": "proboy.vercel.app" } }],
+      "missing": [{ "type": "host", "value": { "eq": "shahan.is-a.dev" } }],
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },
     {
