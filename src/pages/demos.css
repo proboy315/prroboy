@@ -10,6 +10,12 @@
 .demo-back:hover { background: rgba(255,255,255,.1); color: #fff; }
 .demo-hire { border-color: color-mix(in srgb, var(--accent) 55%, transparent); color: var(--accent); }
 .demo-hire:hover { background: var(--accent); color: #08080b; font-weight: 600; }
+.demo-crumbs { width: min(1180px, calc(100% - 44px)); margin: 0 auto; padding-top: 12px; font-size: 11px; letter-spacing: .05em; color: #9a9ca8; }
+.demo-crumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin: 0; padding: 0; list-style: none; }
+.demo-crumbs a { color: #cfd0d8; text-decoration: none; }
+.demo-crumbs a:hover { color: #fff; text-decoration: underline; }
+.demo-crumbs a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+.demo-crumbs [aria-current="page"] { color: #f1f1f5; }
 
 .demo-guide-strip { width: min(1180px, calc(100% - 44px)); margin: 16px auto 0; padding: 11px 16px; border-radius: 13px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.03); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px; color: #b5b7c2; }
 .demo-guide-strip strong { color: #fff; }
