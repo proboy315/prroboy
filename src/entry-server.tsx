@@ -2,12 +2,14 @@ import { renderToString } from "react-dom/server";
 import fs from "node:fs";
 import path from "node:path";
 import App from "./App";
-import { demos, gallery, info, projects, services, site } from "./lib/data";
+import { demos, info, projects, services, site } from "./lib/data";
 import { articles } from "./data/editorial";
 import { botDocs } from "./data/botDocs";
 import { articleSeo } from "./pages/Blog";
+import { projectFaq } from "./pages/ProjectsPage";
+import { servicesFaq } from "./pages/Services";
 import { docSeo } from "./pages/BotDocs";
-import { botLd, breadcrumbLd, faqLd, personLd, projectLd, resolveOgImage, serviceLd, websiteLd } from "./lib/seo";
+import { botLd, breadcrumbLd, certificateLd, demoLd, faqLd, personLd, profilePageLd, projectLd, resolveOgImage, serviceLd, websiteLd } from "./lib/seo";
 import { botFaq } from "./data/botSource";
 import { commandMeta } from "./components/CommandDirectory";
 import { normalizePath, preloadRoute } from "./routes/routeMap";
@@ -29,17 +31,17 @@ export function getPrerenderRoutes(): RouteMeta[] {
       description: info.seo.description,
       ogType: "profile",
       jsonLd: [
-        {
-          "@context": "https://schema.org",
-          "@type": "ProfilePage",
+        profilePageLd({
+          path: "/",
           name: info.seo.title,
-          url: `${site}/`,
-          mainEntity: { "@id": `${site}/#person` },
-        },
+          description:
+            "Official profile of Shahan Ali (PROBOY), a full-stack and frontend developer in Burewala, Punjab, Pakistan. It links his background, services, projects, credentials and contact routes.",
+          speakable: ["#who-is-shahan-ali", "#qa"],
+        }),
         personLd(),
         websiteLd(),
         botLd(),
-        faqLd(info.faq),
+        faqLd(info.faq, "/"),
         {
           "@context": "https://schema.org",
           "@type": "ItemList",
@@ -52,14 +54,7 @@ export function getPrerenderRoutes(): RouteMeta[] {
             url: `${site}/projects/${p.slug}`,
           })),
         },
-        {
-          "@context": "https://schema.org",
-          "@type": "ImageObject",
-          name: info.certificate.title,
-          description: gallery[0]?.alt,
-          contentUrl: site ? new URL(info.certificate.image, site + "/").href : info.certificate.image,
-          creator: { "@id": `${site}/#person` },
-        },
+        certificateLd(),
       ],
     },
     {
@@ -72,13 +67,12 @@ export function getPrerenderRoutes(): RouteMeta[] {
           ["Home", "/"],
           ["About", "/about"],
         ]),
-        {
-          "@context": "https://schema.org",
-          "@type": "ProfilePage",
+        profilePageLd({
+          path: "/about",
           name: `About ${info.name} (${info.brand})`,
-          url: `${site}/about`,
-          mainEntity: { "@id": `${site}/#person` },
-        },
+          description: `Profile of ${info.name} (${info.brand}), a full-stack and frontend developer and ICS student in Burewala, Punjab, Pakistan.`,
+          speakable: ["#about-intro"],
+        }),
         personLd(),
       ],
     },
@@ -93,6 +87,7 @@ export function getPrerenderRoutes(): RouteMeta[] {
           ["Services", "/services"],
         ]),
         personLd(),
+        faqLd(servicesFaq, "/services"),
         ...services.map(serviceLd),
       ],
     },
@@ -108,7 +103,7 @@ export function getPrerenderRoutes(): RouteMeta[] {
           [svc.title, `/services/${svc.slug}`],
         ]),
         serviceLd(svc),
-        ...(svc.faqs?.length ? [faqLd(svc.faqs)] : []),
+        ...(svc.faqs?.length ? [faqLd(svc.faqs, `/services/${svc.slug}`)] : []),
       ],
     })), 
     {
@@ -138,6 +133,7 @@ export function getPrerenderRoutes(): RouteMeta[] {
             })),
           },
         },
+        faqLd(projectFaq, "/projects"),
       ],
     },
     ...projects.map((p) => ({
@@ -170,7 +166,7 @@ export function getPrerenderRoutes(): RouteMeta[] {
       jsonLd: [
         personLd(),
         botLd(),
-        faqLd(botFaq),
+        faqLd(botFaq, "/proboy-md"),
         breadcrumbLd([
           ["Home", "/"],
           ["ProBoy-MD", "/proboy-md"],
@@ -337,14 +333,12 @@ export function getPrerenderRoutes(): RouteMeta[] {
       description: `Try ${d.name}, a ${d.kind} demo by Shahan Ali. Explore working controls with sample data; this is not a client project.`,
       ogType: "website" as const,
       jsonLd: [
-        {
-          "@context": "https://schema.org",
-          "@type": "SoftwareApplication",
-          name: d.name,
-          applicationCategory: d.category,
-          description: d.summary,
-          creator: { "@type": "Person", name: "Shahan Ali", alternateName: ["ProBoy", "ProBoy315"] },
-        },
+        breadcrumbLd([
+          ["Home", "/"],
+          ["Demos", "/demos"],
+          [d.name, `/demos/${d.slug}`],
+        ]),
+        demoLd(d),
       ],
     })),
     {
@@ -361,7 +355,7 @@ export function getPrerenderRoutes(): RouteMeta[] {
   const escapeXml = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   // Every indexable URL gets lastmod + changefreq + priority. Blog posts use their real updatedAt;
   // other pages use the content date below (update it when page copy changes).
-  const SITE_LASTMOD = "2026-12-01";
+  const SITE_LASTMOD = "2026-12-16";
   const priorityFor = (path: string): [string, string] => {
     if (path === "/") return ["1.0", "weekly"];
     if (path === "/services" || path.startsWith("/services/")) return ["0.9", "monthly"];
