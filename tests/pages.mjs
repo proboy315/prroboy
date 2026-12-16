@@ -24,7 +24,7 @@ await test("Homepage H1 carries the primary identity", async () => {
 });
 await test("OG and Twitter tags are complete with the portrait image", async () => {
   const og = await page.locator('meta[property="og:image"]').getAttribute("content");
-  assert(og && og.startsWith("https://proboy.vercel.app/"), `og:image = ${og}`);
+  assert(og && og.startsWith("https://shahan.is-a.dev/"), `og:image = ${og}`);
   assert(/\.(jpg|jpeg|png|webp)$/.test(og));
   const alt = await page.locator('meta[property="og:image:alt"]').getAttribute("content");
   assert(alt && alt.length > 10, "og:image:alt present");
@@ -227,7 +227,7 @@ await test("Every route serves a unique title and canonical", async () => {
     assert(!seen.has(t), `duplicate title: ${t}`);
     seen.add(t);
     const canonical = await page.locator('link[rel="canonical"]').getAttribute("href").catch(() => null);
-    const prod = "https://proboy.vercel.app";
+    const prod = "https://shahan.is-a.dev";
     assert.equal(canonical, r === "/nope" ? null : prod + (r === "/" ? "/" : r), `${r} canonical ${canonical}`);
     if (r === "/nope") {
       assert.match(await page.locator("h1").innerText(), /404|wrong turn/i, "unknown route renders the not-found page");
