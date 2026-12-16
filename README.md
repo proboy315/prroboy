@@ -1,21 +1,22 @@
 # Shahan Ali / PROBOY Portfolio
 
-## Workspace build & Cloudflare deployment (read this first)
+## Build and deployment (read this first)
 
-This workspace builds the site as a **single-page app** from the repository root:
+`npm run build` (`scripts/build.mjs`) produces a prerendered, code-split static site from the repository root:
 
-- `npm install` → `npm run build` → `dist/` (one `index.html` with the app inlined, plus everything in `public/`).
-- `wrangler.jsonc` serves `./dist` with `not_found_handling: "single-page-application"` and no per-route HTML or
-  `_redirects` rules. Any URL that is not a file (`/about`, `/projects/proboy-md`, `/blog/...`) is answered with
-  `index.html` and rendered by the app, with **no redirects** — this is what fixes the previous
-  `ERR_TOO_MANY_REDIRECTS` loop on sub-pages.
-- Deploy with Cloudflare's Git integration (build command `npm run build`, output directory `dist`) or with
-  `npx wrangler deploy`. The optional `/api/*` Worker (`worker/index.mjs`) still needs the environment variables
-  listed in `.env.example`; nothing is preconfigured.
-- Sub-pages are rendered in the browser, so they are not pre-rendered HTML for crawlers. The original prerender
-  pipeline (`scripts/build.mjs`, `src/entry-server.tsx`) is still in the repository but is not used by this build.
+- One HTML document per public app route (`dist/about.html`, `dist/blog/.../index.html`, ...), each with its own
+  title, description, canonical URL, robots directive, Open Graph/Twitter tags and JSON-LD. The build currently
+  emits 88 documents: 84 indexable sitemap URLs and 4 intentional noindex pages.
+- Fingerprinted JS/CSS under `dist/assets/`; the entry bundle is an external module instead of being inlined.
+  `public/` is copied through, and a real `dist/404.html` is emitted for unknown paths.
+- The build regenerates `dist/sitemap.xml`, `dist/feed.xml` and `dist/llms-full.txt` from the same route
+  inventory, generates `_redirects`, and keeps the privacy guard (`preserved-data/`) active.
+- `npm run preview -- --port 4180` serves the built files with clean URLs, 301/308 redirects and real 404s.
+  No SPA fallback or catch-all redirect to the homepage is used.
 
-The sections below describe the original prerendered build and are kept for reference.
+Deploy the generated `dist/` with Vercel (`vercel.json`, `cleanUrls: true`), Cloudflare Workers/Pages
+(`wrangler.jsonc`) or Netlify (`netlify.toml`). The optional `/api/*` Worker (`worker/index.mjs`) still needs the
+environment variables listed in `.env.example`; nothing is preconfigured.
 
 ## Privacy guard and preserved data
 
