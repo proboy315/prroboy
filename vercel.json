@@ -7,6 +7,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/Contact_Us",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
       "source": "/projects/camlink",
       "destination": "/projects/proboy-camlink",
       "permanent": true
