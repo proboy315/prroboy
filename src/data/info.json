@@ -34,8 +34,9 @@
   "heroEmphasis": "Based in Burewala, Punjab, Pakistan. Let's build something reliable.",
   "availability": "Available for freelance projects & technical collaborations",
   "about": [
-    "Shahan Ali (PROBOY) is a Full-Stack Developer and Frontend Engineer based in Burewala, Punjab, Pakistan. He builds React and Node.js applications, responsive UIs, Shopify Liquid storefronts, WhatsApp automation bots, and Google Gemini AI integrations.",
-    "He is currently an ICS student at Govt Graduate College Burewala and maintains ProBoy-MD, an open-source Node.js WhatsApp Multi-Device bot built with Baileys. His technical focus spans frontend engineering, REST APIs, database modeling, technical SEO/AEO, and web performance optimization."
+    "Shahan Ali (PROBOY) is a full-stack and frontend developer in Burewala, Punjab, Pakistan. He builds React and Node.js applications, responsive interfaces, Shopify Liquid storefronts, WhatsApp bots and Google Gemini AI tools.",
+    "He is an ICS student at Govt Graduate College Burewala. He also maintains ProBoy-MD, an open-source Node.js WhatsApp Multi-Device bot built with Baileys.",
+    "His work covers frontend engineering, REST APIs, database design, technical SEO and web performance. He publishes under the PROBOY name and the handles proboy315, shahan315 and itx_proboy."
   ],
   "chapters": [
     {
@@ -364,7 +365,7 @@
   },
   "seo": {
     "title": "Shahan Ali (PROBOY) | Full-Stack & Frontend Developer",
-    "description": "Shahan Ali (PROBOY) is a Full-Stack and Frontend Developer in Burewala, Pakistan building React & Node.js apps, Shopify Liquid themes, ProBoy-MD, and Gemini AI tools.",
+    "description": "Shahan Ali (PROBOY) is a full-stack and frontend developer in Burewala, Pakistan. He builds React and Node.js apps, Shopify stores, ProBoy-MD and Gemini AI tools.",
     "ogImage": "/images/og-shahan-ali.jpg"
   },
   "introAnimation": {
@@ -437,7 +438,7 @@
     },
     {
       "q": "How can I contact or hire Shahan Ali?",
-      "a": "Use the inquiry options at https://proboy.vercel.app/contact (choose Email relay, Email without phone, or direct WhatsApp), email shahanali.dev@gmail.com, or message +92 326 1684315 on WhatsApp."
+      "a": "Contact Shahan Ali through the form at https://proboy.vercel.app/contact, by email at shahanali.dev@gmail.com, or by WhatsApp message to +92 326 1684315. Include your goal, timeline and any existing site or repository."
     }
   ]
 }
