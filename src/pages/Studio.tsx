@@ -523,7 +523,7 @@ export default function Studio() {
                             else say("err", "Clipboard is unavailable in this browser.");
                           }}>Copy AI entry</button>
                           <button type="button" className="studio-btn" onClick={async () => {
-                            if (await copyText(`https://proboy.vercel.app/projects/${project.slug}`)) say("ok", "Project URL copied.");
+                            if (await copyText(`https://shahan.is-a.dev/projects/${project.slug}`)) say("ok", "Project URL copied.");
                           }}>Copy URL</button>
                         </div>
                       </div>
