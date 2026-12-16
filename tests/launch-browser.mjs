@@ -47,7 +47,7 @@ const documentCheck = async (page, route, response) => {
   const canonical = page.locator('link[rel="canonical"]');
   const noindexPage = ["/404", "/admin", "/demos/control-room", "/projects/proboy-camlink"].includes(route.path);
   if (noindexPage) assert.equal(await canonical.count(), 0);
-  else assert.equal(await canonical.getAttribute("href"), `https://proboy.vercel.app${route.path}`);
+  else assert.equal(await canonical.getAttribute("href"), `https://shahan.is-a.dev${route.path}`);
   assert.ok(await page.title());
 };
 
@@ -222,7 +222,7 @@ try {
   });
 
   await check("Browser analytics reaches an in-memory collector only with consent", async () => {
-    const origin = "https://proboy.vercel.app";
+    const origin = "https://shahan.is-a.dev";
     const store = createStore({ PROBOY_ALLOW_MEMORY_STORE: "1" });
     await store.set("cfg:published", JSON.stringify({ config: { analytics: { enabled: true, consentMode: "optin", trackEvents: true } } }));
     const handle = createHandler({ env: { SESSION_SECRET: randomBytes(32).toString("hex") }, store });
