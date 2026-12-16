@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { botDocs, botRepo, botAuditCommit, getBotDoc } from "../data/botDocs";
 import { articles } from "../data/editorial";
-import { info, site } from "../lib/data";
+import { site } from "../lib/data";
 import { onLink } from "../lib/router";
 import { botLd, breadcrumbLd, personLd, useSeo } from "../lib/seo";
 import { track } from "../lib/measure";
@@ -31,8 +31,8 @@ export const docSeo = (slug: string) => {
     title: `${doc.title} | ProBoy-MD Docs`, description: doc.intro.slice(0, 155), path,
     jsonLd: [breadcrumbLd([["Home", "/"], ["ProBoy-MD", "/proboy-md"], ["Docs", home], ...(slug === "documentation-home" ? [] : [[doc.title, path] as [string, string]])]), personLd(), botLd(), {
       "@context": "https://schema.org", "@type": "TechArticle", headline: doc.title, description: doc.intro,
-      url: `${site}${path}`, dateModified: "2026-11-07", author: { "@type": "Person", "@id": `${site}/#person`, name: info.name },
-      about: { "@type": "SoftwareApplication", name: "ProBoy-MD", codeRepository: botRepo }
+      url: `${site}${path}`, dateModified: "2026-11-07", author: { "@id": `${site}/#person` },
+      about: { "@id": `${site}/proboy-md#software` }
     }]
   } : { title: "Documentation not found | PROBOY", description: "This documentation chapter does not exist.", path, noindex: true, jsonLd: [] };
 };
