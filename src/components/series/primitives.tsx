@@ -1,6 +1,7 @@
 import { useRef, type ReactNode } from "react";
 import type { Project } from "../../lib/data";
 import { onLink } from "../../lib/router";
+import { Img } from "../Layout";
 
 export type Palette = { from: string; via: string; to: string; accent: string };
 
@@ -143,13 +144,13 @@ export function ProjectCard({ project, onDetails }: { project: Project; onDetail
               <i /><i /><i />
               <span>/projects/{project.slug}</span>
             </div>
-            <img
+            <Img
               src={project.image}
               alt={`${project.title} interface screenshot`}
-              loading="lazy"
-              decoding="async"
               width={1000}
               height={563}
+              sizes="(max-width: 639px) 86vw, (max-width: 1023px) 70vw, (min-width: 1280px) 46vw, 52vw"
+              loading="lazy"
             />
           </div>
         </div>
