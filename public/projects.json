@@ -2,7 +2,7 @@
   {
     "title": "ProBoy-MD",
     "description": "ProBoy-MD is Futurist Whatsapp Bot Developed By Shahan Ali. Supporting advanced automation, media processing, interactive games, and auto-reply scripts.",
-    "image": "https://proboy.vercel.app/botimg.png",
+    "image": "https://shahan.is-a.dev/botimg.png",
     "link": "https://ProBoy-MD.gt.tc",
     "github": "https://github.com/ProBoy315/ProBoy-MD",
     "tags": ["Nodejs", "NPM", "Baileys API", "WhatsApp Bot"],
@@ -12,7 +12,7 @@
     "title": "ProBoy-SiM_Database",
     "description": "This advanced lookup tool helps you securely find simulation database files and cellular activation reports inside structured portals on an interactive table interface.",
     "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXMUm6-k4TnrKIBHeP0LKiAb-qY4GCO8jvVGR_YEUX9w&s=10",
-    "link": "https://proboy.vercel.app/sim.html",
+    "link": "https://shahan.is-a.dev/sim.html",
     "github": "",
     "tags": ["sim-database", "API Sync", "MySQL", "Information Portal"],
     "category": "fullstack"
@@ -38,8 +38,8 @@
   {
     "title": "ProBoy Encrypt & Decrypt",
     "description": "Military-grade AES-256-GCM encryption suite to securely seal text messages or embed hidden secrets inside images via steganography — with editable decrypt, re-encrypt, and local history vault.",
-    "image": "https://proboy.vercel.app/images/encrypt&decrypt.png",
-    "link": "https://proboy.vercel.app/encrypt&decrypt",
+    "image": "https://shahan.is-a.dev/images/encrypt&decrypt.png",
+    "link": "https://shahan.is-a.dev/encrypt&decrypt",
     "github": "",
     "tags": ["AES-256-GCM", "Steganography", "Web Crypto", "Privacy Tool"],
     "category": "fullstack"
