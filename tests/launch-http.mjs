@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 
 const base = (process.env.QA_BASE || "http://127.0.0.1:4173").replace(/\/$/, "");
-const site = "https://proboy.vercel.app";
+const site = "https://shahan.is-a.dev";
 const image = `${site}/images/og-shahan-ali.jpg`;
 const isPreview = process.argv.includes("--preview");
 const read = (file) => readFileSync(`dist/${file}`, "utf8");
