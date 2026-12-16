@@ -195,7 +195,7 @@ function prerenderRoutesPlugin(): Plugin {
           const { html: rawAppHtml, og, canonicalUrl } = await serverEntry.renderRoute(route);
           // Strip any inline React 19 <link rel="preload" ...> inside #root to guarantee zero duplicate preloads.
           const appHtml = rawAppHtml.replace(/<link\b[^>]*\brel="preload"[^>]*\/?>/gi, "");
-          const robots = route.noindex ? "noindex, follow" : "index, follow";
+          const robots = route.noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1";
 
           const extraAssets = collectAssetsFromManifest(
             manifest,
@@ -221,7 +221,7 @@ function prerenderRoutesPlugin(): Plugin {
               ? `<link rel="preload" as="image" type="image/avif" imagesrcset="/images/shahan-ali-portrait-480.avif 480w, /images/shahan-ali-portrait-800.avif 800w, /images/shahan-ali-portrait-1200.avif 1200w" imagesizes="(max-width: 639px) 92vw, (max-width: 1099px) 580px, 640px" fetchpriority="high" />`
               : "",
             `<meta property="og:type" content="${route.ogType}" />`,
-            `<meta property="og:site_name" content="ProBoy" />`,
+            `<meta property="og:site_name" content="Shahan Ali (PROBOY)" />`,
             `<meta property="og:title" content="${escapeHtml(route.title)}" />`,
             `<meta property="og:description" content="${escapeHtml(route.description)}" />`,
             `<meta property="og:url" content="${escapeHtml(canonicalUrl)}" />`,
@@ -236,6 +236,7 @@ function prerenderRoutesPlugin(): Plugin {
             `<meta name="twitter:title" content="${escapeHtml(route.title)}" />`,
             `<meta name="twitter:description" content="${escapeHtml(route.description)}" />`,
             `<meta name="twitter:image" content="${escapeHtml(og.url)}" />`,
+            `<meta name="twitter:image:alt" content="${escapeHtml(og.alt)}" />`,
             `<meta name="geo.region" content="PK-PB" />`,
             `<meta name="geo.placename" content="Burewala" />`,
             `<meta name="geo.position" content="30.1667;72.6833" />`,
