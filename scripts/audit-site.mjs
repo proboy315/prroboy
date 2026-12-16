@@ -80,7 +80,7 @@ for (const p of pages.filter((x) => x.prerendered)) {
   if (!p.title || p.title.length > 70) findings.meta.push(`${p.url}: title ${p.title ? p.title.length + " chars" : "missing"}`);
   if (!p.description || p.description.length < 60 || p.description.length > 175) findings.meta.push(`${p.url}: description ${p.description ? p.description.length + " chars" : "missing"}`);
   if (p.h1 !== 1 && p.url !== "/404") findings.meta.push(`${p.url}: ${p.h1} <h1> elements`);
-  if (p.siteName !== "ProBoy") findings.meta.push(`${p.url}: og:site_name = "${p.siteName}"`);
+  if (p.siteName !== "Shahan Ali (PROBOY)") findings.meta.push(`${p.url}: og:site_name = "${p.siteName}"`);
   const noindex = /noindex/i.test(p.robots);
   if (noindex) findings.noindex.push(`${p.url} (${p.robots}${p.canonicals.length ? ", has canonical!" : ""})`);
   else {
