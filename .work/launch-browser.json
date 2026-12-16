@@ -1,0 +1,523 @@
+{
+  "checks": [
+    {
+      "name": "desktop direct+reload /",
+      "pass": true
+    },
+    {
+      "name": "mobile direct+reload /",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /404",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /about",
+      "pass": true
+    },
+    {
+      "name": "mobile direct+reload /about",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /admin",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /blog",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /blog/accessible-interactive-interfaces",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /blog/baileys-session-safety",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /blog/documenting-open-source-command-library",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /blog/geo-llmo-ai-visibility-baseline",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /blog/presenting-developer-projects",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /blog/proboy-md-source-audit",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /blog/proboy-technical-seo-performance-audit",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /blog/react-seo-rendered-content",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /blog/structured-data-developer-portfolio",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /blog/whatsapp-bot-command-handler",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /contact",
+      "pass": true
+    },
+    {
+      "name": "mobile direct+reload /contact",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /demos",
+      "pass": true
+    },
+    {
+      "name": "mobile direct+reload /demos",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /demos/apex-motors",
+      "pass": true
+    },
+    {
+      "name": "mobile direct+reload /demos/apex-motors",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /demos/atelier-noir",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /demos/clientflow-crm",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /demos/control-room",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /demos/ember-kitchen",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /demos/forge-docs",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /demos/freshcart-market",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /demos/haven-properties",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /demos/ironpulse-club",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /demos/kanso-living",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /demos/ledgernote-finance",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /demos/lumina-botanicals",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /demos/luxecart-store",
+      "pass": true
+    },
+    {
+      "name": "mobile direct+reload /demos/luxecart-store",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /demos/medicare-connect",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /demos/memberstack-hub",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /demos/meridian-press",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /demos/northline-agency",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /demos/pulse-dashboard",
+      "pass": true
+    },
+    {
+      "name": "mobile direct+reload /demos/pulse-dashboard",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /demos/skillforge-lms",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /demos/solis-stays",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /demos/sprintboard-kanban",
+      "pass": true
+    },
+    {
+      "name": "mobile direct+reload /demos/sprintboard-kanban",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /demos/stagepass-live",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /demos/synth-ai-studio",
+      "pass": true
+    },
+    {
+      "name": "mobile direct+reload /demos/synth-ai-studio",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /demos/talentgrid-jobs",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /demos/voltix-gear",
+      "pass": true
+    },
+    {
+      "name": "mobile direct+reload /demos/voltix-gear",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /mentions",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /press",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /privacy",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /proboy-md",
+      "pass": true
+    },
+    {
+      "name": "mobile direct+reload /proboy-md",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /proboy-md/docs",
+      "pass": true
+    },
+    {
+      "name": "mobile direct+reload /proboy-md/docs",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /proboy-md/docs/admin-commands",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /proboy-md/docs/ai-commands",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /proboy-md/docs/aliases",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /proboy-md/docs/command-categories",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /proboy-md/docs/command-syntax",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /proboy-md/docs/configuration",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /proboy-md/docs/deployment",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /proboy-md/docs/dev-commands",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /proboy-md/docs/diagnostics",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /proboy-md/docs/faq-support",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /proboy-md/docs/features",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /proboy-md/docs/fun-commands",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /proboy-md/docs/general-commands",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /proboy-md/docs/group-commands",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /proboy-md/docs/installation",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /proboy-md/docs/media-commands",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /proboy-md/docs/multi-session",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /proboy-md/docs/overview",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /proboy-md/docs/pairing",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /proboy-md/docs/permissions",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /proboy-md/docs/plugins",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /proboy-md/docs/process",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /proboy-md/docs/requirements",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /proboy-md/docs/security",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /proboy-md/docs/session-storage",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /proboy-md/docs/textmaker-commands",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /proboy-md/docs/troubleshooting",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /proboy-md/docs/updating",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /proboy-md/docs/utility-commands",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /projects",
+      "pass": true
+    },
+    {
+      "name": "mobile direct+reload /projects",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /projects/proboy-camlink",
+      "pass": true
+    },
+    {
+      "name": "mobile direct+reload /projects/proboy-camlink",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /projects/proboy-encrypt-decrypt",
+      "pass": true
+    },
+    {
+      "name": "mobile direct+reload /projects/proboy-encrypt-decrypt",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /projects/proboy-js-obfuscator",
+      "pass": true
+    },
+    {
+      "name": "mobile direct+reload /projects/proboy-js-obfuscator",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /projects/proboy-md",
+      "pass": true
+    },
+    {
+      "name": "mobile direct+reload /projects/proboy-md",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /projects/proboy-sim-database",
+      "pass": true
+    },
+    {
+      "name": "mobile direct+reload /projects/proboy-sim-database",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /services",
+      "pass": true
+    },
+    {
+      "name": "mobile direct+reload /services",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /services/ai-integrations-automation",
+      "pass": true
+    },
+    {
+      "name": "mobile direct+reload /services/ai-integrations-automation",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /services/frontend-development",
+      "pass": true
+    },
+    {
+      "name": "mobile direct+reload /services/frontend-development",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /services/full-stack-web-development",
+      "pass": true
+    },
+    {
+      "name": "mobile direct+reload /services/full-stack-web-development",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /services/shopify-development",
+      "pass": true
+    },
+    {
+      "name": "mobile direct+reload /services/shopify-development",
+      "pass": true
+    },
+    {
+      "name": "desktop direct+reload /services/whatsapp-bot-development",
+      "pass": true
+    },
+    {
+      "name": "mobile direct+reload /services/whatsapp-bot-development",
+      "pass": true
+    },
+    {
+      "name": "desktop responsive hero, four covers and certificate",
+      "pass": false,
+      "error": "locator.scrollIntoViewIfNeeded: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('.hero-portrait')\n"
+    },
+    {
+      "name": "mobile responsive hero, four covers and certificate",
+      "pass": false,
+      "error": "locator.scrollIntoViewIfNeeded: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('.hero-portrait')\n"
+    },
+    {
+      "name": "High-density mobile hero selects a high-density candidate",
+      "pass": false,
+      "error": "locator.scrollIntoViewIfNeeded: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('.hero-portrait')\n"
+    },
+    {
+      "name": "Mobile drawer keyboard and certificate modal",
+      "pass": false,
+      "error": "locator.click: Timeout 8000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Open navigation' })\n"
+    },
+    {
+      "name": "Service to proof to inquiry: full-stack-web-development",
+      "pass": false,
+      "error": "locator.getAttribute: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('[data-service-proof]')\n"
+    },
+    {
+      "name": "Service to proof to inquiry: frontend-development",
+      "pass": false,
+      "error": "locator.getAttribute: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('[data-service-proof]')\n"
+    },
+    {
+      "name": "Service to proof to inquiry: shopify-development",
+      "pass": false,
+      "error": "locator.getAttribute: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('[data-service-proof]')\n"
+    },
+    {
+      "name": "Service to proof to inquiry: whatsapp-bot-development",
+      "pass": false,
+      "error": "locator.getAttribute: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('[data-service-proof]')\n"
+    },
+    {
+      "name": "Service to proof to inquiry: ai-integrations-automation",
+      "pass": false,
+      "error": "locator.getAttribute: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('[data-service-proof]')\n"
+    },
+    {
+      "name": "Contact validation, phone-free draft, relay success and failure (fixture only)",
+      "pass": true
+    },
+    {
+      "name": "Heavy demo and playground code loads on demand",
+      "pass": true
+    },
+    {
+      "name": "Persisted demo workspace hydrates without replacing server markup",
+      "pass": true
+    },
+    {
+      "name": "No-JavaScript root content and genuine 404",
+      "pass": false,
+      "error": "The input did not match the regular expression /Shahan Ali/. Input:\n\n'SHAHAN ALI'\n"
+    },
+    {
+      "name": "Browser analytics reaches an in-memory collector only with consent",
+      "pass": true
+    }
+  ],
+  "exceptions": [],
+  "images": [],
+  "notes": [
+    "No inquiry or WhatsApp message was sent; the relay used browser interception."
+  ]
+}
