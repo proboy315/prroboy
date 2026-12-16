@@ -1,7 +1,7 @@
 // ===================================================
 // ProBoy Ads Integration 
 // Apni site me add karein:
-//   <script src="https://proboy.vercel.app/ProBoy-AD.js"></script>
+//   <script src="https://shahan.is-a.dev/ProBoy-AD.js"></script>
 // ===================================================
 
 // proboy-ads.js - All-in-one ad loader by ProBoy
