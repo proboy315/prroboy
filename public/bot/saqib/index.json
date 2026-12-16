@@ -6,7 +6,7 @@
         "saqib"
     ],
     "botName": "SAQIB",
-    "botimg": "https://proboy.vercel.app/bot/saqib/bot_image.jpg",
+    "botimg": "https://shahan.is-a.dev/bot/saqib/bot_image.jpg",
     "version": "1.0.0",
     "prefix": ".",
     "sessionName": "session",
@@ -14,6 +14,6 @@
     "newsletterJid": "120363407057906982@newsletter\"",
     "updateZipUrl": "https://github.com/proboy315/ProBoy-MD/archive/refs/heads/main.zip",
     "packname": "SAQIB",
-    "CONNECT_JSON_URL": "https://proboy.vercel.app/bot/saqib/connect.json",
+    "CONNECT_JSON_URL": "https://shahan.is-a.dev/bot/saqib/connect.json",
     "REMOTE_SESSIONS_URL": ""
 }
