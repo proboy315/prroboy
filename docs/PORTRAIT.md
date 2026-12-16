@@ -38,4 +38,4 @@ The original photo itself includes glass shapes and red accents. Those pixels re
 The interface can be tested with a labeled synthetic image fixture for sizing, selection and refresh persistence. A passing fixture test does not mean the unavailable original portrait has been visually verified. Check the actual photo after importing it, at desktop and mobile sizes, before publishing.
 
 ## OG image behaviour
-The production Open Graph and Twitter card is `https://proboy.vercel.app/images/og-shahan-ali.jpg`. Replacing the hero portrait does not update the card. Verify the remote card independently before approving a release. Local asset verification is recorded in `docs/LAUNCH-VERIFICATION.md`.
+The production Open Graph and Twitter card is `https://shahan.is-a.dev/images/og-shahan-ali.jpg`. Replacing the hero portrait does not update the card. Verify the remote card independently before approving a release. Local asset verification is recorded in `docs/LAUNCH-VERIFICATION.md`.
