@@ -96,7 +96,7 @@ for (const { path, noindex } of routes) {
   if (preview) html = html.replace(/<meta name="robots" content="[^"]*"\s*\/?>/, '<meta name="robots" content="noindex, nofollow" />');
   if (path === "/") {
     if (hasIntro) html = html.replace('id="root"', 'id="root" data-intro-available="true"');
-    const picture = html.match(/<picture class="portrait-picture">([\s\S]*?)<\/picture>/)?.[1];
+    const picture = html.match(/<picture\b[^>]*\bdata-portrait-picture\b[^>]*>([\s\S]*?)<\/picture>/)?.[1];
     const avif = picture?.match(/<source type="image\/avif"[^>]*>/)?.[0];
     const candidates = avif?.match(/\bsrcset="([^"]+)"/i)?.[1];
     const sizes = avif?.match(/\bsizes="([^"]+)"/i)?.[1];
