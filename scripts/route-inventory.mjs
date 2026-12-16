@@ -4,7 +4,7 @@ const routes = JSON.parse(readFileSync("dist/route-inventory.json", "utf8"));
 const out = [
   "# PROBOY route inventory",
   "",
-  "Generated from the prerendered route list. Canonicals always use `https://proboy.vercel.app`. Unknown URLs are not listed and must return HTTP 404.",
+  "Generated from the prerendered route list. Canonicals always use `https://shahan.is-a.dev`. Unknown URLs are not listed and must return HTTP 404.",
   "",
   `- App documents: **${routes.length}**`,
   `- Sitemap entries: **${routes.filter((r) => r.indexable).length}**`,
