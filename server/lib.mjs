@@ -133,8 +133,8 @@ export function parseCookies(header) {
   return out;
 }
 
-export function serializeCookie(name, value, { maxAge, secure, sameSite = "Strict" } = {}) {
-  const parts = [`${name}=${encodeURIComponent(value)}`, "Path=/", "HttpOnly", `SameSite=${sameSite}`];
+export function serializeCookie(name, value, { maxAge, secure, sameSite = "Strict", path = "/" } = {}) {
+  const parts = [`${name}=${encodeURIComponent(value)}`, `Path=${path}`, "HttpOnly", `SameSite=${sameSite}`];
   if (secure) parts.push("Secure");
   if (maxAge !== undefined) parts.push(`Max-Age=${Math.max(0, Math.floor(maxAge))}`);
   return parts.join("; ");
