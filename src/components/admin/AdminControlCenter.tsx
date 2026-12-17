@@ -63,80 +63,15 @@ function Card({ title, sub, keywords = "", q, children }: { title: string; sub?:
   );
 }
 
-/* ======================= server login gate ======================= */
-type Me = { authenticated: boolean; configured: boolean; verificationConfigured: boolean };
-
-export function ServerGate({ children, onToast }: { children: (signOut: () => void) => React.ReactNode; onToast: Toast }) {
-  const [state, setState] = useState<"loading" | "unavailable" | "in" | "out">("loading");
-  const [me, setMe] = useState<Me | null>(null);
-  const [u, setU] = useState("");
-  const [p, setP] = useState("");
-  const [code, setCode] = useState("");
-  const [step, setStep] = useState(false);
-  const [remember, setRemember] = useState(true);
-  const [busy, setBusy] = useState(false);
-  const [err, setErr] = useState("");
-
-  const check = useCallback(async () => {
-    const r = await api<Me>("GET", "/admin/me");
-    if (r.unavailable) return setState("unavailable");
-    setMe(r.data);
-    setState(r.data.authenticated ? "in" : "out");
-  }, []);
-  useEffect(() => { void check(); }, [check]);
-
-  const submit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setBusy(true); setErr("");
-    const r = await api("POST", "/admin/login", { username: u, password: p, totp: step ? code : undefined, remember });
-    setBusy(false);
-    if (r.ok) { setP(""); setCode(""); setStep(false); onToast("ok", "Signed in."); return setState("in"); }
-    if (r.data?.step === "verify") { setStep(true); return; }
-    setErr(errorText(r.data?.error));
-  };
-  const signOut = async () => { await api("POST", "/admin/logout", {}); setState("out"); setStep(false); onToast("info", "Signed out of the server session."); };
-
-  if (state === "loading") return <p className="cc-muted">Checking server session…</p>;
-  if (state === "unavailable")
-    return (
-      <div className="ad-card cc-card"><div className="cc-body">
-        <h3 className="ad-card-title">Server API not reachable</h3>
-        <p className="cc-muted">This page is being served without the serverless API (for example a static preview or local <code>vite dev</code>). Deploy to Vercel or Netlify with the environment variables from <code>.env.example</code>, or run the host's dev server (<code>vercel dev</code> / <code>netlify dev</code>).</p>
-      </div></div>
-    );
-  if (state === "in") return <>{children(signOut)}</>;
-
-  return (
-    <div className="ad-card cc-card cc-login"><div className="cc-body">
-      <h3 className="ad-card-title">Owner sign-in</h3>
-      <p className="cc-muted">The Control Center, analytics and security tools use a separate server session (HttpOnly cookie). Your existing vault unlock is unchanged.</p>
-      {me && !me.configured && (
-        <div className="cc-warn">Owner login is not configured on the server yet. Run <code>npm run admin:setup</code> locally, then add <code>ADMIN_USERNAME</code>, <code>ADMIN_PASSWORD_HASH</code>, <code>SESSION_SECRET</code>, <code>ADMIN_TOTP_SECRET</code> and the <code>UPSTASH_REDIS_REST_*</code> variables in your host settings and redeploy.</div>
-      )}
-      <form onSubmit={submit} autoComplete="off">
-        <label className="cc-field"><span className="cc-label">Username</span><input className="ad-input" value={u} onChange={(e) => setU(e.target.value)} autoComplete="off" required disabled={step} /></label>
-        <label className="cc-field"><span className="cc-label">Password</span><input className="ad-input" type="password" value={p} onChange={(e) => setP(e.target.value)} autoComplete="off" required disabled={step} /></label>
-        {step && (
-          <label className="cc-field"><span className="cc-label">Verification code (authenticator app)</span><input className="ad-input" inputMode="numeric" pattern="[0-9 ]*" maxLength={7} value={code} onChange={(e) => setCode(e.target.value)} autoFocus autoComplete="one-time-code" required /></label>
-        )}
-        {(step || me?.verificationConfigured) && (
-          <label className="cc-check"><input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} /> Remember this device (skips the code on this browser until it expires or you revoke it)</label>
-        )}
-        {err && <p className="cc-error" role="alert">{err}</p>}
-        <button className="ad-btn ad-btn-primary" disabled={busy || (me ? !me.configured : false)}>{busy ? "Signing in…" : step ? "Verify & sign in" : "Sign in"}</button>
-      </form>
-    </div></div>
-  );
-}
-
 /* ======================= Control Center ======================= */
 type Status = { storage: { configured: boolean; kind: string | null; durable: boolean }; auth: { adminConfigured: boolean; verificationConfigured: boolean; trustedDeviceDays: number }; analytics: { enabled: boolean; today: { pageViews: number; visitors: number } | null }; config: { version?: number; publishedAt?: number | null; hasDraft?: boolean }; warnings: string[] };
 
 export function ControlCenterTab(props: TabProps) {
-  return <ServerGate onToast={props.onToast}>{(signOut) => <ControlInner {...props} signOut={signOut} />}</ServerGate>;
+  // The owner console authenticates with its own server session before mounting this tab.
+  return <ControlInner {...props} />;
 }
 
-function ControlInner({ onToast, goTo, signOut }: TabProps & { signOut: () => void }) {
+function ControlInner({ onToast, goTo }: TabProps) {
   const [status, setStatus] = useState<Status | null>(null);
   const [published, setPublished] = useState<SiteConfig>(DEFAULT_CONFIG);
   const [saved, setSaved] = useState<SiteConfig>(DEFAULT_CONFIG); // last server draft (or published)
@@ -305,7 +240,6 @@ function ControlInner({ onToast, goTo, signOut }: TabProps & { signOut: () => vo
         <button className="ad-btn ad-btn-sm" onClick={discard} disabled={!hasDraft || !!busy}>Discard draft</button>
         <button className="ad-btn ad-btn-sm" onClick={revert} disabled={!historyCount || !!busy}>Restore previous version ({historyCount})</button>
         <button className="ad-btn ad-btn-sm cc-danger" onClick={reset} disabled={!!busy}>Reset to defaults</button>
-        <button className="ad-btn ad-btn-sm" onClick={signOut}>Sign out of server session</button>
       </div>
       {JSON.stringify(published) !== JSON.stringify(DEFAULT_CONFIG) && <p className="cc-muted">Live settings differ from the built-in defaults.</p>}
     </div>
@@ -318,7 +252,8 @@ type Row = { name: string; count: number };
 const iso = (d: Date) => d.toISOString().slice(0, 10);
 
 export function AnalyticsTab(props: TabProps) {
-  return <ServerGate onToast={props.onToast}>{() => <AnalyticsInner {...props} />}</ServerGate>;
+  // Mounted only after the owner console session is verified.
+  return <AnalyticsInner {...props} />;
 }
 
 function Chart({ data }: { data: Summary["series"] }) {
@@ -450,100 +385,6 @@ function AnalyticsInner({ onToast }: TabProps) {
         <button className="ad-btn ad-btn-sm" onClick={exportData}>Export data (JSON)</button>
         <button className="ad-btn ad-btn-sm cc-danger" onClick={clear}>Delete all analytics data</button>
       </div>
-    </div>
-  );
-}
-
-/* ======================= Security ======================= */
-type Device = { id: string; label: string; createdAt: number; lastSeen: number; expiresAt: number };
-type Key = { id: string; name: string; scopes: string[]; createdAt: number; expiresAt: number; revoked: boolean };
-type AuditEntry = { ts: number; action: string; detail: string; ip: string };
-
-export function SecurityTab(props: TabProps) {
-  return <ServerGate onToast={props.onToast}>{(signOut) => <SecurityInner {...props} signOut={signOut} />}</ServerGate>;
-}
-
-function SecurityInner({ onToast, signOut }: TabProps & { signOut: () => void }) {
-  const [devices, setDevices] = useState<Device[]>([]);
-  const [keys, setKeys] = useState<Key[]>([]);
-  const [audit, setAudit] = useState<AuditEntry[]>([]);
-  const [status, setStatus] = useState<Status | null>(null);
-  const [secret, setSecret] = useState("");
-  const [name, setName] = useState("Report bot");
-  const [exp, setExp] = useState(90);
-
-  const load = useCallback(async () => {
-    const [d, k, a, s] = await Promise.all([api("GET", "/admin/devices"), api("GET", "/admin/keys"), api("GET", "/admin/audit"), api("GET", "/admin/status")]);
-    if (d.ok) setDevices(d.data.devices); if (k.ok) setKeys(k.data.keys); if (a.ok) setAudit(a.data.entries); if (s.ok) setStatus(s.data);
-  }, []);
-  useEffect(() => { void load(); }, [load]);
-
-  const revoke = async (id: string) => {
-    if (!window.confirm("Revoke this trusted device? It will need verification again.")) return;
-    const r = await api("DELETE", `/admin/devices/${id}`); onToast(r.ok ? "ok" : "err", r.ok ? "Device revoked." : errorText(r.data?.error)); void load();
-  };
-  const revokeAll = async () => {
-    if (!window.confirm("Revoke ALL trusted devices and end every admin session (including this one)?")) return;
-    const r = await api("POST", "/admin/devices/revoke-all", {}); if (r.ok) { onToast("ok", "All devices revoked. Please sign in again."); window.location.reload(); } else onToast("err", errorText(r.data?.error));
-  };
-  const createKey = async () => {
-    const r = await api("POST", "/admin/keys", { name, scopes: ["analytics:read"], expiresInDays: exp });
-    if (!r.ok) return onToast("err", errorText(r.data?.error));
-    setSecret(r.data.secret); onToast("ok", "Key created. Copy it now — it is shown only once."); void load();
-  };
-  const rotate = async (id: string) => {
-    if (!window.confirm("Rotate this key? The old secret stops working immediately.")) return;
-    const r = await api("POST", `/admin/keys/${id}/rotate`, {}); if (r.ok) { setSecret(r.data.secret); onToast("ok", "Key rotated. Copy the new secret now."); } else onToast("err", errorText(r.data?.error));
-  };
-  const revokeKey = async (id: string) => {
-    if (!window.confirm("Revoke this API key permanently?")) return;
-    const r = await api("DELETE", `/admin/keys/${id}`); onToast(r.ok ? "ok" : "err", r.ok ? "Key revoked." : errorText(r.data?.error)); void load();
-  };
-
-  return (
-    <div className="cc-wrap">
-      <div className="ad-grid-4 cc-stats">
-        <div className="ad-stat"><p className="ad-stat-label">Your role</p><p className="ad-stat-num">Owner</p><p className="ad-stat-foot">single-owner system</p></div>
-        <div className="ad-stat"><p className="ad-stat-label">Verification</p><p className="ad-stat-num">{status?.auth.verificationConfigured ? "ON" : "OFF"}</p><p className="ad-stat-foot">authenticator code</p></div>
-        <div className="ad-stat"><p className="ad-stat-label">Trusted devices</p><p className="ad-stat-num">{devices.length}</p><p className="ad-stat-foot">{status?.auth.trustedDeviceDays || 30}-day lifetime</p></div>
-        <div className="ad-stat"><p className="ad-stat-label">Storage</p><p className="ad-stat-num">{status?.storage.durable ? "Durable" : status?.storage.configured ? "Temp" : "None"}</p><p className="ad-stat-foot">{status?.storage.kind || "not configured"}</p></div>
-      </div>
-      {status && status.warnings.length > 0 && <div className="cc-warn"><b>Warnings</b><ul>{status.warnings.map((w) => <li key={w}>{w}</li>)}</ul></div>}
-
-      <section className="ad-card cc-card"><div className="cc-body">
-        <h3 className="ad-card-title">Trusted devices</h3>
-        <p className="cc-muted">Devices that skip the verification code. Only a hash of each device token is stored on the server; the token itself lives in an HttpOnly cookie.</p>
-        {devices.length === 0 ? <p className="cc-muted">No trusted devices. Tick “Remember this device” when signing in with a verification code.</p> : (
-          <div className="cc-table-wrap"><table className="cc-table cc-table-wide"><thead><tr><th>Device</th><th>Added</th><th>Last used</th><th>Expires</th><th /></tr></thead><tbody>
-            {devices.map((d) => <tr key={d.id}><td>{d.label}</td><td>{fmtDate(d.createdAt)}</td><td>{fmtDate(d.lastSeen)}</td><td>{fmtDate(d.expiresAt)}</td><td><button className="ad-btn ad-btn-sm" onClick={() => revoke(d.id)}>Revoke</button></td></tr>)}
-          </tbody></table></div>
-        )}
-        <button className="ad-btn ad-btn-sm cc-danger" onClick={revokeAll}>Revoke all devices &amp; sessions</button>
-      </div></section>
-
-      <section className="ad-card cc-card"><div className="cc-body">
-        <h3 className="ad-card-title">Bot / dashboard API keys</h3>
-        <p className="cc-muted">Scoped, expiring, revocable credentials for your own bot. A key can only read analytics reports (<code>GET /api/analytics/summary</code>) — never settings, devices or keys. Send it as <code>Authorization: Bearer …</code> from your server or bot, never from public HTML.</p>
-        <div className="cc-bar cc-bar-flat">
-          <input className="ad-input" value={name} maxLength={60} onChange={(e) => setName(e.target.value)} aria-label="Key name" />
-          <select className="ad-input" value={exp} onChange={(e) => setExp(Number(e.target.value))} aria-label="Expires after"><option value={30}>30 days</option><option value={90}>90 days</option><option value={180}>180 days</option><option value={365}>365 days</option></select>
-          <button className="ad-btn ad-btn-primary ad-btn-sm" onClick={createKey}>Create read-only key</button>
-        </div>
-        {secret && <div className="cc-secret"><b>Copy this secret now — it will not be shown again</b><code>{secret}</code><button className="ad-btn ad-btn-sm" onClick={() => { void navigator.clipboard?.writeText(secret); onToast("ok", "Copied."); }}>Copy</button><button className="ad-btn ad-btn-sm" onClick={() => setSecret("")}>Hide</button></div>}
-        {keys.length > 0 && <div className="cc-table-wrap"><table className="cc-table cc-table-wide"><thead><tr><th>Name</th><th>Scope</th><th>Expires</th><th>Status</th><th /></tr></thead><tbody>
-          {keys.map((k) => <tr key={k.id}><td>{k.name}</td><td>{k.scopes.join(", ")}</td><td>{fmtDate(k.expiresAt)}</td><td>{k.revoked ? "revoked" : k.expiresAt < Date.now() ? "expired" : "active"}</td><td className="cc-actions">{!k.revoked && <><button className="ad-btn ad-btn-sm" onClick={() => rotate(k.id)}>Rotate</button><button className="ad-btn ad-btn-sm" onClick={() => revokeKey(k.id)}>Revoke</button></>}</td></tr>)}
-        </tbody></table></div>}
-      </div></section>
-
-      <section className="ad-card cc-card"><div className="cc-body">
-        <h3 className="ad-card-title">Recent activity (audit log)</h3>
-        {audit.length === 0 ? <p className="cc-muted">No activity recorded yet.</p> : (
-          <div className="cc-table-wrap"><table className="cc-table cc-table-wide"><thead><tr><th>When</th><th>Event</th><th>Detail</th></tr></thead><tbody>
-            {audit.slice(0, 25).map((e, i) => <tr key={i}><td>{fmtDate(e.ts)}</td><td>{e.action}</td><td>{e.detail || "—"}</td></tr>)}
-          </tbody></table></div>
-        )}
-      </div></section>
-      <div className="cc-footer-actions"><button className="ad-btn ad-btn-sm" onClick={signOut}>Sign out of server session</button></div>
     </div>
   );
 }
