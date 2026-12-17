@@ -186,28 +186,42 @@ When `profileImage` points to a real file in `public/`, the hero renders it and 
 
 ---
 
-## ProBoy platform upgrade (Control Center, first-party analytics, hosting)
+## ProBoy platform upgrade (owner console, first-party analytics, hosting)
 
 **Project root:** the app runs from the repository root (`npm install` → `npm run dev` / `npm run build` → `dist/`).
 
 ### Design system
-`src/styles/proboy-ui.css` is loaded on every page. It defines tokens (`--pb-accent`, `--pb-radius`, `--pb-motion`, …), the iridescent ring component (`<RingIcon>` in `src/components/SiteShell.tsx`), glass-pill navigation, 3D tilt cards (`src/lib/effects.ts`), scroll-driven reveals and parallax (CSS `animation-timeline`, transform/opacity only). Nothing loops forever; `prefers-reduced-motion` and the admin "Animations" switch turn everything static.
+`src/styles/proboy-ui.css` is loaded on every page. It defines tokens (`--pb-accent`, `--pb-radius`, `--pb-motion`, …), the iridescent ring component (`<RingIcon>` in `src/components/SiteShell.tsx`), glass-pill navigation, 3D tilt cards (`src/lib/effects.ts`), scroll-driven reveals and parallax. Nothing loops forever; `prefers-reduced-motion` and the admin "Animations" switch turn everything static. The owner console has its own admin-only stylesheet and does not restyle public pages.
 
 ### Serverless API (`/api/*`)
-Platform-neutral core in `server/` (standard `Request → Response`), with thin wrappers: `api/[...path].mjs` (Vercel) and `netlify/functions/api.mjs` (Netlify). Storage is Upstash Redis over REST (TLS in transit, encrypted at rest by the provider; sensitive records additionally AES-256-GCM encrypted by the app).
+Platform-neutral core in `server/` (standard `Request → Response`), with thin wrappers: `api/[...path].mjs` (Vercel), `netlify/functions/api.mjs` (Netlify) and `worker/index.mjs` (Cloudflare). Storage is Upstash Redis over REST (TLS in transit, encrypted at rest by the provider; sensitive records additionally AES-256-GCM encrypted by the app).
+
+`/admin` is a private **owner console** guarded by server-side authentication. Setup and security details are in [`docs/ADMIN.md`](docs/ADMIN.md). Never put an admin password, TOTP secret or GitHub Personal Access Token in environment variables, source files, public files or browser storage.
 
 | Variable | Purpose |
 |---|---|
-| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` (or `KV_REST_API_URL/TOKEN`) | private storage |
-| `ADMIN_USERNAME`, `ADMIN_PASSWORD_HASH` | owner login (hash from `npm run admin:setup`) |
-| `ADMIN_TOTP_SECRET` | authenticator-app verification + "remember this device" |
-| `SESSION_SECRET` (≥32 chars), `DATA_ENCRYPTION_KEY` (optional) | signing / encryption keys |
-| `SITE_URL` | origin allowed to send analytics |
+| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` (or `KV_REST_API_URL/TOKEN`) | private storage for the owner record, sessions, settings, keys and analytics |
+| `SESSION_SECRET` (≥32 chars), `DATA_ENCRYPTION_KEY` (optional, ≥32 chars) | IP hashing/fallback encryption and independent record encryption |
+| `GITHUB_APP_ID`, `GITHUB_APP_PRIVATE_KEY`, optional `GITHUB_INSTALLATION_ID` | server-only GitHub App authentication for repository access |
+| `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | GitHub App OAuth for owner identity verification |
+| `SITE_URL` | official public origin used to validate analytics requests |
+| `ADMIN_GITHUB_ID`, `ADMIN_GITHUB_LOGIN` (optional) | extra allowlist locks that must match the stored owner record |
+| `ADMIN_MAX_UPLOAD_MB` (optional, default 3) | per-commit upload budget; keep below your host's request-body limit |
 
-Set them in the host dashboard only, never in `public/` or with a `VITE_` prefix. `npm run build` enables split, fingerprinted assets. Keep visitor exports and bot session configuration outside the web root and out of Git.
+The admin password and GitHub identity live in private storage as a record written by `npm run admin:setup` (Argon2id password hash + numeric GitHub account ID + login). No plaintext admin password and no GitHub Personal Access Token are accepted from the browser.
 
-### Admin → Control Center
-`/admin` → **Site Controls** (appearance, motion, sections, announcement, maintenance; draft → preview → publish → restore previous), **Analytics** (master ON/OFF, reports, export, delete), **Security** (trusted devices, scoped bot API keys, audit log). These tabs use a separate server session (HttpOnly cookie). Content/SEO/project editing continues through the existing GitHub-backed tabs.
+### Owner console (`/admin`, noindex)
+- **Step 1:** GitHub username + admin password verified against the Argon2id hash in private storage. Failed attempts are throttled per IP, per account and globally.
+- **Step 2:** a short-lived OAuth round-trip with the GitHub App verifies the numeric GitHub account ID and login against the owner record. Only the configured account is accepted; a typed username alone grants nothing.
+- **Session:** host-prefixed HttpOnly, Secure, SameSite=Strict cookie; 30-minute idle timeout, 8-hour absolute expiry; revocable from Security; `logout-all` advances an auth epoch and invalidates every session. List and revoke active sessions in **Security**.
+- **Repository:** a real GitHub file manager (folders, search, sort, create/edit/rename/move/copy/delete, version history and restore-into-draft, downloads, backups) operating on the actual `proboy315/prroboy` repository. Every write is queued, shown in a review dialog, then applied as one atomic Git Data API commit. The base commit and per-file expected blob SHAs are checked server-side; a stale base is rejected with a conflict. Deletions and large commits create an immutable `admin-backup/*` ref first.
+- **Media:** drag-and-drop uploads of validated media/document types into a chosen `public/…` destination. Uploads use the same review/commit path; binary source files outside that allow-list belong in Repository → New file. Host request-body limits apply.
+- **Content & SEO:** the Content tab edits the existing `src/data/*.json` files through a structured form; the SEO tab edits the actual build sources (`index.html`, `public/robots.txt`, `public/sitemap.xml`, `src/data/info.json → seo`, route metadata and discovery generators). No new CMS or database was introduced. The commit endpoint enforces `https://shahan.is-a.dev` as canonical/site origin and blocks `proboy.vercel.app` in SEO-critical files.
+- **Existing tools kept:** the server-backed **Site settings** (Control Center) and **Analytics** tabs still work under the same owner session, including draft → publish → restore and the analytics ON/OFF, export and delete controls. Scoped bot keys still only read `/api/analytics/summary`.
+
+The old browser-vault tabs that accepted a GitHub PAT in the browser were removed because that design contradicts the no-client-credential requirement. Their functions are covered by Repository, Media, Content, SEO and Site settings. The historical `docs/` reports predate this change and may describe the previous auth design.
 
 ### Checks
-`npm run test:server` (API/auth/analytics with in-memory storage); `npm run build && node scripts/audit-site.mjs` (static crawl and `docs/SEO-AUDIT.md`).
+- `npm run test:server` — 23 API/auth/repository tests using an in-memory auth store and a mocked GitHub API. They do not call the real GitHub API.
+- `npm run build` — prerenders the public routes and the noindex `/admin` shell. The admin bundle is code-split and never loaded by public pages.
+- `npm run build && node scripts/audit-site.mjs` — static crawl and `docs/SEO-AUDIT.md` (this command rewrites that report).
