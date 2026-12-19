@@ -4,7 +4,6 @@ import "./index.css";
 import App from "./App";
 import { bootSiteConfig } from "./lib/siteConfig";
 import { applyStudioToDom } from "./lib/studioStore";
-import { shouldAutoIntro } from "./lib/intro";
 import { initEffects } from "./lib/effects";
 import { initEventTracking } from "./lib/collector";
 import { normalizePath, preloadRoute } from "./routes/routeMap";
@@ -13,7 +12,6 @@ import { useLocation } from "./lib/router";
 
 bootSiteConfig();
 applyStudioToDom();
-if (shouldAutoIntro(window.location.pathname)) document.body.dataset.intro = "open";
 if (new URLSearchParams(window.location.search).has("studio-preview")) document.body.dataset.studioPreview = "1";
 initEffects();
 initEventTracking();
