@@ -40,6 +40,11 @@ for (const path of essential) if (!existsSync(path)) {
   throw new Error(`Missing required build asset: ${path}. Keep the social card and favicon PNGs in the same commit as the build-script change.`);
 }
 
+// Rebuild the AI/GEO discovery files from src/data before Vite copies public/ into dist/.
+// This keeps sitemap, llms.txt, llms-full.txt and ai.txt in step with every project and friend,
+// including projects added later through the browser admin (which commit src/data/projects.json).
+execFileSync(process.execPath, ["scripts/generate-discovery.mjs"], { stdio: "inherit" });
+
 execFileSync(process.execPath, ["node_modules/vite/bin/vite.js", "build"], {
   env: { ...process.env, PROBOY_SPLIT_ASSETS: "1" },
   stdio: "inherit",
