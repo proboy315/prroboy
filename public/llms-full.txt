@@ -123,6 +123,13 @@ Channel: RαԋɱαԳ τєϲн
 About: Owner of Rahman MD Bot and a friend of PROBOY. The bot is still being built and is not available to the public yet, so there is no public project link to share at the moment.
 Status: Rahman MD Bot is in development and not public yet
 
+## Friend: Abdul Rehman Rajpoot
+
+Name: Abdul Rehman Rajpoot
+Role: Full-Stack Developer · Team RedX Founder
+Public link: https://abdulrehmanrajpoot-portfolio.vercel.app/
+About: Abdul Rehman Rajpoot founded Team RedX and created REDX MINI BOT. His portfolio features his full-stack development work and bot projects.
+
 ## Service: React & Node.js Full-Stack Development
 
 URL: https://shahan.is-a.dev/services/full-stack-web-development
