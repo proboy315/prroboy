@@ -11,3 +11,9 @@ export function replayBrokenImageErrors(root: ParentNode = document) {
     image.dispatchEvent(new Event("error"));
   }
 }
+
+export const studioAvatar = '/images/proboy-studio.webp?v=2';
+export function fallbackAvatar({ currentTarget: image }: { currentTarget: HTMLImageElement }) {
+  if (image.getAttribute('src') === studioAvatar) image.src = '/images/studio-avatar.png';
+  else if (image.src.endsWith('/studio-avatar.png')) image.src = '/images/shahan-ali-portrait-480.jpg';
+}
