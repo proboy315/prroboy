@@ -86,7 +86,7 @@ export function applyConfigToDom(cfg: SiteConfig) {
     document.head.appendChild(style);
   }
   style.textContent = HOME_SECTIONS.filter((k: string) => !cfg.sections[k as keyof SiteConfig["sections"]])
-    .map((k: string) => `main #${k}{display:none!important}.rail-links a[href="/#${k}"],.drawer-links a[href="/#${k}"]{display:none!important}`)
+    .map((k: string) => `main #${k}{display:none!important}.rail-links a[href="/#${k}"],.drawer-links a[href="/#${k}"],.pf-navlink[href="/#${k}"],.pf-menu-item a[href="/#${k}"],.pf-chapter[href="/#${k}"]{display:none!important}`)
     .join("");
 }
 
