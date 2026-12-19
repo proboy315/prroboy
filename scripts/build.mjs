@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { readdirSync, copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { assertCleanDist, preserveBlockedPublicData, publicBlockedPaths } from "./private-paths.mjs";
 
@@ -59,7 +59,6 @@ const routes = JSON.parse(read(inventory));
 const seen = new Set();
 const sitemap = read(join(dist, "sitemap.xml"));
 const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url);
-const hasIntro = existsSync(join(dist, info.introAnimation.directory, `${info.introAnimation.framePrefix}0${info.introAnimation.frameExtension}`));
 const vercelRedirects = JSON.parse(read("vercel.json")).redirects || [];
 // Host-scoped rules (has/missing) cannot be expressed in a host-agnostic _redirects file.
 // Copying them would send the primary domain to itself, so only unconditional rules are emitted.
@@ -103,14 +102,11 @@ for (const { path, noindex } of routes) {
     throw new Error(`Unexpected inline JavaScript: ${path}`);
   }
   if (preview) html = html.replace(/<meta name="robots" content="[^"]*"\s*\/?>/, '<meta name="robots" content="noindex, nofollow" />');
+  // The pre-renderer emits the legacy portrait hint; preload the actual hero instead.
   if (path === "/") {
-    if (hasIntro) html = html.replace('id="root"', 'id="root" data-intro-available="true"');
-    const picture = html.match(/<picture\b[^>]*\bdata-portrait-picture\b[^>]*>([\s\S]*?)<\/picture>/)?.[1];
-    const avif = picture?.match(/<source type="image\/avif"[^>]*>/)?.[0];
-    const candidates = avif?.match(/\bsrcset="([^"]+)"/i)?.[1];
-    const sizes = avif?.match(/\bsizes="([^"]+)"/i)?.[1];
-    html = html.replace(/<link rel="preload" as="image"[^>]*>\s*/, candidates && sizes ?
-      `<link rel="preload" as="image" type="image/avif" imagesrcset="${candidates}" imagesizes="${sizes}" fetchpriority="high" />\n    ` : "");
+    const avatar = html.match(/<img\b[^>]*src="(\/images\/proboy-studio\.webp[^"]*)"/i)?.[1];
+    if (avatar) html = html.replace(/<link rel="preload" as="image"[^>]*>/,
+      `<link rel="preload" as="image" type="image/webp" href="${avatar}" fetchpriority="high" />`);
   }
   writeFileSync(join(dist, flat), html);
   if (flat !== nested) {
@@ -123,6 +119,18 @@ for (const { path, noindex } of routes) {
 }
 
 if (locations.length !== routes.filter((route) => !route.noindex).length) throw new Error("Unexpected sitemap entries.");
+// Style standalone HTML in the published copy only. Do not rewrite verification,
+// redirect stubs, or files already replaced by a prerendered route.
+for (const file of readdirSync('public', { recursive: true })) {
+  if (!file.endsWith('.html') || !existsSync(join(dist, file))) continue;
+  const target = join(dist, file);
+  const html = read(target);
+  if (!/<html\b/i.test(html) || !/<\/head>/i.test(html) || /data-proboy-route=|http-equiv=["']?refresh/i.test(html)) continue;
+  const kind = file === 'showcase/index.html' ? 'hub' : /^showcase\/[^/]+\/index.html$/.test(file) ? 'page' : 'tool';
+  writeFileSync(target, html.replace(/<html\b/i, `<html data-portfolio-shell="${kind}"`)
+    .replace(/<\/head>/i, '<link rel="stylesheet" href="/studio-shell.css"></head>'));
+}
+
 const card = readFileSync(join(dist, "images/og-shahan-ali.jpg"));
 if (card[0] !== 0xff || card[1] !== 0xd8) throw new Error("The required social card is not a JPEG.");
 let cardDimensions;
