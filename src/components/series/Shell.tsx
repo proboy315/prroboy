@@ -23,7 +23,7 @@ export function ProfileAvatar({ id, size = "md" }: { id: ProfileId; size?: "sm" 
   );
 }
 
-const DESKTOP_MENU = "(min-width: 1140px)";
+const DESKTOP_MENU = "(min-width: 980px)";
 
 /** Marks the section currently crossing the reading line. Runs only on the home page. */
 function useScrollSpy(enabled: boolean): HomeSectionId | "hero" {
@@ -65,6 +65,7 @@ function useScrollSpy(enabled: boolean): HomeSectionId | "hero" {
 
 export function SeriesNavbar({ currentPath }: { currentPath: string }) {
   const [solid, setSolid] = useState(false);
+  const [tucked, setTucked] = useState(true);
   const [mobile, setMobile] = useState(false);
   const content = useContent();
   const isHome = currentPath === "/";
@@ -73,7 +74,15 @@ export function SeriesNavbar({ currentPath }: { currentPath: string }) {
   const menuRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setSolid(window.scrollY > 28);
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setSolid(y > 80);
+      if (Math.abs(y - last) > 6 || y < 80) {
+        setTucked(y < 80 || y > last);
+        last = y;
+      }
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -144,19 +153,19 @@ export function SeriesNavbar({ currentPath }: { currentPath: string }) {
 
   return (
     <>
-      <header className={`site-header pf-header${opaque ? " is-solid" : ""}`}>
+      <header data-tucked={isHome && !mobile && tucked && solid ? "true" : undefined} className={`site-header pf-header${opaque ? " is-solid" : ""}`}>
         <div className="pf-head">
           <a href="/" onClick={onLink} className="pf-brand" aria-label={`${content.brand} — home`}>
-            <span className="pf-brand-mark" aria-hidden="true">P</span>
+            <svg width="40" height="40" viewBox="0 0 42 42" fill="currentColor" aria-hidden="true"><path d="M3 35 13 7h17c14 0 10 21-4 21h-8l3-8h5c4 0 6-6 2-6H18l-8 21Z"/><path d="M12 35h10l-3 5H9Z" fill="#ff591b"/></svg>
             <span className="pf-brand-word">
-              {content.brand}
+              {content.brand === "PROBOY" ? "ProBoy" : content.brand}
               <i aria-hidden="true">.</i>
             </span>
             <span className="pf-brand-sub">Full-stack developer</span>
           </a>
 
           <nav className="pf-nav" aria-label="Primary">
-            {HOME_NAV.map((item) => {
+            {HOME_NAV.filter(item => !["friends", "proboy-md"].includes(item.section)).map((item) => {
               const current = isHome && active === item.section;
               return (
                 <a
@@ -175,7 +184,7 @@ export function SeriesNavbar({ currentPath }: { currentPath: string }) {
 
           <div className="pf-head-actions">
             <a href="/#contact" onClick={onLink} className="pf-head-cta">
-              Let&apos;s talk <span aria-hidden="true">↗</span>
+              Let&apos;s Talk <Icon name="arrow" />
             </a>
             <button
               ref={burgerRef}
@@ -193,6 +202,10 @@ export function SeriesNavbar({ currentPath }: { currentPath: string }) {
         </div>
       </header>
 
+      {isHome && !mobile && <nav aria-label="Quick links" className={`quick-dock${tucked ? " tucked" : ""}`}>
+        {HOME_NAV.filter(item => ["hero","projects","demos"].includes(item.section)).map(item => <a key={item.href} href={item.href} onClick={onLink}>{item.label}</a>)}
+        <a href="/#contact" onClick={onLink}>Contact</a>
+      </nav>}
       {mobile && (
         <nav id="pf-mobile-nav" ref={menuRef} className="pf-menu" aria-label="Mobile" tabIndex={-1}>
           <ul className="pf-menu-list">
