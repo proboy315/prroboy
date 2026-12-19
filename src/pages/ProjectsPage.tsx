@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import Icon from "../components/Icon";
-import { Img } from "../components/Layout";
+import ProjectMark from "../components/ProjectMark";
 import { demos, info, site } from "../lib/data";
 import { usePublicProjects } from "../lib/studioStore";
 import { onLink } from "../lib/router";
@@ -126,18 +126,7 @@ export default function ProjectsPage() {
         {filtered.map((p) => (
           <li key={p.slug} className="group overflow-hidden rounded-2xl bg-ink-2 ring-1 ring-white/10 transition hover:ring-crimson-2/60">
             <a href={`/projects/${p.slug}`} onClick={onLink} className="block p-3 pb-0 sm:p-4 sm:pb-0">
-              <div className="screenshot-card">
-                <div className="screenshot-chrome" aria-hidden="true"><i /><i /><i /><span>/projects/{p.slug}</span></div>
-                <Img
-                  src={p.image}
-                  alt={`${p.title} interface screenshot`}
-                  width={1000}
-                  height={563}
-                  sizes="(max-width: 767px) 92vw, (max-width: 1279px) 46vw, 600px"
-                  loading="lazy"
-                  className="transition-transform duration-700 group-hover:scale-[1.02]"
-                />
-              </div>
+              <ProjectMark project={p} />
             </a>
             <div className="p-6">
               <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.24em]">
