@@ -391,6 +391,24 @@ export async function verifyGitHubAccess(token: string, owner: string, repo: str
   return { repo: repository, user, canPush: repository.permissions?.push !== false };
 }
 
+async function listPages<T>(token: string, path: string, signal: AbortSignal) {
+  const items: T[] = [];
+  for (let page = 1; ; page++) {
+    signal.throwIfAborted();
+    const batch = await gh<T[]>(token, `${path}${path.includes('?') ? '&' : '?'}per_page=100&page=${page}`);
+    items.push(...batch);
+    if (batch.length < 100) return items;
+  }
+}
+
+export function listRepositories(token: string, signal: AbortSignal) {
+  return listPages<RepoSummary>(token, '/user/repos?sort=full_name&direction=asc', signal);
+}
+
+export function listBranches(token: string, owner: string, repo: string, signal: AbortSignal) {
+  return listPages<{name: string}>(token, `${repoBase(owner, repo)}/branches`, signal);
+}
+
 /* ------------------------------------------------------------------ repository snapshot */
 
 export type GitHubTreeFile = { path: string; sha: string; size: number; mode: string };
