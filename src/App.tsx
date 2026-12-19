@@ -10,6 +10,7 @@ import { analyticsAllowed, getConsent, sendPageView, subscribeConsent } from "./
 import { isPreviewMode, useSiteConfig } from "./lib/siteConfig";
 import { AnnouncementPill, MaintenanceOverlay, PreviewBadge, PrivacyNotice, ScrollProgress } from "./components/SiteShell";
 import { BackToTop, SeriesFooter, SeriesNavbar } from "./components/series/Shell";
+import "./styles/studio-cover.css";
 import { ProfileGate } from "./components/series/Gate";
 import { useGate } from "./components/series/profile";
 
