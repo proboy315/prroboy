@@ -146,6 +146,7 @@ export function StorefrontEngine({
   brand,
   tagline,
   items,
+  display,
   variantLabel = "Option",
   freeShippingThreshold = 200,
   shippingCost = 18,
@@ -157,6 +158,7 @@ export function StorefrontEngine({
   brand: string;
   tagline: string;
   items: StoreItem[];
+  display?: "wardrobe" | "stride";
   variantLabel?: string;
   freeShippingThreshold?: number;
   shippingCost?: number;
@@ -165,6 +167,8 @@ export function StorefrontEngine({
   headerSlot?: ReactNode;
   extraSection?: ReactNode;
 }) {
+  const [spotlight, focusItem] = useState(display === 'wardrobe' ? 4 : 0);
+  const model = items[spotlight];
   const [q, setQ] = useState("");
   const [cat, setCat] = useState("All");
   const [sort, setSort] = useState<"featured" | "price-asc" | "price-desc">("featured");
@@ -253,10 +257,19 @@ export function StorefrontEngine({
 
   return (
     <>
-      <header className="d-hero">
+      {display ? <header className={`shop-window ${display}`}>
+        <div className="window-copy"><small>{display==='stride'?'Performance series / 01':'The capsule wardrobe'}</small><h1>{brand}</h1><p>{tagline}</p>
+          <h2 aria-live="polite">{model.name} · ${model.price}</h2>
+          <div className="d-variant-row" role="group" aria-label={variantLabel}>{model.variants.map(v=><button type="button" key={v} className={getChosenVariant(model)===v?'is-on':''} aria-pressed={getChosenVariant(model)===v} onClick={()=>setSelectedVariants({...selectedVariants,[model.id]:v})}>{v}</button>)}</div>
+          <Btn onClick={()=>add(model)}>Add to bag</Btn>
+        </div>
+        <div className="shop-display"><div className="product-float"><img key={model.id} src={model.image} alt={model.name}/></div>
+          <div className="product-rack" role="group" aria-label="Select product">{items.map((p,i)=><button key={p.id} aria-pressed={spotlight===i} onClick={()=>focusItem(i)}><img src={p.image} alt={p.name}/></button>)}</div>
+        </div>
+      </header> : <header className="d-hero">
         <h1>{brand}</h1>
         <p>{tagline}</p>
-      </header>
+      </header>}
 
       {headerSlot}
 
