@@ -347,6 +347,13 @@
       "header": true
     },
     {
+      "id": "friends",
+      "label": "Friends",
+      "icon": "users",
+      "href": "/friends",
+      "header": true
+    },
+    {
       "id": "contact",
       "label": "Contact",
       "icon": "mail",
