@@ -1,3 +1,5 @@
+import ProjectMark from "../ProjectMark";
+import { studioAvatar, fallbackAvatar } from "../../lib/imageFallback";
 import type { CSSProperties, ReactNode } from "react";
 import { demos, gallery, info, services, type Project, type ServiceDetail } from "../../lib/data";
 import type { StudioContent } from "../../lib/studioStore";
@@ -6,7 +8,6 @@ import writingPicksRaw from "../../data/writing-picks.json";
 import { onLink } from "../../lib/router";
 import ContactForm from "../ContactForm";
 import Icon from "../Icon";
-import { Img } from "../Layout";
 
 
 const FAQ_IDS = [
@@ -168,7 +169,7 @@ export function AboutSection({ content }: { content: StudioContent }) {
 
           <aside className="pf-card pf-profile" aria-label={`Quick profile of ${content.name}`}>
             <div className="pf-profile-top">
-              <picture className="pf-profile-avatar"><img src="/images/proboy-studio.webp" alt={`${content.name} (${content.brand}) avatar`} width="68" height="68" loading="lazy" /></picture>
+              <picture className="pf-profile-avatar"><img src={studioAvatar} onError={fallbackAvatar} alt={`${content.name} (${content.brand}) avatar`} width="68" height="68" loading="lazy" /></picture>
               <div className="pf-profile-id">
                 <p className="pf-profile-name">{content.name}</p>
                 <p className="pf-profile-role">{content.role} · {content.brand}</p>
@@ -364,15 +365,7 @@ export function ProjectsSection({
                 onClick={onLink}
                 aria-label={`View ${featured.title}`}
               >
-                <Img
-                  src={featured.image}
-                  alt={`${featured.title} — ${featured.category} project cover`}
-                  width={1000}
-                  height={563}
-                  sizes="(max-width: 899px) 92vw, 52vw"
-                  loading="lazy"
-                  className="pf-project-shot"
-                />
+                <ProjectMark project={featured} />
               </a>
               <div className="pf-project-body">
                 <div className="pf-project-meta">
@@ -413,15 +406,7 @@ export function ProjectsSection({
                       onClick={onLink}
                       aria-label={`View ${project.title}`}
                     >
-                      <Img
-                        src={project.image}
-                        alt={`${project.title} — ${project.category} project cover`}
-                        width={1000}
-                        height={563}
-                        sizes="(max-width: 639px) 92vw, (max-width: 999px) 46vw, 30vw"
-                        loading="lazy"
-                        className="pf-project-shot"
-                      />
+                      <ProjectMark project={project} />
                     </a>
                     <div className="pf-project-body">
                       <div className="pf-project-meta">
