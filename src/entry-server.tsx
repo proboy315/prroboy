@@ -12,6 +12,8 @@ import { docSeo } from "./pages/BotDocs";
 import { botLd, breadcrumbLd, certificateLd, demoLd, faqLd, personLd, profilePageLd, projectLd, resolveOgImage, serviceLd, websiteLd } from "./lib/seo";
 import { botFaq } from "./data/botSource";
 import { commandMeta } from "./components/CommandDirectory";
+import { FRIENDS_PAGE_DESCRIPTION, FRIENDS_PAGE_PATH, FRIENDS_PAGE_TITLE, friendsLd } from "./lib/friends";
+import { ADMIN_PAGE_DESCRIPTION, ADMIN_PAGE_TITLE } from "./lib/githubAdmin";
 import { normalizePath, preloadRoute } from "./routes/routeMap";
 
 export type RouteMeta = {
@@ -242,6 +244,20 @@ export function getPrerenderRoutes(): RouteMeta[] {
       ],
     },
     {
+      path: FRIENDS_PAGE_PATH,
+      title: FRIENDS_PAGE_TITLE,
+      description: FRIENDS_PAGE_DESCRIPTION,
+      ogType: "website",
+      jsonLd: [
+        breadcrumbLd([
+          ["Home", "/"],
+          ["Friends", FRIENDS_PAGE_PATH],
+        ]),
+        personLd(),
+        friendsLd(),
+      ],
+    },
+    {
       path: "/contact",
       title: `Contact Shahan Ali | Web, Bots & Shopify`,
       description: `Contact Shahan Ali (PROBOY) about web apps, WhatsApp bots, Shopify stores or AI tools. Use the form, email or WhatsApp.`,
@@ -321,8 +337,8 @@ export function getPrerenderRoutes(): RouteMeta[] {
     },
     {
       path: "/admin",
-      title: `Admin Control Panel | ${info.brand}`,
-      description: "Private GitHub-backed admin panel for managing SEO, OG tags, projects, public folder code, and Liquid Glass theme.",
+      title: ADMIN_PAGE_TITLE,
+      description: ADMIN_PAGE_DESCRIPTION,
       ogType: "website",
       noindex: true,
       jsonLd: [],
@@ -387,16 +403,16 @@ export function getPrerenderRoutes(): RouteMeta[] {
     `<description>${escapeXml("Source-checked articles by Shahan Ali (PROBOY): ProBoy-MD architecture, web development and automation.")}</description>` +
     `<language>en</language><atom:link href="${escapeXml(`${site}/feed.xml`)}" rel="self" type="application/rss+xml" />\n${feedItems.join("\n")}\n</channel></rss>\n`);
 
-  // llms-full.txt: the curated llms.txt index plus the full list of published articles with summaries.
+  // llms-full.txt: the generated full public content index (projects, friends, services, articles, docs),
+  // produced from src/data before Vite runs. Falls back to the curated llms.txt if that file is absent.
   const llmsBase = fs.readFileSync(path.resolve("public/llms.txt"), "utf8").trimEnd();
-  const articleLines = [...articles]
-    .sort((a, b) => String(b.publishedAt).localeCompare(String(a.publishedAt)))
-    .map(a => `- [${a.title}](${site}/blog/${a.slug}) — published ${a.publishedAt}, updated ${a.updatedAt}. ${a.summary}`);
+  const llmsFullPath = path.resolve("public/llms-full.txt");
+  const llmsFullBase = fs.existsSync(llmsFullPath) ? fs.readFileSync(llmsFullPath, "utf8").trimEnd() : "";
   fs.writeFileSync(path.resolve("dist/llms-full.txt"),
-    `${llmsBase}\n\n## Blog articles (full list with summaries)\n${articleLines.join("\n")}\n\n## Feeds\n- [RSS feed](${site}/feed.xml)\n- [Sitemap](${site}/sitemap.xml)\n`);
+    `${llmsFullBase || llmsBase}\n\n## Feeds\n- [RSS feed](${site}/feed.xml)\n- [Sitemap](${site}/sitemap.xml)\n`);
 
   const sourceFor = (route: string): string[] => {
-    if (route === "/") return ["src/pages/Home.tsx", "src/components/Hero.tsx"];
+    if (route === "/") return ["src/pages/Home.tsx", "src/components/home/HomeHero.tsx", "src/components/home/HomeSections.tsx"];
     if (route === "/services") return ["src/pages/Services.tsx", "src/data/services.json"];
     if (route.startsWith("/services/")) return ["src/pages/Services.tsx", "src/components/ServiceProofs.tsx", "src/data/services.json"];
     if (route === "/projects") return ["src/pages/ProjectsPage.tsx", "src/data/projects.json"];
@@ -412,7 +428,8 @@ export function getPrerenderRoutes(): RouteMeta[] {
     if (route === "/press") return ["src/pages/Press.tsx", "src/data/press.ts"];
     if (route === "/mentions") return ["src/pages/Mentions.tsx", "src/data/mentions.ts"];
     if (route === "/privacy") return ["src/pages/Privacy.tsx"];
-    if (route === "/admin") return ["src/pages/Admin.tsx"];
+    if (route === "/friends") return ["src/pages/Friends.tsx", "src/data/friends.json"];
+    if (route === "/admin") return ["src/pages/GitHubAdmin.tsx", "src/lib/githubAdmin.ts"];
     return ["src/pages/Detail.tsx"];
   };
   fs.writeFileSync(path.resolve("dist/.prerender-routes.json"), JSON.stringify(routes.map((route) => ({
