@@ -94,6 +94,26 @@ export default function App({ path, page }: { path: string; page: ReactElement }
     };
     const main = document.getElementById("main");
     if (main) observe(main);
+
+    // Only animate content entering after the initial paint. Keep SSR and deep links visible.
+    const chapters = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        const el = entry.target;
+        if (!entry.isIntersecting) {
+          el.classList.remove("folio-enter");
+          el.classList.add("folio-ready");
+        } else if (el.classList.contains("folio-ready")) {
+          el.classList.replace("folio-ready", "folio-enter");
+          if (!el.classList.contains("pf-section")) chapters.unobserve(el);
+        }
+      }
+    });
+    if (main?.hasAttribute("data-folio")) {
+      main.querySelectorAll(
+        ".pf-section, .pf-friend-li, #friends-grid-heading + ul > li, " +
+        ":is(.sr-page, .reading-shell, .pmd) section:not(section section, .pmd-hero), .reading-list > article"
+      ).forEach((section) => chapters.observe(section));
+    }
     const changes = new MutationObserver((records) =>
       records.forEach((record) =>
         record.addedNodes.forEach((node) => {
@@ -103,6 +123,7 @@ export default function App({ path, page }: { path: string; page: ReactElement }
     );
     if (main) changes.observe(main, { childList: true, subtree: true });
     return () => {
+      chapters.disconnect();
       changes.disconnect();
       io.disconnect();
     };
@@ -134,7 +155,7 @@ export default function App({ path, page }: { path: string; page: ReactElement }
           Skip to content
         </a>
         <SeriesNavbar currentPath={path} />
-        <main id="main" tabIndex={-1} className="relative z-10">
+        <main id="main" tabIndex={-1} className="relative z-10" data-folio={path.startsWith("/demos") ? undefined : ""}>
           {page}
         </main>
         <SeriesFooter />
