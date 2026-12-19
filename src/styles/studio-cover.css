@@ -22,7 +22,7 @@ html body .site-header.pf-header,html body .site-header.pf-header.is-solid,html[
 .pf-home .pf-paper{--pf-bg:#faf9f6;--pf-card:#fff;--pf-accent:#bf4008;--pf-accent-soft:#ff570d12}.pf-home .pf-dark{--pf-bg:#161616;--pf-card:#202020;--pf-accent:#ff783e;--pf-accent-soft:#ff780e1a}.pf-home .pf-section{font-family:Jakarta,sans-serif;scroll-margin-top:0}.pf-home .pf-wrap{width:var(--studio-width)}.pf-home .pf-card{border-radius:22px}.pf-home .pf-card-lift:hover{transform:perspective(1200px) translateY(-7px) rotateX(2deg)}.pf-home .pf-section h2{font-family:Jakarta,sans-serif;letter-spacing:-.055em;text-transform:none;font-weight:800;font-size:clamp(40px,5.5vw,82px);line-height:1.08}
 @keyframes studio-slide{to{transform:translateX(-50%)}}@keyframes tile-bob{to{translate:0 -10px;rotate:4deg}}
 @media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
- body:not([data-studio-motion=off]) .pf-home .pf-section>.pf-wrap{animation:studio-open linear both;animation-timeline:view();animation-range:entry 0% entry 35%}
+ html:not([data-motion=off]) body:not([data-studio-motion=off]) .pf-home .pf-section>.pf-wrap{animation:studio-open linear both;animation-timeline:view();animation-range:entry 0% entry 35%}
  .pf-home .pf-section:nth-child(3n){--start:translateX(4vw)}.pf-home .pf-section:nth-child(3n + 1){--start:perspective(1400px) rotateX(9deg) scale(.95)}
  @keyframes studio-open{from{opacity:.35;transform:var(--start,translateY(55px))}to{opacity:1;transform:none}}
 }}
@@ -100,3 +100,54 @@ a:hover>.project-mark svg{transform:scale(1.06)}
 #main .pmd-hero :is(.pmd-byline,.pmd-byline span){color:#41413f}
 #main .pmd-glow{background:radial-gradient(ellipse at center,#ff591b19,transparent 70%)}
 #main .sr-page .aspect-video:has(.sr-scan) :is(.text-bone,[class*="text-bone/"]){color:white!important;text-shadow:0 1px 6px #0009}
+
+/* Keep editorial pages and profile placeholders on the Studio palette. */
+#main[data-folio] .reading-shell {
+  & :is(.reading-list article p, .reading-muted, .reading-tags, .reading-meta, .reading-crumbs, .reading-toc strong, .reading-filters button:not([aria-pressed=true]), .reading-empty button) { color: #50504d !important; }
+  & :is(.reading-filters button:not([aria-pressed=true]), .reading-empty button):hover { background: #ff591c18; }
+  & :is(.reading-answer, .reading-callout) { border-left-color: var(--studio-orange); }
+  & :is(.press-bio, .press-assets li, .press-profiles li, .press-mentions li, .reading-copy) { background: white; border-color: #19191929; border-radius: 22px; color: var(--studio-black); }
+  & :is(.press-fact-value, .press-bio h3, .press-fact dt, .press-fact-note, .press-mention-meta) { color: #484844; }
+}
+#main[data-folio] .pmd :is(.pmd-kicker > span, .pmd-btn.primary) { background: #bf4008; box-shadow: none; }
+#main[data-folio] .pmd section:not(.pmd-hero) :is(.pmd-kicker, a:not(.pmd-btn)) { color: #ff905e; }
+#main[data-folio] .pf-friend-mono,
+#main[data-folio] #friends-grid-heading + ul li > .relative > div[aria-hidden] {
+  background: radial-gradient(ellipse at top left, #70351e, #191919 75%) !important;
+  color: var(--studio-paper);
+  & span { color: inherit !important; }
+}
+
+/* Entrance effects never hide content while waiting for JS or change layout. */
+@keyframes folio-rise {
+  from { opacity: .48; translate: 0 24px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes folio-sweep {
+  0% { transform: scaleX(0); }
+  65% { opacity: 1; }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="off"]) body:not([data-studio-motion="off"]) #main[data-folio] {
+    .pf-section.folio-enter::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      inset: 0 0 auto;
+      height: 3px;
+      background: var(--pf-accent, var(--pf-crimson));
+      transform-origin: left;
+      animation: folio-sweep 1.15s var(--pf-ease) both;
+    }
+    .pf-section:nth-child(even)::after { transform-origin: right; }
+    .folio-enter:not(.pf-section):not(:focus-within) {
+      animation: folio-rise .78s var(--pf-ease) backwards;
+    }
+    @supports not (animation-timeline: view()) {
+      .pf-section.folio-enter > .pf-wrap { animation: folio-rise .85s var(--pf-ease) backwards; }
+    }
+    li.folio-enter:nth-child(3n + 2) { animation-delay: 65ms; }
+    li.folio-enter:nth-child(3n) { animation-delay: 130ms; }
+  }
+}
