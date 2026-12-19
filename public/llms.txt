@@ -2,7 +2,7 @@
 
 > Shahan Ali, known online as PROBOY (proboy315, shahan315, itx_proboy), is a full-stack and frontend developer based in Burewala, Punjab, Pakistan. He builds React and Node.js applications, the open-source ProBoy-MD WhatsApp bot, Shopify Liquid storefronts, and Gemini AI integrations. Official website: https://shahan.is-a.dev/
 
-<!-- Generated from the repository's projects, services, articles and documentation on 2026-12-16. -->
+<!-- Generated from the repository's projects, services, articles and documentation on 2026-12-18. -->
 
 ## Identity
 
@@ -56,6 +56,15 @@ No. This profile belongs only to Shahan Ali (PROBOY / proboy315 / shahan315), th
 - [ProBoy Encrypt & Decrypt](https://shahan.is-a.dev/projects/proboy-encrypt-decrypt) — Browser-native Web Crypto AES-256-GCM encryption suite with PBKDF2 key derivation, PNG LSB image steganography, and local encrypted history vault.
 - [ProBoy JS Obfuscator](https://shahan.is-a.dev/projects/proboy-js-obfuscator) — Client-side JavaScript code transformation utility for identifier mangling, string encoding, and local download without uploading source files.
 - [ProBoy-SiM_Database](https://shahan.is-a.dev/projects/proboy-sim-database) — Archived notes about a lookup concept. It is not used as proof of a working database, backend, or third-party data access.
+
+## Friends & developer network (5)
+These are friends of Shahan Ali (PROBOY), described briefly and factually. Each card on the Friends page links to the profile its owner publishes.
+- [Muhammad Saqib](https://www.mrsaqib.me/) (Full-Stack Developer · AI & Cyber Security) — https://www.mrsaqib.me/. Full-stack developer and AI builder from Gojra, Faisalabad (Mr Saqib / Saqib 242). He builds Next.js web and mobile apps, backend systems, technical SEO and cyber-security work, and publishes his portfolio at mrsaqib.me.
+- [Muhammad Kashif Sultan](https://shaheeninfo.vercel.app/) (Creative Developer · Owner, Shaheen TV Developers) — https://shaheeninfo.vercel.app/. Creative developer and owner of Shaheen TV Developers. His website is a personal profile with his photo, projects, social links and the Shaheen web network.
+- [ArslanMD Official](https://github.com/Arslan-MD) (Open-source developer · GitHub) — https://github.com/Arslan-MD. Open-source developer and a good friend of PROBOY. His code and public repositories live on GitHub; he does not have a portfolio website yet.
+- [Shah Meer](https://syed-meer-about.vercel.app/) (Engineer at NUCTECH · SAPT Kemari Port, Karachi · Creator of VENOM) — https://syed-meer-about.vercel.app/. Shah Meer (SY3D-ME3R) is an engineer at NUCTECH, working at SAPT (South Asia Pakistan Terminals), Kemari Port, Karachi. He is also a self-taught WhatsApp bot developer and the creator of the VENOM WhatsApp bot and its pairing website.
+- [Rahman Tech](https://shahan.is-a.dev/friends). Owner of Rahman MD Bot and a friend of PROBOY. The bot is still being built and is not available to the public yet, so there is no public project link to share at the moment. Channel: RαԋɱαԳ τєϲн.
+Friends page: https://shahan.is-a.dev/friends
 
 ## Services
 - [React & Node.js Full-Stack Development](https://shahan.is-a.dev/services/full-stack-web-development) — Shahan Ali (PROBOY) builds React, TypeScript, and Node.js full-stack apps with REST APIs, authentication, and MySQL, Firestore, or Redis databases.
