@@ -22,7 +22,7 @@ export const HOME_NAV: { label: string; href: string; section: HomeSectionId | "
   { label: "About", href: "/#about", section: "about" },
   { label: "Services", href: "/#services", section: "services" },
   { label: "Projects", href: "/#projects", section: "projects" },
-  { label: "Demos", href: "/#demos", section: "demos" },
+  { label: "Showcase", href: "/#demos", section: "demos" },
   { label: "ProBoy-MD", href: "/#proboy-md", section: "proboy-md" },
   { label: "Blog", href: "/#blog", section: "blog" },
   { label: "Friends", href: "/#friends", section: "friends" },
