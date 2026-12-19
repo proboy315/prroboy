@@ -1,10 +1,12 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import Icon from "../Icon";
-import { info, socials } from "../../lib/data";
+import { socials } from "../../lib/data";
+import { HOME_NAV, HOME_SECTION_IDS, type HomeSectionId } from "../../lib/sections";
 import { useContent } from "../../lib/studioStore";
 import { requestIntroReplay } from "../../lib/intro";
-import { navigate, onLink } from "../../lib/router";
-import { setProfile, useProfile, viewerProfiles, type ProfileId } from "./profile";
+import { onLink } from "../../lib/router";
+import { viewerProfiles, type ProfileId } from "./profile";
+import "../../styles/folio.css";
 
 export function ProfileAvatar({ id, size = "md" }: { id: ProfileId; size?: "sm" | "md" }) {
   const profile = viewerProfiles.find((p) => p.id === id) ?? viewerProfiles[0];
@@ -21,149 +23,199 @@ export function ProfileAvatar({ id, size = "md" }: { id: ProfileId; size?: "sm" 
   );
 }
 
-export function SeriesNavbar({ currentPath }: { currentPath: string }) {
-  const [solid, setSolid] = useState(false);
-  const [menu, setMenu] = useState(false);
-  const [mobile, setMobile] = useState(false);
-  const profile = useProfile();
-  const content = useContent();
-  const menuRef = useRef<HTMLDivElement>(null);
+const DESKTOP_MENU = "(min-width: 1140px)";
+
+/** Marks the section currently crossing the reading line. Runs only on the home page. */
+function useScrollSpy(enabled: boolean): HomeSectionId | "hero" {
+  const [active, setActive] = useState<HomeSectionId | "hero">("hero");
+  const signature = HOME_SECTION_IDS.join("|");
 
   useEffect(() => {
-    const onScroll = () => setSolid(window.scrollY > 40);
+    if (!enabled) {
+      setActive("hero");
+      return;
+    }
+    const ids = signature.split("|");
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const line = Math.min(window.innerHeight * 0.34, 260);
+      let next: HomeSectionId | "hero" = "hero";
+      for (const id of ids) {
+        const element = document.getElementById(id);
+        if (element && element.getBoundingClientRect().top <= line) next = id as HomeSectionId;
+      }
+      setActive((previous) => (previous === next ? previous : next));
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, [enabled, signature]);
+
+  return active;
+}
+
+export function SeriesNavbar({ currentPath }: { currentPath: string }) {
+  const [solid, setSolid] = useState(false);
+  const [mobile, setMobile] = useState(false);
+  const content = useContent();
+  const isHome = currentPath === "/";
+  const active = useScrollSpy(isHome);
+  const burgerRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const onScroll = () => setSolid(window.scrollY > 28);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // A new page starts with the menu closed.
   useEffect(() => {
-    setMenu(false);
     setMobile(false);
   }, [currentPath]);
 
+  // The mobile menu covers the page: lock page scroll, make the content behind it inert,
+  // move focus into the panel and close it on Escape or when the desktop layout returns.
   useEffect(() => {
-    if (!menu) return;
-    const close = (e: PointerEvent) => {
-      if (!menuRef.current?.contains(e.target as Node)) setMenu(false);
+    if (!mobile) return;
+    const root = document.documentElement;
+    const previousOverflow = root.style.overflow;
+    const main = document.getElementById("main");
+    const media = window.matchMedia(DESKTOP_MENU);
+    root.style.overflow = "hidden";
+    main?.setAttribute("inert", "");
+    menuRef.current?.focus({ preventScroll: true });
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMobile(false);
+        burgerRef.current?.focus();
+      }
     };
-    window.addEventListener("pointerdown", close);
-    return () => window.removeEventListener("pointerdown", close);
-  }, [menu]);
+    const onBreakpoint = (event: MediaQueryListEvent) => {
+      if (event.matches) setMobile(false);
+    };
+    window.addEventListener("keydown", onKey);
+    media.addEventListener?.("change", onBreakpoint);
+    return () => {
+      root.style.overflow = previousOverflow;
+      main?.removeAttribute("inert");
+      window.removeEventListener("keydown", onKey);
+      media.removeEventListener?.("change", onBreakpoint);
+    };
+  }, [mobile]);
 
-  const links = info.nav.filter((item) => item.header);
-  const isActive = (href: string) => (href === "/" ? currentPath === "/" : currentPath === href || currentPath.startsWith(`${href}/`));
-  const current = viewerProfiles.find((p) => p.id === profile) ?? viewerProfiles[0];
+  const opaque = solid || mobile || !isHome;
 
-  const pick = (id: ProfileId) => {
-    setProfile(id);
-    setMenu(false);
-    if (window.location.pathname !== "/") navigate("/");
+  // Same-page hash links are handled here so the scroll lock is released before scrolling.
+  // Cross-page links, query changes and new-tab clicks keep the normal onLink behaviour.
+  const handleMenuClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    const anchor = event.currentTarget;
+    const url = new URL(anchor.href, window.location.href);
+    const samePage =
+      url.origin === window.location.origin &&
+      url.pathname === window.location.pathname &&
+      url.search === window.location.search;
+    setMobile(false);
+    if (samePage && url.hash) {
+      event.preventDefault();
+      document.documentElement.style.overflow = "";
+      const target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+      const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+      if (target) {
+        requestAnimationFrame(() => target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }));
+      }
+      if (window.location.hash !== url.hash) {
+        window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+      }
+      return;
+    }
+    onLink(event);
   };
 
   return (
-    <header className="site-header fixed inset-x-0 top-0 z-[60]">
-      <div
-        className={`gutter flex h-16 items-center justify-between gap-6 transition-[background,backdrop-filter] duration-500 md:h-[72px] ${
-          solid || mobile ? "bg-ink/85 backdrop-blur-xl" : "bg-gradient-to-b from-black/80 to-transparent"
-        }`}
-      >
-        <div className="flex items-center gap-8 lg:gap-10">
-          <a href="/" onClick={onLink} className="flex items-baseline gap-2" aria-label={`${content.brand} home`}>
-            <span className="font-display text-[28px] leading-none tracking-[0.04em] text-crimson">{content.brand}</span>
-            <span className="text-[9px] font-bold tracking-[0.36em] text-mist">DEVELOPER PORTFOLIO</span>
+    <>
+      <header className={`site-header pf-header${opaque ? " is-solid" : ""}`}>
+        <div className="pf-head">
+          <a href="/" onClick={onLink} className="pf-brand" aria-label={`${content.brand} — home`}>
+            <span className="pf-brand-mark" aria-hidden="true">P</span>
+            <span className="pf-brand-word">
+              {content.brand}
+              <i aria-hidden="true">.</i>
+            </span>
+            <span className="pf-brand-sub">Full-stack developer</span>
           </a>
-          <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary">
-            {links.map((item) => (
-              <a
-                key={item.id}
-                href={item.href}
-                onClick={onLink}
-                aria-current={isActive(item.href) ? "page" : undefined}
-                className={`relative py-1 text-[13px] font-medium transition ${isActive(item.href) ? "text-bone" : "text-mist hover:text-bone"}`}
-              >
-                {item.label}
-                {isActive(item.href) && <span aria-hidden="true" className="absolute inset-x-0 -bottom-0.5 h-[2px] bg-crimson-2" />}
-              </a>
-            ))}
-          </nav>
-        </div>
 
-        <div className="flex items-center gap-3">
-          <a
-            href="/contact"
-            onClick={onLink}
-            className="hidden rounded-full border border-white/15 px-4 py-1.5 text-xs font-semibold tracking-[0.14em] text-bone transition hover:border-crimson-2 hover:text-crimson-2 sm:block"
-          >
-            LET&apos;S BUILD
-          </a>
-          <div className="relative" ref={menuRef}>
+          <nav className="pf-nav" aria-label="Primary">
+            {HOME_NAV.map((item) => {
+              const current = isHome && active === item.section;
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={onLink}
+                  className="pf-navlink"
+                  data-active={current ? "true" : undefined}
+                  aria-current={current ? "location" : undefined}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
+          </nav>
+
+          <div className="pf-head-actions">
+            <a href="/#contact" onClick={onLink} className="pf-head-cta">
+              Let&apos;s talk <span aria-hidden="true">↗</span>
+            </a>
             <button
+              ref={burgerRef}
               type="button"
-              onClick={() => setMenu((value) => !value)}
-              aria-haspopup="menu"
-              aria-expanded={menu}
-              aria-label={`Section priority: ${current.name}. Change preference`}
-              className="flex items-center gap-2 rounded-md p-1"
+              className="pf-burger"
+              aria-label={mobile ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={mobile}
+              aria-controls="pf-mobile-nav"
+              onClick={() => setMobile((value) => !value)}
             >
-              <ProfileAvatar id={profile} size="sm" />
-              <span aria-hidden="true" className={`text-[10px] text-mist transition-transform ${menu ? "rotate-180" : ""}`}>
-                ▼
-              </span>
+              <span aria-hidden="true" />
+              <span aria-hidden="true" />
             </button>
-            {menu && (
-              <div
-                role="menu"
-                className="absolute right-0 top-12 w-64 origin-top-right rounded-xl border border-white/10 bg-ink-2/95 p-2 shadow-2xl backdrop-blur-xl"
-              >
-                <p className="px-3 pb-2 pt-1 text-[10px] font-semibold tracking-[0.24em] text-smoke">VIEW PREFERENCES</p>
-                {viewerProfiles.map((item) => (
-                  <button
-                    key={item.id}
-                    role="menuitem"
-                    type="button"
-                    onClick={() => pick(item.id)}
-                    className={`flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left transition hover:bg-white/5 ${
-                      item.id === profile ? "bg-white/[0.06]" : ""
-                    }`}
-                  >
-                    <ProfileAvatar id={item.id} size="sm" />
-                    <span>
-                      <span className="block text-sm text-bone">{item.name}</span>
-                      <span className="block text-[11px] text-smoke">{item.blurb}</span>
-                    </span>
-                  </button>
-                ))}
-              </div>
-            )}
           </div>
-          <button
-            type="button"
-            className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 lg:hidden"
-            aria-label={mobile ? "Close menu" : "Open menu"}
-            aria-expanded={mobile}
-            onClick={() => setMobile((value) => !value)}
-          >
-            <span className={`block h-0.5 w-5 bg-bone transition-transform ${mobile ? "translate-y-[4px] rotate-45" : ""}`} />
-            <span className={`block h-0.5 w-5 bg-bone transition-transform ${mobile ? "-translate-y-[4px] -rotate-45" : ""}`} />
-          </button>
         </div>
-      </div>
+      </header>
 
       {mobile && (
-        <nav aria-label="Mobile" className="gutter border-b border-white/5 bg-ink/95 pb-6 pt-2 backdrop-blur-xl lg:hidden">
-          {links.map((item) => (
-            <a
-              key={item.id}
-              href={item.href}
-              onClick={onLink}
-              className={`block py-2 font-display text-3xl tracking-wide ${isActive(item.href) ? "text-crimson-2" : "text-bone"}`}
-            >
-              {item.label}
-            </a>
-          ))}
+        <nav id="pf-mobile-nav" ref={menuRef} className="pf-menu" aria-label="Mobile" tabIndex={-1}>
+          <ul className="pf-menu-list">
+            {HOME_NAV.map((item, index) => (
+              <li key={item.href} className="pf-menu-item">
+                <a
+                  href={item.href}
+                  onClick={handleMenuClick}
+                  aria-current={isHome && active === item.section ? "location" : undefined}
+                >
+                  <span className="pf-menu-num" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div className="pf-menu-foot">
+            <a href={`mailto:${content.email}`} className="pf-menu-mail">{content.email}</a>
+            <p className="pf-menu-note">{content.location}</p>
+          </div>
         </nav>
       )}
-    </header>
+    </>
   );
 }
 
@@ -176,6 +228,7 @@ export function SeriesFooter() {
     ["Services", "/services"],
     ["Projects", "/projects"],
     ["Demos", "/demos"],
+    ["Friends", "/friends"],
   ];
   const more: [string, string][] = [
     ["ProBoy-MD", "/proboy-md"],
@@ -184,68 +237,70 @@ export function SeriesFooter() {
     ["Press", "/press"],
     ["Mentions", "/mentions"],
     ["Privacy", "/privacy"],
-    ["Owner studio", "/admin"],
+    ["Owner console", "/admin"],
   ];
-  const linkClass = "text-sm text-mist transition hover:text-bone";
+
   return (
-    <footer className="mt-24 border-t border-white/10 bg-ink-2/60">
-      <div className="gutter mx-auto grid max-w-[1440px] gap-10 py-16 lg:grid-cols-[minmax(0,1.5fr)_repeat(3,minmax(0,1fr))]">
-        <div>
-          <p className="font-display text-5xl leading-none text-crimson">{content.brand}</p>
-          <p className="mt-1 text-[10px] font-bold tracking-[0.36em] text-mist">FULL-STACK DEVELOPER</p>
-          <p className="mt-5 max-w-sm text-sm leading-relaxed text-mist">{content.heroDescription}</p>
-          <p className="mt-5 text-xs text-smoke">{content.location}</p>
+    <footer className="site-footer pf-footer mt-24">
+      <div className="pf-foot-wrap">
+        <div className="pf-foot-top">
+          <div>
+            <a href="/" onClick={onLink} className="pf-foot-word" aria-label={`${content.brand} — back to home`}>
+              {content.brand}
+              <i aria-hidden="true">.</i>
+            </a>
+            <p className="pf-foot-tag">{content.heroDescription}</p>
+            <a href={`mailto:${content.email}`} className="pf-foot-mail">{content.email}</a>
+            <p className="pf-foot-loc">{content.location}</p>
+          </div>
+
+          <div className="pf-foot-cols">
+            <div>
+              <h2 className="pf-foot-h">Explore</h2>
+              <ul className="pf-foot-list">
+                {explore.map(([label, href]) => (
+                  <li key={href}>
+                    <a href={href} onClick={onLink}>{label}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h2 className="pf-foot-h">More</h2>
+              <ul className="pf-foot-list">
+                {more.map(([label, href]) => (
+                  <li key={href}>
+                    <a href={href} onClick={onLink}>{label}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h2 className="pf-foot-h">Connect</h2>
+              <ul className="pf-foot-list">
+                {socials.map((social) => (
+                  <li key={social.id}>
+                    <a
+                      href={social.url}
+                      target={social.url.startsWith("http") ? "_blank" : undefined}
+                      rel={social.url.startsWith("http") ? "noopener noreferrer" : undefined}
+                    >
+                      {social.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </div>
-        <div>
-          <h2 className="text-[11px] font-bold uppercase tracking-[0.28em] text-smoke">Explore</h2>
-          <ul className="mt-4 space-y-2.5">
-            {explore.map(([label, href]) => (
-              <li key={href}>
-                <a href={href} onClick={onLink} className={linkClass}>
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <h2 className="text-[11px] font-bold uppercase tracking-[0.28em] text-smoke">More</h2>
-          <ul className="mt-4 space-y-2.5">
-            {more.map(([label, href]) => (
-              <li key={href}>
-                <a href={href} onClick={onLink} className={linkClass}>
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <h2 className="text-[11px] font-bold uppercase tracking-[0.28em] text-smoke">Connect</h2>
-          <ul className="mt-4 space-y-2.5">
-            {socials.map((social) => (
-              <li key={social.id}>
-                <a
-                  href={social.url}
-                  target={social.url.startsWith("http") ? "_blank" : undefined}
-                  rel={social.url.startsWith("http") ? "noopener noreferrer" : undefined}
-                  className={linkClass}
-                >
-                  {social.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-      <div className="gutter mx-auto flex max-w-[1440px] flex-wrap justify-between gap-3 border-t border-white/5 py-6 text-xs text-smoke">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+
+        <div className="pf-foot-bottom">
           <p>© {year} {content.name} ({content.brand}). All rights reserved.</p>
-          <button type="button" onClick={requestIntroReplay} className="text-[11px] font-semibold tracking-[0.14em] text-smoke underline decoration-white/15 underline-offset-4 transition hover:text-bone">
-            Replay intro
-          </button>
+          <div className="pf-foot-utils">
+            <button type="button" onClick={requestIntroReplay} className="pf-foot-replay">Replay intro</button>
+            <p>Built with React, TypeScript and Vite.</p>
+          </div>
         </div>
-        <p>Built with React, TypeScript and Vite.</p>
       </div>
     </footer>
   );
