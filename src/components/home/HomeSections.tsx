@@ -8,7 +8,7 @@ import ContactForm from "../ContactForm";
 import Icon from "../Icon";
 import { Img } from "../Layout";
 
-const PORTRAIT = "/images/shahan-ali-portrait";
+
 const FAQ_IDS = [
   "faq-who-is-shahan-ali",
   "faq-shahan-ali-identity",
@@ -146,6 +146,7 @@ export function AboutSection({ content }: { content: StudioContent }) {
           <div className="pf-about-copy">
             <p className="pf-quote" data-edit="about-emphasis">{content.introEmphasis}</p>
             <div className="pf-prose">
+              <p>I design and build full-stack apps, from the frontend to backend APIs and databases. For projects that fit free-tier limits, you pay only my project-based development fee, with no recurring hosting or database bill. I’ll flag any paid services or usage limits before we start.</p>
               {content.about.map((paragraph, index) => (
                 <p key={index} id={index === 0 ? "who-is-shahan-ali" : undefined}>{paragraph}</p>
               ))}
@@ -167,18 +168,7 @@ export function AboutSection({ content }: { content: StudioContent }) {
 
           <aside className="pf-card pf-profile" aria-label={`Quick profile of ${content.name}`}>
             <div className="pf-profile-top">
-              <picture className="pf-profile-avatar">
-                <source type="image/avif" srcSet={`${PORTRAIT}-480.avif 480w`} sizes="68px" />
-                <source type="image/webp" srcSet={`${PORTRAIT}-480.webp 480w`} sizes="68px" />
-                <img
-                  src={`${PORTRAIT}-480.jpg`}
-                  alt={`${content.name} (${content.brand})`}
-                  width={480}
-                  height={715}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </picture>
+              <picture className="pf-profile-avatar"><img src="/images/proboy-studio.webp" alt={`${content.name} (${content.brand}) avatar`} width="68" height="68" loading="lazy" /></picture>
               <div className="pf-profile-id">
                 <p className="pf-profile-name">{content.name}</p>
                 <p className="pf-profile-role">{content.role} · {content.brand}</p>
@@ -547,7 +537,8 @@ export function ProBoyMdSection({ project }: { project?: Project }) {
 /* ------------------------------------------------------------------ 06 demos */
 
 export function DemosSection() {
-  const featured = demos.filter((demo) => demo.featured && !demo.hidden).slice(0, 6);
+  const covers: Record<string,string> = { 'stride-lab':'stride-0', 'atelier-noir':'wardrobe-1', 'orbit-cinema':'cinema-0' };
+  const featured = demos.filter(demo => demo.featured && !demo.hidden).sort((a,b) => Number(!!covers[b.slug]) - Number(!!covers[a.slug]));
 
   return (
     <section id="demos" data-edit-section="demos" className="pf-section pf-paper pf-demos" aria-labelledby="demos-heading">
@@ -555,8 +546,8 @@ export function DemosSection() {
         <SectionIntro
           id="demos-heading"
           index="06"
-          kicker="Playground"
-          title="Live demos"
+          kicker="Live demos"
+          title="Interactive showcase"
           lead="Self-contained interface demonstrations with sample data only — not client deployments. Open any card to try the controls."
           editId="demos"
           action={<MoreLink href="/demos">All {demos.length} demos</MoreLink>}
@@ -572,6 +563,7 @@ export function DemosSection() {
               style={{ "--pf-a": demo.accent, "--pf-i": demo.ink } as CSSProperties}
             >
               <div className="pf-demo-art">
+                {covers[demo.slug] && <img className="shop-preview" src={`/images/${covers[demo.slug]}.webp`} alt="" loading="lazy"/>}
                 <div className="pf-demo-top">
                   <span className="pf-demo-index">{String(index + 1).padStart(2, "0")}</span>
                   <span className="pf-demo-cat">{demo.category}</span>
