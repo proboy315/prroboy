@@ -57,13 +57,14 @@ No. This profile belongs only to Shahan Ali (PROBOY / proboy315 / shahan315), th
 - [ProBoy JS Obfuscator](https://shahan.is-a.dev/projects/proboy-js-obfuscator) — Client-side JavaScript code transformation utility for identifier mangling, string encoding, and local download without uploading source files.
 - [ProBoy-SiM_Database](https://shahan.is-a.dev/projects/proboy-sim-database) — Archived notes about a lookup concept. It is not used as proof of a working database, backend, or third-party data access.
 
-## Friends & developer network (5)
+## Friends & developer network (6)
 These are friends of Shahan Ali (PROBOY), described briefly and factually. Each card on the Friends page links to the profile its owner publishes.
 - [Muhammad Saqib](https://www.mrsaqib.me/) (Full-Stack Developer · AI & Cyber Security) — https://www.mrsaqib.me/. Full-stack developer and AI builder from Gojra, Faisalabad (Mr Saqib / Saqib 242). He builds Next.js web and mobile apps, backend systems, technical SEO and cyber-security work, and publishes his portfolio at mrsaqib.me.
 - [Muhammad Kashif Sultan](https://shaheeninfo.vercel.app/) (Creative Developer · Owner, Shaheen TV Developers) — https://shaheeninfo.vercel.app/. Creative developer and owner of Shaheen TV Developers. His website is a personal profile with his photo, projects, social links and the Shaheen web network.
 - [ArslanMD Official](https://github.com/Arslan-MD) (Open-source developer · GitHub) — https://github.com/Arslan-MD. Open-source developer and a good friend of PROBOY. His code and public repositories live on GitHub; he does not have a portfolio website yet.
 - [Shah Meer](https://syed-meer-about.vercel.app/) (Engineer at NUCTECH · SAPT Kemari Port, Karachi · Creator of VENOM) — https://syed-meer-about.vercel.app/. Shah Meer (SY3D-ME3R) is an engineer at NUCTECH, working at SAPT (South Asia Pakistan Terminals), Kemari Port, Karachi. He is also a self-taught WhatsApp bot developer and the creator of the VENOM WhatsApp bot and its pairing website.
 - [Rahman Tech](https://shahan.is-a.dev/friends). Owner of Rahman MD Bot and a friend of PROBOY. The bot is still being built and is not available to the public yet, so there is no public project link to share at the moment. Channel: RαԋɱαԳ τєϲн.
+- [Abdul Rehman Rajpoot](https://abdulrehmanrajpoot-portfolio.vercel.app/) (Full-Stack Developer · Team RedX Founder) — https://abdulrehmanrajpoot-portfolio.vercel.app/. Abdul Rehman Rajpoot founded Team RedX and created REDX MINI BOT. His portfolio features his full-stack development work and bot projects.
 Friends page: https://shahan.is-a.dev/friends
 
 ## Services
