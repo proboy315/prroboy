@@ -3,7 +3,6 @@ import Icon from "../Icon";
 import { socials } from "../../lib/data";
 import { HOME_NAV, HOME_SECTION_IDS, type HomeSectionId } from "../../lib/sections";
 import { useContent } from "../../lib/studioStore";
-import { requestIntroReplay } from "../../lib/intro";
 import { onLink } from "../../lib/router";
 import { viewerProfiles, type ProfileId } from "./profile";
 import "../../styles/folio.css";
@@ -310,7 +309,6 @@ export function SeriesFooter() {
         <div className="pf-foot-bottom">
           <p>© {year} {content.name} ({content.brand}). All rights reserved.</p>
           <div className="pf-foot-utils">
-            <button type="button" onClick={requestIntroReplay} className="pf-foot-replay">Replay intro</button>
             <p>Built with React, TypeScript and Vite.</p>
           </div>
         </div>
