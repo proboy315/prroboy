@@ -35,3 +35,68 @@ html body .site-header.pf-header,html body .site-header.pf-header.is-solid,html[
 
 @media(max-width:800px){html body .site-header.pf-header{transition:translate .28s ease}html body .site-header.pf-header[data-tucked=true]:not(:focus-within){translate:0 -105%}}
 @media(prefers-reduced-motion:reduce){html body .site-header.pf-header,.quick-dock{transition:none}}
+
+/* Shared studio identity, scoped away from the owner console and product simulators. */
+.studio-actions>a.studio-secondary{color:#181818;border:1px solid #201e1b55;background:#ffffff40;box-shadow:none}
+.studio-actions>a.studio-secondary svg{rotate:90deg}
+.project-mark{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;aspect-ratio:16/9;width:100%;height:100%;border-radius:inherit;background:radial-gradient(circle,color-mix(in srgb,currentColor 11%,white),#f6f4ef);container-type:inline-size}
+.project-mark svg{width:19%;max-width:112px;transition:transform .35s}
+.project-mark strong{font:800 clamp(22px,7cqw,40px)/1.2 Jakarta,sans-serif;letter-spacing:-.06em;color:#181818}
+.project-mark strong span{margin-left:.21em;font-weight:500}
+a:hover>.project-mark svg{transform:scale(1.06)}
+.pf-home .pf-project-thumb{background:#f6f4ef}
+#main{--header-height:var(--pf-head)}
+#main:has(>.sr-page,>.reading-shell,>article.max-w-\[1220px\]){
+  --color-ink:#faf9f6;--color-ink-2:#fff;--color-ink-3:#f1efe9;--color-bone:#191919;--color-mist:#464643;--color-smoke:#5c5b59;
+  --color-crimson:#c54108;--color-crimson-2:#b43800;--font-display:Jakarta,sans-serif;
+  background:#faf9f6;color:#191919;font-family:Jakarta,sans-serif;min-height:80vh;
+  & :is(h1,h2,h3){font-family:Jakarta,sans-serif;line-height:1.13;letter-spacing:-.04em;font-weight:800;text-wrap:balance;overflow-wrap:anywhere}
+  & h1{font-size:clamp(36px,5.25vw,80px);letter-spacing:-.06em;line-height:1.08;color:#191919}
+  & :is(.sr-page,.reading-shell,article.max-w-\[1220px\]){max-width:1280px}
+  & :is(.sr-card,.glass,.bg-ink-2,.reading-code,.reading-callout,.reading-search input){background:white;color:#202020;border-radius:22px;box-shadow:0 0 0 1px #19191918}
+  & :is(.sr-prose p,.reading-body p,.reading-body li,.reading-hero>p,.reading-shell label,.reading-crumbs [aria-current],.reading-meta,.reading-callout,.sr-chip,.text-zinc-400,.text-zinc-300,.text-zinc-200,.text-amber-200,[class*="text-bone/" i]){color:#50504d!important}
+  & :is(.reading-kicker,.sr-kicker,.text-red-500,.text-red-400,.text-red-300,.text-crimson-2){color:#b43800!important}
+  & :is(.reading-filters button,.sr-chip,.reading-empty button,[class*="border-white"],.reading-shell input,.reading-list article,.reading-toc,.reading-next,.reading-author){border-color:#19191929}
+  & :is(.sr-chip,.sr-btn.ghost,[class*="bg-white/"]){background:#19191908;color:#232323}
+  & :is(.bg-red-600,.reading-cta,.reading-filters button[aria-pressed=true],button[aria-pressed=true],.bg-crimson){background:#c54008!important;color:white!important;border-color:transparent}
+  & :is(input,textarea,select){color:#191919;background:white}
+  & input::placeholder{color:#686863}
+  & :focus-visible{outline:2px solid #b43800;outline-offset:3px}
+}
+#main>.sr-page{width:min(92%,1360px);padding-inline:clamp(4px,3vw,48px)}
+#main :is(.sr-page,.reading-shell) h2{line-height:1.16}
+#main .reading-shell{color:#191919}
+#main .reading-shell a:not(.reading-cta){color:#a83500}
+#main .reading-list h2 a:not(.reading-cta){color:#191919}
+[data-proboy-route^="/demos"] #main>article>section>ul.grid>li{background:white!important;border:1px solid #211d191f;border-radius:22px;box-shadow:0 6px 20px #32240c05}
+[data-proboy-route^="/demos"] #main>article>section>ul.grid>li h2{color:#191919}
+[data-proboy-route^="/demos"] #main>article>section>ul.grid>li span[style*="border-color"]{color:#863309!important;background:#fff3ea;border-color:#ffc5a3!important}
+[data-proboy-route^="/demos"] #main>article>section>ul.grid>li>div:last-child{background:#faf9f6}
+[data-proboy-route^="/demos"] #main>article>section>ul.grid>li li span:first-child{background:#ff591b!important}
+#main .cr-wrap{background:#161616;color:white;padding:clamp(12px,3vw,32px);border-radius:22px}
+.site-footer.pf-footer{background:#161616;font-family:Jakarta,sans-serif;margin-top:0!important}
+.pf-footer :is(.pf-foot-loc,.pf-foot-h,.pf-foot-bottom){color:#bdbbb6}
+[data-proboy-route="/about"] #main .ring-gold\/20{background:#fff4e7}
+[data-proboy-route="/about"] #main .ring-gold\/20 dl>div{background:#fff}
+[data-proboy-route="/about"] #main .text-gold{color:#8d380a}
+[data-proboy-route="/about"] #main .absolute.bottom-5 p{color:#fff!important}
+#main>.sr-page .sr-btn-ghost{border-color:#19191940;color:#191919}
+/* The portfolio frame stays consistent; each simulator keeps its product colors. */
+#main .demo-bar{background:var(--studio-paper);border-color:#19191921;color:#191919;font-family:Jakarta,sans-serif}
+#main .demo-kind{color:#5a5957}
+#main .demo-dot{background:#f45817;box-shadow:none}
+#main .demo-back{color:#191919;border-color:#19191935;border-radius:99px}
+#main .demo-back:hover,#main .demo-hire{background:#191919;color:#fff;border-color:#191919;border-radius:99px}
+#main .demo-hire:hover{background:#b43b06}
+#main>.pmd{background:#161616;font-family:Jakarta,sans-serif}
+#main .pmd-hero{background:var(--studio-paper);color:#191919}
+#main .pmd-hero :is(h1,dd){color:#191919;letter-spacing:-.055em}
+#main .pmd-hero :is(.pmd-lead,dt){color:#535250}
+#main .pmd-hero :is(.pmd-kicker,a:not(.pmd-btn)){color:#ab390b}
+#main .pmd-hero .pmd-stats>div{background:white;border-color:#19191920}
+#main .pmd .pmd-btn{color:white;background:#232323;border-color:#ffffff38;box-shadow:none}
+#main .pmd .pmd-btn.primary{background:#bf3d06}
+#main .pmd-hero h1{background:none;-webkit-text-fill-color:currentColor;filter:none}
+#main .pmd-hero :is(.pmd-byline,.pmd-byline span){color:#41413f}
+#main .pmd-glow{background:radial-gradient(ellipse at center,#ff591b19,transparent 70%)}
+#main .sr-page .aspect-video:has(.sr-scan) :is(.text-bone,[class*="text-bone/"]){color:white!important;text-shadow:0 1px 6px #0009}
