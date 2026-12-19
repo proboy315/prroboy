@@ -1,0 +1,119 @@
+[
+  {
+    "id": "muhammad-saqib",
+    "name": "Muhammad Saqib",
+    "alsoKnownAs": [
+      "Mr Saqib",
+      "Saqib 242",
+      "mrsaqib242"
+    ],
+    "role": "Full-Stack Developer · AI & Cyber Security",
+    "location": "Gojra, Faisalabad, Punjab, Pakistan",
+    "description": "Full-stack developer and AI builder from Gojra, Faisalabad (Mr Saqib / Saqib 242). He builds Next.js web and mobile apps, backend systems, technical SEO and cyber-security work, and publishes his portfolio at mrsaqib.me.",
+    "url": "https://www.mrsaqib.me/",
+    "urlLabel": "Visit portfolio",
+    "status": "",
+    "channel": "",
+    "image": "/images/friends/muhammad-saqib.webp",
+    "imageAlt": "Portrait of Muhammad Saqib, also known as Mr Saqib",
+    "imageCredit": "mrsaqib.me",
+    "tags": [
+      "Full-Stack",
+      "Next.js",
+      "AI",
+      "Cyber Security"
+    ]
+  },
+  {
+    "id": "kashif-sultan",
+    "name": "Muhammad Kashif Sultan",
+    "alsoKnownAs": [
+      "Kashif Sultan",
+      "Shaheen TV",
+      "Shaheen TV Developers"
+    ],
+    "role": "Creative Developer · Owner, Shaheen TV Developers",
+    "location": "",
+    "description": "Creative developer and owner of Shaheen TV Developers. His website is a personal profile with his photo, projects, social links and the Shaheen web network.",
+    "url": "https://shaheeninfo.vercel.app/",
+    "urlLabel": "Visit portfolio",
+    "status": "",
+    "channel": "",
+    "image": "/images/friends/kashif-sultan.webp",
+    "imageAlt": "Portrait of Muhammad Kashif Sultan, also known as Kashif Sultan",
+    "imageCredit": "shaheeninfo.vercel.app",
+    "tags": [
+      "Creative Developer",
+      "Shaheen TV Developers"
+    ]
+  },
+  {
+    "id": "arslan-md",
+    "name": "ArslanMD Official",
+    "alsoKnownAs": [
+      "Arslan-MD",
+      "ArslanMD"
+    ],
+    "role": "Open-source developer · GitHub",
+    "location": "",
+    "description": "Open-source developer and a good friend of PROBOY. His code and public repositories live on GitHub; he does not have a portfolio website yet.",
+    "url": "https://github.com/Arslan-MD",
+    "urlLabel": "Visit GitHub profile",
+    "status": "No portfolio website yet",
+    "channel": "",
+    "image": "/images/friends/arslan-md.webp",
+    "imageAlt": "Profile photo of ArslanMD Official on GitHub",
+    "imageCredit": "GitHub · Arslan-MD",
+    "tags": [
+      "Open Source",
+      "GitHub"
+    ]
+  },
+  {
+    "id": "shah-meer",
+    "name": "Shah Meer",
+    "alsoKnownAs": [
+      "SHAH MEER",
+      "Syed Meer",
+      "SY3D-ME3R",
+      "SYED-MEER"
+    ],
+    "role": "Engineer at NUCTECH · SAPT Kemari Port, Karachi · Creator of VENOM",
+    "location": "Karachi, Pakistan",
+    "description": "Shah Meer (SY3D-ME3R) is an engineer at NUCTECH, working at SAPT (South Asia Pakistan Terminals), Kemari Port, Karachi. He is also a self-taught WhatsApp bot developer and the creator of the VENOM WhatsApp bot and its pairing website.",
+    "url": "https://syed-meer-about.vercel.app/",
+    "urlLabel": "Visit portfolio",
+    "status": "",
+    "channel": "",
+    "image": "/images/friends/shah-meer.webp",
+    "imageAlt": "Portrait of Shah Meer, also known as Syed Meer (SY3D-ME3R)",
+    "imageCredit": "syed-meer-about.vercel.app",
+    "tags": [
+      "Engineering",
+      "WhatsApp Bots",
+      "VENOM",
+      "Baileys"
+    ]
+  },
+  {
+    "id": "rahman-tech",
+    "name": "Rahman Tech",
+    "alsoKnownAs": [
+      "Rahman MD Bot"
+    ],
+    "role": "Creator & Owner, Rahman MD Bot",
+    "location": "",
+    "description": "Owner of Rahman MD Bot and a friend of PROBOY. The bot is still being built and is not available to the public yet, so there is no public project link to share at the moment.",
+    "url": "",
+    "urlLabel": "",
+    "status": "Rahman MD Bot is in development and not public yet",
+    "channel": "RαԋɱαԳ τєϲн",
+    "image": "",
+    "imageAlt": "",
+    "imageCredit": "",
+    "tags": [
+      "Rahman MD Bot",
+      "In development"
+    ]
+  }
+]
