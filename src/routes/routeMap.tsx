@@ -55,6 +55,10 @@ export async function preloadRoute(rawPath: string): Promise<ReactElement> {
     const { default: C } = await import("../pages/Mentions");
     return <C />;
   }
+  if (path === "/friends") {
+    const { default: C } = await import("../pages/Friends");
+    return <C />;
+  }
   if (path === "/blog") {
     const { BlogIndexPage } = await import("../pages/Blog");
     return <BlogIndexPage />;
@@ -86,12 +90,9 @@ export async function preloadRoute(rawPath: string): Promise<ReactElement> {
     const { default: C } = await import("../pages/Privacy");
     return <C />;
   }
+  // `/admin` is the browser-side, GitHub-direct owner console. It is noindex and disallowed in robots.txt.
   if (path === "/admin") {
-    const { default: C } = await import("../pages/Studio");
-    return <C />;
-  }
-  if (path === "/admin/repository") {
-    const { default: C } = await import("../pages/Admin");
+    const { default: C } = await import("../pages/GitHubAdmin");
     return <C />;
   }
   const { NotFound } = await import("../pages/Detail");
