@@ -1,3 +1,4 @@
+import { studioAvatar, fallbackAvatar } from "../../lib/imageFallback";
 import { socials } from '../../lib/data';
 import { onLink } from '../../lib/router';
 import { useContent } from '../../lib/studioStore';
@@ -17,7 +18,7 @@ function Avatar({name}: {name:string}) {
     event.currentTarget.style.setProperty('--tilt',`${(.5-(event.clientY-box.top)/box.height)*20}deg`);
   }} onPointerLeave={event=>event.currentTarget.removeAttribute('style')}>
     <div className="studio-model">
-      <img src="/images/proboy-studio.webp" width="1024" height="1024" alt={`Illustrated avatar of ${name} (ProBoy) with a developer laptop`} fetchPriority="high" />
+      <img src={studioAvatar} onError={fallbackAvatar} width="1024" height="1024" alt={`Illustrated avatar of ${name} (ProBoy) with a developer laptop`} fetchPriority="high" />
       <div className="float-tile code-tile" aria-hidden="true"><svg viewBox="0 0 54 44" stroke="currentColor" strokeWidth="5" fill="none" strokeLinecap="round" strokeLinejoin="round"><path d="M13 12 3 22l10 10m28-20 10 10-10 10M32 5 22 39"/></svg></div>
       <div className="float-tile react-tile" aria-hidden="true"><Atom/></div>
       <div className="float-tile brace-tile" aria-hidden="true">{'{ }'}</div>
@@ -34,7 +35,7 @@ function Stack() {
   </span>)}</div>)}</div></div>;
 }
 
-export function HomeHero({onPlay}:{onPlay:()=>void}) {
+export function HomeHero() {
   const c=useContent();
   return <section className="studio-cover" id="hero" data-edit-section="hero" aria-labelledby="studio-name">
     <div className="studio-stage">
@@ -45,7 +46,7 @@ export function HomeHero({onPlay}:{onPlay:()=>void}) {
         <p className="studio-lead" data-edit="hero-description">{c.heroDescription}</p>
         <div className="studio-actions">
           <a href="/#projects" onClick={onLink}>View My Work <Icon name="arrow" /></a>
-          <button onClick={onPlay}><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" fill="none" strokeWidth="1.8"/><path fill="currentColor" d="M10 7.8 16.5 12 10 16.2Z"/></svg> Watch Intro</button>
+          <a className="studio-secondary" href="/#about" onClick={onLink}>About Me <Icon name="arrow" /></a>
         </div>
         <div className="studio-links"><span>Connect</span>{socials.filter(s=>['github','instagram','whatsapp','mail'].includes(s.id)).map(s=><a key={s.id} href={s.url} aria-label={s.label} title={s.label}><Icon name={s.id}/></a>)}</div>
       </div>
