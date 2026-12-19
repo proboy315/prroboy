@@ -40,13 +40,14 @@ function Root() {
   // A new route starts at the top, or at the linked section when the URL carries a hash.
   useEffect(() => {
     if (!route) return;
+    const hash = window.location.hash;
     if (first.current) {
       first.current = false;
-      return;
+      if (!hash) return;
     }
-    const hash = window.location.hash;
     const target = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
-    if (target) target.scrollIntoView({ behavior: "smooth" });
+    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (target) target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
     else window.scrollTo({ top: 0, behavior: "instant" });
   }, [route]);
 
