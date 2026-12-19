@@ -1,0 +1,38 @@
+[
+  {
+    "slug": "react-seo-rendered-content",
+    "title": "React SEO: Rendering, Metadata and Crawlable Content",
+    "category": "Web Engineering",
+    "summary": "How this Vite portfolio serves article HTML and page-specific metadata without relying on a crawler to run the browser app.",
+    "publishedAt": "2026-11-07",
+    "tags": [
+      "React",
+      "SEO",
+      "Vite"
+    ]
+  },
+  {
+    "slug": "proboy-technical-seo-performance-audit",
+    "title": "ProBoy Technical SEO, AEO & Performance Case Study",
+    "category": "SEO & Performance",
+    "summary": "Dated 2026-11-27 audit of proboy.vercel.app: fixing 404 OG/favicon assets, duplicate preloads, hidden FAQ answers, 806 KB JS splitting, and image payloads.",
+    "publishedAt": "2026-11-27",
+    "tags": [
+      "Technical SEO",
+      "AEO",
+      "Core Web Vitals"
+    ]
+  },
+  {
+    "slug": "geo-llmo-ai-visibility-baseline",
+    "title": "GEO & LLMO Baseline: AI Visibility & Disambiguation",
+    "category": "SEO & AI Visibility",
+    "summary": "Dated 2026-11-27 baseline recording real search disambiguation, unbranded competitor gaps, crawler policies, and evidence gaps without fabricated AI citations.",
+    "publishedAt": "2026-11-27",
+    "tags": [
+      "GEO",
+      "LLMO",
+      "Disambiguation"
+    ]
+  }
+]
