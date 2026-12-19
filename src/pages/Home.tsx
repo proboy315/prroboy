@@ -17,7 +17,7 @@ import {
   SkillsSection,
   WritingSection,
 } from "../components/home/HomeSections";
-import { IntroModal, ProjectModal } from "../components/series/Modals";
+import { ProjectModal } from "../components/series/Modals";
 import "./home.css";
 
 /**
@@ -28,7 +28,6 @@ import "./home.css";
 export default function Home() {
   const content = useContent();
   const publicProjects = usePublicProjects();
-  const [intro, setIntro] = useState(false);
   const [project, setProject] = useState<Project | null>(null);
 
   useSeo({
@@ -68,7 +67,7 @@ export default function Home() {
 
   return (
     <div className="pf-home">
-      <HomeHero onPlay={() => setIntro(true)} />
+      <HomeHero />
       <ChapterIndex />
       <AboutSection content={content} />
       <ServicesSection />
@@ -82,7 +81,6 @@ export default function Home() {
       <QuestionsSection />
       <ContactSection content={content} />
 
-      {intro && <IntroModal onClose={() => setIntro(false)} />}
       {project && <ProjectModal project={project} onClose={() => setProject(null)} />}
     </div>
   );
