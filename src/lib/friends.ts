@@ -49,7 +49,7 @@ export const FRIENDS_PAGE_TITLE = `Friends & Developer Network | ${info.name} ($
 const publicFriendNames = friends.map((friend) =>
   friend.name === friend.name.toUpperCase() ? friend.name.toLowerCase().replace(/\b[a-z]/g, (c) => c.toUpperCase()) : friend.name,
 );
-export const FRIENDS_PAGE_DESCRIPTION = `Meet the developers in ${info.name}'s (${info.brand}) network: ${publicFriendNames.join(", ")}, with links to their public work.`;
+export const FRIENDS_PAGE_DESCRIPTION = `Meet ${info.name} (${info.brand})’s developer network: ${publicFriendNames.join(", ")}.`;
 
 /** Short, factual descriptions and source links for each friend (no invented handles or URLs). */
 export function friendsLd() {
