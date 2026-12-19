@@ -58,7 +58,8 @@ function routeEntryKeys(routePath: string): string[] {
     ];
   }
   if (routePath === "/privacy") return ["src/pages/Privacy.tsx"];
-  if (routePath === "/admin") return ["src/pages/Admin.tsx"];
+  if (routePath === "/friends") return ["src/pages/Friends.tsx"];
+  if (routePath === "/admin") return ["src/pages/GitHubAdmin.tsx"];
   return [];
 }
 
