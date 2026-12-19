@@ -2,7 +2,7 @@
 
 > Shahan Ali, known online as PROBOY (proboy315, shahan315, itx_proboy), is a full-stack and frontend developer based in Burewala, Punjab, Pakistan. He builds React and Node.js applications, the open-source ProBoy-MD WhatsApp bot, Shopify Liquid storefronts, and Gemini AI integrations. Official website: https://shahan.is-a.dev/
 
-<!-- Generated from the repository's projects, services, articles and documentation on 2026-12-18. -->
+<!-- Generated from the repository's projects, services, articles and documentation on 2026-12-19. -->
 
 ## Identity
 
@@ -117,7 +117,9 @@ Friends page: https://shahan.is-a.dev/friends
 - [ProBoy Technical SEO, AEO & Performance Case Study](https://shahan.is-a.dev/blog/proboy-technical-seo-performance-audit)
 - [GEO & LLMO Baseline: AI Visibility & Disambiguation](https://shahan.is-a.dev/blog/geo-llmo-ai-visibility-baseline)
 
-## Interactive demos (24, sample data only — not client deployments)
+## Interactive demos (26, sample data only — not client deployments)
+- [Stride Lab](https://shahan.is-a.dev/demos/stride-lab) — Explore floating sneakers, compare running and street styles, choose a size and test the shopping bag.
+- [Orbit Cinema](https://shahan.is-a.dev/demos/orbit-cinema) — Pick a film, compare showtimes and reserve seats on an interactive theater map with a sample ticket checkout.
 - [LuxeCart](https://shahan.is-a.dev/demos/luxecart-store) — Swiss watch boutique with interactive 360° studio angle viewer, strap variant selector, wishlist, shipping calculator, and validated demo checkout.
 - [Pulse](https://shahan.is-a.dev/demos/pulse-dashboard) — Multi-view SaaS metrics workspace with date-range recalculation, interactive SVG revenue trends, sortable plan cohorts, and alert toggles.
 - [Ember Kitchen](https://shahan.is-a.dev/demos/ember-kitchen) — Seasonal menu explorer with dietary filters, tasting-tray takeaway order builder, and a validated table reservation flow.
