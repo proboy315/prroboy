@@ -86,7 +86,8 @@ export function AtelierNoir() {
     <StorefrontEngine
       brand="Atelier Noir"
       tagline="Contemporary garment studio — filter by capsule, choose sizing, save pieces to your wishlist, and test bag checkout."
-      items={ATELIER_CATALOG}
+      items={ATELIER_CATALOG.map((item,i)=>({...item,image:`/images/wardrobe-${i}.webp`}))}
+      display="wardrobe"
       variantLabel="Size / Color"
       freeShippingThreshold={250}
       shippingCost={15}
@@ -915,4 +916,48 @@ export function ApexMotors() {
       </div>
     </>
   );
+}
+
+const sneakers: StoreItem[] = [
+  ["Ridgeline", "Trail", "Carbon mesh · Lime grip"],
+  ["Afterburn", "Running", "Racing foam · Ember"],
+  ["Glacier", "Running", "Air-knit upper · Ice"],
+  ["Midnight", "Street", "Leather high-top · Black"],
+  ["Halo", "Running", "Reflective knit · Lilac"],
+  ["Dune", "Street", "Brushed suede · Sand"],
+].map(([name,cat,note],i)=>({id:i+1,name,cat,note,price:[168,155,119,149,130,128][i],ref:`SL-0${i+1}`,image:`/images/stride-${i}.webp`,variants:['38','39','40','41','42','43','44']}));
+
+export function StrideLab(){
+  return <StorefrontEngine brand="Stride Lab" tagline="Performance footwear for the trail, the track and the city." items={sneakers} display="stride" variantLabel="EU size" />;
+}
+
+const movies = [
+  ['Beyond the Halo','Science fiction','2h 08m','A surveyor stranded on a frozen moon hears her own voice in a transmission from the rings.'],
+  ['Red Signal','Thriller','1h 47m','A courier races the last train through a flooded city to deliver a message before dawn.'],
+  ['The Sun Archive','Adventure','1h 55m','Two cartographers follow a moving shadow to a library buried under the dunes.']
+];
+export function OrbitCinema(){
+  const [film,choose] = useState(0);
+  const [time,schedule] = useState('18:30');
+  const [seats,select] = useState<string[]>([]);
+  const [step,go] = useState<'map'|'review'|'ticket'>('map');
+  const [title,genre,length,synopsis]=movies[film];
+  const show = `${title} · ${time} · Screen ${film+1}`;
+  return <section className="orbit">
+    <header className="d-hero"><h1>Orbit Cinema</h1><p>Now showing · Today’s sample screenings</p></header>
+    {step==='map' ? <>
+      <div className="films">{movies.map(([name,type,runtime],i)=><button key={name} aria-pressed={film===i} onClick={()=>{if(film!==i){choose(i);select([])}}}>
+        <img src={`/images/cinema-${i}.webp`} alt=""/><span>{name}<small>{type} · {runtime}</small></span>
+      </button>)}</div>
+      <div className="booking"><div><p className="d-cat">{genre} / {length}</p><h2>{title}</h2><p>{synopsis}</p>
+      <div className="d-chips">{['15:00','18:30','21:45'].map(t=><button key={t} className={t===time?'on':''} aria-pressed={time===t} onClick={()=>{if(t!==time){schedule(t);select([])}}}>{t}</button>)}</div>
+      <p aria-live="polite">{seats.length?`Seats ${seats.join(', ')} · $${seats.length*12}`:'Select seats · $12 each'}</p>
+      <Btn disabled={!seats.length} onClick={()=>go('review')}>Review tickets</Btn></div>
+      <div><div className="screen">Screen {film+1}</div><div className="seats">{Array.from({length:40},(_,n)=>{
+        const id='ABCDE'[Math.floor(n/8)]+(n%8+1), selected=seats.includes(id);
+        return <button key={id} disabled={[3,9,16,21,22,36].includes(n)} aria-pressed={selected} onClick={()=>select(selected?seats.filter(s=>s!==id):[...seats,id])}>{id}</button>;
+      })}</div><p>Dimmed seats are taken.</p></div></div>
+    </> : <div className="film-check" role="status"><img src={`/images/cinema-${film}.webp`} alt=""/><div><p className="d-cat">{step==='review'?'Ticket checkout':'Demo ticket confirmed'}</p><h2>{show}</h2><p>Seats {seats.join(', ')} · {seats.length} × $12 = ${seats.length*12}</p><p>Simulation only. No payment or reservation is made.</p>
+      {step==='review' && <Btn onClick={()=>go('ticket')}>Confirm demo tickets</Btn>} <Btn kind="ghost" onClick={()=>{if(step==='ticket')select([]);go('map')}}>{step==='review'?'Edit seats':'Book again'}</Btn></div></div>}
+  </section>;
 }
