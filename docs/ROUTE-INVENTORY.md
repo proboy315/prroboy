@@ -2,13 +2,13 @@
 
 Generated from the prerendered route list. Canonicals always use `https://shahan.is-a.dev`. Unknown URLs are not listed and must return HTTP 404.
 
-- App documents: **88**
-- Sitemap entries: **84**
+- App documents: **89**
+- Sitemap entries: **85**
 - Noindex documents: **4**
 
 | Route | Intended page | Source | Canonical | Indexable | Expected HTTP |
 |---|---|---|---|---|---:|
-| `/` | Shahan Ali (PROBOY) \| Full-Stack & Frontend Developer | `src/pages/Home.tsx`, `src/components/Hero.tsx` | https://shahan.is-a.dev/ | Yes | 200 |
+| `/` | Shahan Ali (PROBOY) \| Full-Stack & Frontend Developer | `src/pages/Home.tsx`, `src/components/home/HomeHero.tsx`, `src/components/home/HomeSections.tsx` | https://shahan.is-a.dev/ | Yes | 200 |
 | `/about` | About Shahan Ali \| Developer in Burewala | `src/pages/About.tsx` | https://shahan.is-a.dev/about | Yes | 200 |
 | `/services` | Development Services \| Shahan Ali (PROBOY) | `src/pages/Services.tsx`, `src/data/services.json` | https://shahan.is-a.dev/services | Yes | 200 |
 | `/services/full-stack-web-development` | React & Node.js Full-Stack Development \| Shahan Ali (PROBOY) | `src/pages/Services.tsx`, `src/components/ServiceProofs.tsx`, `src/data/services.json` | https://shahan.is-a.dev/services/full-stack-web-development | Yes | 200 |
@@ -66,11 +66,12 @@ Generated from the prerendered route list. Canonicals always use `https://shahan
 | `/proboy-md/docs/faq-support` | FAQ, contribution and support \| ProBoy-MD Docs | `src/pages/BotDocs.tsx`, `src/data/botDocs.ts` | https://shahan.is-a.dev/proboy-md/docs/faq-support | Yes | 200 |
 | `/press` | Press Kit & Brand Facts \| Shahan Ali (PROBOY) | `src/pages/Press.tsx`, `src/data/press.ts` | https://shahan.is-a.dev/press | Yes | 200 |
 | `/mentions` | Mentions & Publications \| Shahan Ali (PROBOY) | `src/pages/Mentions.tsx`, `src/data/mentions.ts` | https://shahan.is-a.dev/mentions | Yes | 200 |
+| `/friends` | Friends & Developer Network \| Shahan Ali (PROBOY) | `src/pages/Friends.tsx`, `src/data/friends.json` | https://shahan.is-a.dev/friends | Yes | 200 |
 | `/contact` | Contact Shahan Ali \| Web, Bots & Shopify | `src/pages/Contact.tsx`, `src/components/ContactForm.tsx` | https://shahan.is-a.dev/contact | Yes | 200 |
 | `/demos` | Interactive Demos (24) \| Shahan Ali (PROBOY) | `src/pages/DemosDirectory.tsx`, `src/data/demos.json` | https://shahan.is-a.dev/demos | Yes | 200 |
 | `/privacy` | Privacy & Analytics \| ProBoy — Shahan Ali | `src/pages/Privacy.tsx` | https://shahan.is-a.dev/privacy | Yes | 200 |
 | `/demos/control-room` | Demo Control Room \| Shahan Ali (PROBOY) | `src/pages/DemosDirectory.tsx`, `src/data/demos.json` | — | No | 200 |
-| `/admin` | Admin Control Panel \| PROBOY | `src/pages/Admin.tsx` | — | No | 200 |
+| `/admin` | GitHub Admin \| PROBOY | `src/pages/GitHubAdmin.tsx`, `src/lib/githubAdmin.ts` | — | No | 200 |
 | `/demos/luxecart-store` | LuxeCart Demo \| Shahan Ali (PROBOY) | `src/pages/Demos.tsx`, `src/pages/DemosCommerce.tsx`, `src/pages/DemosWorkspaces.tsx`, `src/data/demos.json` | https://shahan.is-a.dev/demos/luxecart-store | Yes | 200 |
 | `/demos/pulse-dashboard` | Pulse Demo \| Shahan Ali (PROBOY) | `src/pages/Demos.tsx`, `src/pages/DemosCommerce.tsx`, `src/pages/DemosWorkspaces.tsx`, `src/data/demos.json` | https://shahan.is-a.dev/demos/pulse-dashboard | Yes | 200 |
 | `/demos/ember-kitchen` | Ember Kitchen Demo \| Shahan Ali (PROBOY) | `src/pages/Demos.tsx`, `src/pages/DemosCommerce.tsx`, `src/pages/DemosWorkspaces.tsx`, `src/data/demos.json` | https://shahan.is-a.dev/demos/ember-kitchen | Yes | 200 |
