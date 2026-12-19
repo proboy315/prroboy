@@ -115,5 +115,21 @@
       "Rahman MD Bot",
       "In development"
     ]
+  },
+  {
+    "id": "abdul-rehman-rajpoot",
+    "name": "Abdul Rehman Rajpoot",
+    "alsoKnownAs": [],
+    "role": "Full-Stack Developer · Team RedX Founder",
+    "location": "",
+    "description": "Abdul Rehman Rajpoot founded Team RedX and created REDX MINI BOT. His portfolio features his full-stack development work and bot projects.",
+    "url": "https://abdulrehmanrajpoot-portfolio.vercel.app/",
+    "urlLabel": "Visit portfolio",
+    "status": "",
+    "channel": "",
+    "image": "",
+    "imageAlt": "",
+    "imageCredit": "",
+    "tags": ["Full-Stack", "Team RedX", "REDX MINI BOT"]
   }
 ]
