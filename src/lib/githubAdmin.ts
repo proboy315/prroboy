@@ -59,7 +59,7 @@ function toArrayBuffer(bytes: Uint8Array): ArrayBuffer {
   return copy;
 }
 
-function bytesToBase64(bytes: Uint8Array): string {
+export function bytesToBase64(bytes: Uint8Array): string {
   let binary = "";
   const chunk = 0x8000;
   for (let i = 0; i < bytes.length; i += chunk) {
@@ -411,7 +411,7 @@ type CommitResponse = { sha?: string; tree?: { sha?: string } };
 type BlobResponse = { sha?: string; size?: number; content?: string; encoding?: string };
 
 /** Read the branch, its head commit and the complete recursive file list in a few API calls. */
-export async function loadSnapshot(token: string, connection: StoredConnection): Promise<GitHubSnapshot> {
+export async function loadSnapshot(token: string, connection: StoredConnection, regularOnly = false): Promise<GitHubSnapshot> {
   const base = repoBase(connection.owner, connection.repo);
   const ref = await gh<RefResponse>(token, `${base}/git/ref/heads/${encodePath(connection.branch)}`);
   const headSha = ref.object?.sha;
@@ -426,7 +426,10 @@ export async function loadSnapshot(token: string, connection: StoredConnection):
       "invalid",
     );
   }
-  const entries: GitHubTreeFile[] = (tree.tree ?? [])
+  if (!Array.isArray(tree.tree) || (regularOnly && tree.tree.some(item => item.type === "commit" || item.mode === "120000"))) {
+    throw new GitHubAdminError("Bulk update requires a complete tree without submodules or symbolic links.", "invalid");
+  }
+  const entries: GitHubTreeFile[] = tree.tree
     .filter((item) => item.type === "blob" && typeof item.path === "string" && typeof item.sha === "string")
     .map((item) => ({
       path: item.path as string,
@@ -544,10 +547,11 @@ export async function loadFileContent(
   token: string,
   connection: StoredConnection,
   entry: GitHubTreeFile,
+  maxBytes = MAX_FILE_BYTES,
 ): Promise<RepoFileContent> {
   const image = isImagePath(entry.path);
   const mime = mimeForPath(entry.path);
-  if (entry.size > MAX_FILE_BYTES) {
+  if (entry.size > maxBytes) {
     return { path: entry.path, sha: entry.sha, size: entry.size, binary: true, image, mime, text: null, base64: null, tooLarge: true };
   }
   const base = repoBase(connection.owner, connection.repo);
@@ -614,7 +618,7 @@ export function normalizeRepoPath(input: string): string {
 
 export type CommitOp =
   | { op: "write"; path: string; content: string }
-  | { op: "upload"; path: string; base64: string }
+  | { op: "upload"; path: string; base64: string; executable?: boolean }
   | { op: "delete"; path: string }
   | { op: "copy"; from: string; to: string }
   | { op: "move"; from: string; to: string };
@@ -653,6 +657,7 @@ export async function commitChanges(
   snapshot: GitHubSnapshot,
   message: string,
   ops: CommitOp[],
+  onProgress?: (path: string) => void,
 ): Promise<CommitResult> {
   const commitMessage = String(message ?? "").trim();
   if (commitMessage.length < 3) throw new GitHubAdminError("Enter a commit message with at least 3 characters.", "invalid");
@@ -731,6 +736,7 @@ export async function commitChanges(
   };
 
   for (const op of ops) {
+    onProgress?.("path" in op ? op.path : op.to);
     if (op.op === "write") {
       const path = normalizeRepoPath(op.path);
       reserve([path]);
@@ -754,7 +760,7 @@ export async function commitChanges(
       if (dirs.has(path)) throw new GitHubAdminError(`"${path}" is a folder, not a file.`, "invalid");
       if (ancestorIsFile(path)) throw new GitHubAdminError(`"${path}" is inside an existing file.`, "invalid");
       const existing = baseFiles.get(path);
-      const mode = existing?.mode ?? "100644";
+      const mode = existing?.mode ?? (op.executable ? "100755" : "100644");
       const sha = await blobs(base64);
       if (existing && isSameMode(existing.mode, mode) && existing.sha === sha) continue;
       writes.set(path, { path, mode, sha, action: existing ? "updated" : "added" });
