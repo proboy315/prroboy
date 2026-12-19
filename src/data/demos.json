@@ -1,6 +1,30 @@
 {
   "demos": [
     {
+      "slug": "stride-lab",
+      "name": "Stride Lab",
+      "kind": "Performance footwear store",
+      "category": "E-Commerce",
+      "accent": "#c3ff36",
+      "ink": "#10140d",
+      "featured": true,
+      "summary": "Explore floating sneakers, compare running and street styles, choose a size and test the shopping bag.",
+      "testGuide": "Switch shoes, select your size and add a pair. Try PROBOY10 in the bag and complete a sample checkout.",
+      "features": ["Floating product selector", "Size picker", "Saved pairs", "Sample checkout"]
+    },
+    {
+      "slug": "orbit-cinema",
+      "name": "Orbit Cinema",
+      "kind": "Cinema booking experience",
+      "category": "E-Commerce",
+      "accent": "#cfadff",
+      "ink": "#100d1d",
+      "featured": true,
+      "summary": "Pick a film, compare showtimes and reserve seats on an interactive theater map with a sample ticket checkout.",
+      "testGuide": "Select a film, time and seats, then review the total and confirm a demo ticket. No real booking is made.",
+      "features": ["Movie gallery", "Showtime selection", "Seat map", "Ticket checkout"]
+    },
+    {
       "slug": "luxecart-store",
       "name": "LuxeCart",
       "kind": "Luxury timepiece storefront",
@@ -98,7 +122,7 @@
       "category": "E-Commerce",
       "accent": "#e11d48",
       "ink": "#0d070a",
-      "featured": false,
+      "featured": true,
       "has360Viewer": false,
       "summary": "Minimalist fashion storefront with editorial lookbook filtering, size and colorway selectors, wishlist, and a validated order bag.",
       "testGuide": "Filter garments by capsule, choose sizes and color swatches, save items to your wishlist, and test bag checkout.",
