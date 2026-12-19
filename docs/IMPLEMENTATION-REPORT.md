@@ -18,7 +18,7 @@ surface was therefore preserved and corrected rather than replaced.
 ## Completed
 
 - Removed film/series wording from the public interface (hero, navigation, quick links, about, writing, projects, demos, FAQ, contact, footer, intro overlay).
-- Disabled the blocking "Who's watching?" gate; the site opens directly. Section order preferences remain available under View preferences.
+- Disabled the blocking "Who's watching?" gate; the site opens directly. The later editorial home page removed the View preferences control: every section is rendered in one fixed order.
 - Replaced the overlapping Continue Watching rail with readable quick-link tiles whose text is outside the visual area.
 - Replaced "The Pilot" with "Profile"; other section labels are professional.
 - Added a typewriter role line to the hero using the existing reduced-motion-aware `TypeRole` component.
