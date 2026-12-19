@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from "react";
+import ApiPublisher from "../components/githubadmin/ApiPublisher";
 import PortfolioUpdate from "../components/githubadmin/PortfolioUpdate";
 import FileManager from "../components/githubadmin/FileManager";
 import ProjectComposer from "../components/githubadmin/ProjectComposer";
@@ -40,13 +41,14 @@ import {
 } from "../components/githubadmin/ui";
 
 type Phase = "checking" | "setup" | "login" | "ready";
-type Tab = "update" | "overview" | "files" | "project" | "connection";
+type Tab = "api" | "update" | "overview" | "files" | "project" | "connection";
 type Unlocked = { stored: StoredConnection; token: string; access: AccessCheck; snapshot: GitHubSnapshot };
 
 const TABS: { id: Tab; label: string; icon: string; blurb: string }[] = [
   { id: "overview", label: "Overview", icon: "grid", blurb: "Connection, repository health and publishing flow" },
   { id: "files", label: "Repository files", icon: "folder", blurb: "Browse, edit and push files and folders" },
-  { id: "update", label: "Portfolio update", icon: "upload", blurb: "Review a ZIP or copy files between branches and repositories" },
+  { id: "update", label: "GitHub uploader", icon: "upload", blurb: "Review a ZIP or copy files between branches and repositories" },
+  { id: "api", label: "Add API", icon: "code", blurb: "Publish a Node.js endpoint to the connected repository" },
   { id: "project", label: "Add project", icon: "plus", blurb: "Create a project page and discovery entries" },
   { id: "connection", label: "Connection", icon: "key", blurb: "Saved GitHub connection and security" },
 ];
@@ -541,7 +543,7 @@ function Overview({
           <div className="min-w-0">
             <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-red-300/75">Connected repository</p>
             <h2 className="mt-2 break-words font-display text-3xl leading-none tracking-[0.03em] text-white">{stored.owner}/{stored.repo}</h2>
-            <p className="mt-2 text-sm text-white/40">Default branch <span className="font-mono text-white/65">{snapshot.branch}</span> is used unless you select another destination in Portfolio update.</p>
+            <p className="mt-2 text-sm text-white/40">Default branch <span className="font-mono text-white/65">{snapshot.branch}</span> is used unless you select another destination in GitHub uploader.</p>
           </div>
           <span className={`inline-flex flex-none items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] ${access.canPush ? "border-emerald-400/20 bg-emerald-400/[0.07] text-emerald-200" : "border-amber-400/25 bg-amber-400/[0.08] text-amber-200"}`}>
             <Icon name={access.canPush ? "check" : "help"} className="h-3.5 w-3.5" />
@@ -896,6 +898,7 @@ export default function GitHubAdmin() {
                 onOpenConnection={() => setTab("connection")}
               />
             )}
+            {tab === "api" && <ApiPublisher token={token} connection={stored} snapshot={snapshot} refresh={refresh} />}
             {tab === "update" && <PortfolioUpdate token={token} connection={stored} refresh={refresh} />}
             {tab === "files" && <FileManager token={token} connection={stored} snapshot={snapshot} refresh={refresh} />}
             {tab === "project" && <ProjectComposer token={token} connection={stored} snapshot={snapshot} refresh={refresh} />}
