@@ -6,7 +6,7 @@
 
 - One HTML document per public app route (`dist/about.html`, `dist/blog/.../index.html`, ...), each with its own
   title, description, canonical URL, robots directive, Open Graph/Twitter tags and JSON-LD. The build currently
-  emits 88 documents: 84 indexable sitemap URLs and 4 intentional noindex pages.
+  emits 89 documents: 85 indexable sitemap URLs and 4 intentional noindex pages.
 - Fingerprinted JS/CSS under `dist/assets/`; the entry bundle is an external module instead of being inlined.
   `public/` is copied through, and a real `dist/404.html` is emitted for unknown paths.
 - The build regenerates `dist/sitemap.xml`, `dist/feed.xml` and `dist/llms-full.txt` from the same route
@@ -71,6 +71,12 @@ into `dist/`). Cloudflare Pages also gets clean-URL rewrites from the `_redirect
 
 
 React, TypeScript, Vite and Tailwind portfolio. Public pages are prerendered; the optional Node.js serverless API powers site controls and aggregate analytics with private storage.
+
+## Home page
+
+The home page is a single editorial portfolio page. Every section is rendered up front — hero, chapter index, about, services, skills, projects, ProBoy-MD, demos, writing, friends, credentials, questions and contact — and the masthead links scroll to those ids (`#about`, `#services`, `#projects`, `#demos`, `#proboy-md`, `#blog`, `#friends`, and `#contact` for the call to action). Section order is fixed; the earlier "view preferences" control is no longer shown.
+
+The dedicated routes (`/about`, `/services`, `/projects`, `/demos`, `/proboy-md`, `/blog`, `/friends`, `/contact`) remain canonical and in the sitemap. Each home section links to its full page and the footer links every route. `src/data/friends.json` feeds the home friends grid, the `/friends` page, its Person/CollectionPage JSON-LD and the discovery files; add a friend there and the next build includes them everywhere. Runtime section switches in `shared/siteConfig.mjs` still hide matching home ids through `main #id`.
 
 ## Commands
 - `npm ci`, `npm run dev`, and `npm run build` (production-style `dist/`).
@@ -191,12 +197,25 @@ When `profileImage` points to a real file in `public/`, the hero renders it and 
 **Project root:** the app runs from the repository root (`npm install` → `npm run dev` / `npm run build` → `dist/`).
 
 ### Design system
-`src/styles/proboy-ui.css` is loaded on every page. It defines tokens (`--pb-accent`, `--pb-radius`, `--pb-motion`, …), the iridescent ring component (`<RingIcon>` in `src/components/SiteShell.tsx`), glass-pill navigation, 3D tilt cards (`src/lib/effects.ts`), scroll-driven reveals and parallax. Nothing loops forever; `prefers-reduced-motion` and the admin "Animations" switch turn everything static. The owner console has its own admin-only stylesheet and does not restyle public pages.
+`src/styles/proboy-ui.css` is loaded on every page. It defines tokens (`--pb-accent`, `--pb-radius`, `--pb-motion`, …), the iridescent ring component (`<RingIcon>` in `src/components/SiteShell.tsx`), glass-pill navigation, 3D tilt cards (`src/lib/effects.ts`), scroll-driven reveals and parallax. Nothing loops forever; `prefers-reduced-motion` and the admin "Animations" switch turn everything static. The legacy server console has its own admin-only stylesheet.
+
+### GitHub-direct owner console (`/admin`, noindex)
+
+The active `/admin` page is a **browser-side GitHub console** for this repository. It needs no environment variables, no `/api/admin/*` route and no database:
+
+- **Connect once:** enter the GitHub owner, repository name, a fine-grained GitHub token (Contents: Read and write; Metadata: Read; add Workflows: Read and write only if you edit workflow files), then choose a local admin username and password.
+- **Local vault:** the token is encrypted with AES-256-GCM under a PBKDF2-SHA-256 key derived from that password (310,000 iterations, random salt and IV). Only the ciphertext and repository details live in the first-party `pb_github_admin_v1` cookie for up to 30 days. The password is never stored or sent anywhere; the plaintext token is kept only in page memory and sent only to `https://api.github.com`.
+- **Files and folders:** browse the recursive tree, search by path, create files and folders, edit and save code, rename, move, copy and bulk-delete. New folders include a `.gitkeep` placeholder because Git cannot track empty directories. Images preview where practical; text files over 4 MB and binary contents are read-only in the browser and can be handled on GitHub.
+- **Atomic commits:** each save or file operation becomes one commit through GitHub's Git Data API (blobs → tree → commit → update ref). The loaded base commit must still be the branch head; a concurrent push is rejected as a conflict instead of force-pushing or silently overwriting newer work.
+- **Projects:** *Add project* appends one validated entry to `src/data/projects.json` and can upload a cover image under `public/images/projects/` in the same commit. The next build prerenders `/projects/<slug>` and regenerates `sitemap.xml`, `route-inventory.json`, JSON-LD, `llms.txt`, `llms-full.txt` and `ai.txt` from that data. `robots.txt` already allows public routes and points to the sitemap, so it needs no line per project.
+- **Vercel:** a real commit deploys automatically only when Vercel's Git integration is connected to this repository and branch. The console cannot verify or change a Vercel deployment.
+
+The connection belongs to one browser and requires first-party cookies. Login is required again after a page reload. The local login protects the encrypted token in the UI; it is not a server-side authorization boundary. Anyone holding the token can push to the repository, so use a fine-grained token scoped to this repository with the shortest useful expiry.
 
 ### Serverless API (`/api/*`)
 Platform-neutral core in `server/` (standard `Request → Response`), with thin wrappers: `api/[...path].mjs` (Vercel), `netlify/functions/api.mjs` (Netlify) and `worker/index.mjs` (Cloudflare). Storage is Upstash Redis over REST (TLS in transit, encrypted at rest by the provider; sensitive records additionally AES-256-GCM encrypted by the app).
 
-`/admin` is a private **owner console** guarded by server-side authentication. Setup and security details are in [`docs/ADMIN.md`](docs/ADMIN.md). Never put an admin password, TOTP secret or GitHub Personal Access Token in environment variables, source files, public files or browser storage.
+`/api/*` is an optional serverless API used by legacy modules and platform features; it is not required by the active GitHub-direct `/admin` console described above. Setup and security details for the legacy modules are in [`docs/ADMIN.md`](docs/ADMIN.md). Never place secrets in source files or public files. The retired server-console modules are not loaded by any route.
 
 | Variable | Purpose |
 |---|---|
@@ -210,16 +229,10 @@ Platform-neutral core in `server/` (standard `Request → Response`), with thin 
 
 The admin password and GitHub identity live in private storage as a record written by `npm run admin:setup` (Argon2id password hash + numeric GitHub account ID + login). No plaintext admin password and no GitHub Personal Access Token are accepted from the browser.
 
-### Owner console (`/admin`, noindex)
-- **Step 1:** GitHub username + admin password verified against the Argon2id hash in private storage. Failed attempts are throttled per IP, per account and globally.
-- **Step 2:** a short-lived OAuth round-trip with the GitHub App verifies the numeric GitHub account ID and login against the owner record. Only the configured account is accepted; a typed username alone grants nothing.
-- **Session:** host-prefixed HttpOnly, Secure, SameSite=Strict cookie; 30-minute idle timeout, 8-hour absolute expiry; revocable from Security; `logout-all` advances an auth epoch and invalidates every session. List and revoke active sessions in **Security**.
-- **Repository:** a real GitHub file manager (folders, search, sort, create/edit/rename/move/copy/delete, version history and restore-into-draft, downloads, backups) operating on the actual `proboy315/prroboy` repository. Every write is queued, shown in a review dialog, then applied as one atomic Git Data API commit. The base commit and per-file expected blob SHAs are checked server-side; a stale base is rejected with a conflict. Deletions and large commits create an immutable `admin-backup/*` ref first.
-- **Media:** drag-and-drop uploads of validated media/document types into a chosen `public/…` destination. Uploads use the same review/commit path; binary source files outside that allow-list belong in Repository → New file. Host request-body limits apply.
-- **Content & SEO:** the Content tab edits the existing `src/data/*.json` files through a structured form; the SEO tab edits the actual build sources (`index.html`, `public/robots.txt`, `public/sitemap.xml`, `src/data/info.json → seo`, route metadata and discovery generators). No new CMS or database was introduced. The commit endpoint enforces `https://shahan.is-a.dev` as canonical/site origin and blocks `proboy.vercel.app` in SEO-critical files.
-- **Existing tools kept:** the server-backed **Site settings** (Control Center) and **Analytics** tabs still work under the same owner session, including draft → publish → restore and the analytics ON/OFF, export and delete controls. Scoped bot keys still only read `/api/analytics/summary`.
+### Retired server-side owner console (legacy modules)
 
-The old browser-vault tabs that accepted a GitHub PAT in the browser were removed because that design contradicts the no-client-credential requirement. Their functions are covered by Repository, Media, Content, SEO and Site settings. The historical `docs/` reports predate this change and may describe the previous auth design.
+The server-authenticated owner console that previously lived at `/admin` is no longer wired to any route. Its components remain in `src/components/admin/`, `src/pages/Admin.tsx` and `src/pages/Studio.tsx`; compatible `/api/*` handlers remain available for other API features. The environment variables listed above are optional for the public site and apply to those server modules, not to the active GitHub-direct owner console. Historical reports under `docs/` describe the earlier design and are kept for reference.
+
 
 ### Checks
 - `npm run test:server` — 23 API/auth/repository tests using an in-memory auth store and a mocked GitHub API. They do not call the real GitHub API.
