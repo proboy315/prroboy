@@ -1,6 +1,8 @@
 import { useState, type FormEvent } from "react";
 import {
   commitChanges,
+  loadSnapshot,
+  type GitHubSnapshot,
   type CommitOp,
   type StoredConnection,
 } from "../../lib/githubAdmin";
@@ -21,6 +23,9 @@ import {
   labelClass,
 } from "./ui";
 
+import RepositoryPicker, { useRepositories } from "./RepositoryPicker";
+import FileManager from "./FileManager";
+
 const eligible = (r: Row) => r.status === "New" || r.status === "Changed";
 const statuses = ["New", "Changed", "Same", "Excluded"];
 const colors = [
@@ -38,12 +43,15 @@ export default function PortfolioUpdate({
   connection: StoredConnection;
   refresh: () => Promise<unknown>;
 }) {
-  const [copy, setCopy] = useState(false);
+  const { repos, status } = useRepositories(token);
+  const [mode, setMode] = useState(0);
+  const copy = mode === 1;
+  const [workspace, setWorkspace] = useState<{dest: StoredConnection; snapshot: GitHubSnapshot}>();
   const [review, setReview] = useState<Review>();
   const [selected, setSelected] = useState(new Set<string>());
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("All");
-  const [message, setMessage] = useState("Update portfolio files");
+  const [message, setMessage] = useState("Sync repository files");
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
   const [result, setResult] = useState<{ url: string; text: string }>();
@@ -90,6 +98,10 @@ export default function PortfolioUpdate({
     setResult(undefined);
     void run("Reading files and comparing with GitHub…", async () => {
       const dest = target(connection, value("dest"), value("branch"));
+      if (mode === 2) {
+        setWorkspace({dest, snapshot: await loadSnapshot(token, dest)});
+        return;
+      }
       const source = copy
         ? target(connection, value("source"), value("from"))
         : undefined;
@@ -148,31 +160,29 @@ export default function PortfolioUpdate({
     }
     setSelected(next);
   }
-  function field(
-    label: string,
-    name: string,
-    defaultValue = "",
-    required = true,
-  ) {
-    return (
-      <label className="grid gap-2">
-        <span className={labelClass}>{label}</span>
-        <input
-          className={inputClass}
-          name={name}
-          defaultValue={defaultValue}
-          required={required}
-          autoComplete="off"
-        />
-      </label>
-    );
+  if (workspace) {
+    const { dest, snapshot } = workspace;
+    const reload = async () => {
+      const next = await loadSnapshot(token, dest);
+      setWorkspace(current => current?.dest === dest ? {dest, snapshot: next} : current);
+      return next;
+    };
+    return <section className="space-y-5">
+      <div className={`${cardClass} flex flex-wrap gap-4 items-center justify-between p-4`}>
+        <strong className="break-all">Editing {dest.owner}/{dest.repo} · {dest.branch}</strong>
+        <button className={btnGhost} onClick={() => {
+          if (window.confirm('Leave this repository? Unsaved edits will be lost.')) setWorkspace(undefined);
+        }}>Switch repository</button>
+      </div>
+      <FileManager token={token} connection={dest} snapshot={snapshot} refresh={reload}/>
+    </section>;
   }
   return (
     <section
       className={`${cardClass} p-4 md:p-7 text-sm text-white/75 space-y-5`}
     >
       <div>
-        <h2 className="text-xl font-bold text-white">Portfolio update</h2>
+        <h2 className="text-xl font-bold text-white">GitHub uploader</h2>
         <p className="mt-2">
           Compare first. Only selected files are pushed, in one commit.
           Destination-only files stay untouched.
@@ -192,14 +202,14 @@ export default function PortfolioUpdate({
         {!review ? (
           <form onSubmit={inspect} className="space-y-5">
             <div className="flex flex-wrap gap-2">
-              {["Upload ZIP", "Repository copy"].map((label, i) => (
+              {["Upload ZIP", "Repository copy", "Manage files"].map((label, i) => (
                 <button
                   key={label}
                   type="button"
-                  aria-pressed={copy === !!i}
-                  className={copy === !!i ? btnPrimary : btnGhost}
+                  aria-pressed={mode === i}
+                  className={mode === i ? btnPrimary : btnGhost}
                   onClick={() => {
-                    setCopy(!!i);
+                    setMode(i);
                     reset();
                   }}
                 >
@@ -207,12 +217,9 @@ export default function PortfolioUpdate({
                 </button>
               ))}
             </div>
-            {copy ? (
-              <div className="grid gap-4 sm:grid-cols-2">
-                {field("Source · owner/repository", "source")}
-                {field("Source branch", "from", "main")}
-              </div>
-            ) : (
+            <p role="status">{status}</p>
+            {copy && <RepositoryPicker token={token} repos={repos} initial={connection} source />}
+            {mode === 0 && (
               <div className="rounded-2xl border border-dashed border-white/25 p-5 space-y-4">
                 <label className="block">
                   Choose a ZIP · 64 MiB compressed, 100 MiB expanded
@@ -231,25 +238,24 @@ export default function PortfolioUpdate({
                 </label>
               </div>
             )}
-            <div className="grid gap-4 sm:grid-cols-2">
-              {field(
-                "Destination · owner/repository",
-                "dest",
-                `${connection.owner}/${connection.repo}`,
-              )}
-              {field("Destination branch", "branch", connection.branch)}
-            </div>
-            {field("Destination folder · blank for root", "prefix", "", false)}
+            <RepositoryPicker token={token} repos={repos} initial={connection} />
+            {mode !== 2 && <>
+            <label className="grid gap-2">
+              <span className={labelClass}>Destination folder · blank for root</span>
+              <input className={inputClass} name="prefix" autoComplete="off" />
+            </label>
             <p className="text-xs leading-5">
               Uses your unlocked GitHub access. Files over 25 MiB, common
               credentials and generated folders are excluded. Review for other
               secrets before pushing.
             </p>
-            <button className={btnPrimary}>Analyze files →</button>
+            </>}
+            <button className={btnPrimary}>{mode === 2 ? "Open repository →" : "Analyze files →"}</button>
           </form>
         ) : (
           <>
             <div className="break-all">
+              {review.source && <span>{review.source.owner}/{review.source.repo} · {review.source.branch} → </span>}
               <strong className="text-white">{destination}</strong> ·{" "}
               {review.snapshot.headSha.slice(0, 8)}
               {review.wrapper && <p>Removed wrapper: {review.wrapper}</p>}
