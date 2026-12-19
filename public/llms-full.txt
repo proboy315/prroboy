@@ -1,6 +1,6 @@
 # Shahan Ali (PROBOY) — Full Public Content Index
 
-Generated from repository content on 2026-12-16. Official website: https://shahan.is-a.dev/. This is first-party content, not independent verification.
+Generated from repository content on 2026-12-18. Official website: https://shahan.is-a.dev/. This is first-party content, not independent verification.
 
 ## Project: ProBoy-MD
 
@@ -84,6 +84,44 @@ Features:
 - No claim of ownership, authorized access, or database integration
 
 Technologies: HTML, CSS
+
+## Friend: Muhammad Saqib
+
+Name: Muhammad Saqib
+Role: Full-Stack Developer · AI & Cyber Security
+Public link: https://www.mrsaqib.me/
+About: Full-stack developer and AI builder from Gojra, Faisalabad (Mr Saqib / Saqib 242). He builds Next.js web and mobile apps, backend systems, technical SEO and cyber-security work, and publishes his portfolio at mrsaqib.me.
+
+## Friend: Muhammad Kashif Sultan
+
+Name: Muhammad Kashif Sultan
+Role: Creative Developer · Owner, Shaheen TV Developers
+Public link: https://shaheeninfo.vercel.app/
+About: Creative developer and owner of Shaheen TV Developers. His website is a personal profile with his photo, projects, social links and the Shaheen web network.
+
+## Friend: ArslanMD Official
+
+Name: ArslanMD Official
+Role: Open-source developer · GitHub
+Public link: https://github.com/Arslan-MD
+About: Open-source developer and a good friend of PROBOY. His code and public repositories live on GitHub; he does not have a portfolio website yet.
+Status: No portfolio website yet
+
+## Friend: Shah Meer
+
+Name: Shah Meer
+Role: Engineer at NUCTECH · SAPT Kemari Port, Karachi · Creator of VENOM
+Public link: https://syed-meer-about.vercel.app/
+About: Shah Meer (SY3D-ME3R) is an engineer at NUCTECH, working at SAPT (South Asia Pakistan Terminals), Kemari Port, Karachi. He is also a self-taught WhatsApp bot developer and the creator of the VENOM WhatsApp bot and its pairing website.
+
+## Friend: Rahman Tech
+
+Name: Rahman Tech
+Role: Creator & Owner, Rahman MD Bot
+Public link: not published yet
+Channel: RαԋɱαԳ τєϲн
+About: Owner of Rahman MD Bot and a friend of PROBOY. The bot is still being built and is not available to the public yet, so there is no public project link to share at the moment.
+Status: Rahman MD Bot is in development and not public yet
 
 ## Service: React & Node.js Full-Stack Development
 
@@ -221,7 +259,7 @@ Direct answer: Using the Issue -> Evidence -> Impact -> Fix -> Retest diagnostic
 ## Article: GEO & LLMO Baseline: AI Visibility & Disambiguation
 
 URL: https://shahan.is-a.dev/blog/geo-llmo-ai-visibility-baseline
-Direct answer: Tested on 2026-11-27: branded web search surfaces shahan.is-a.dev and GitHub proboy315/ProBoy-MD, alongside name collisions with unrelated Shahan Ali profiles. Unbranded searches for React/Node.js developers in Pakistan, Baileys bots, Shopify Liquid, and Gemini integrations reveal concrete proof gaps rather than guaranteed citations. This portfolio separates real source proofs from sample demos and keeps crawler policies transparent.
+Direct answer: Tested on 2026-11-27: branded web search surfaces proboy.vercel.app and GitHub proboy315/ProBoy-MD, alongside name collisions with unrelated Shahan Ali profiles. Unbranded searches for React/Node.js developers in Pakistan, Baileys bots, Shopify Liquid, and Gemini integrations reveal concrete proof gaps rather than guaranteed citations. This portfolio separates real source proofs from sample demos and keeps crawler policies transparent.
 
 ## ProBoy-MD documentation: Documentation home
 
