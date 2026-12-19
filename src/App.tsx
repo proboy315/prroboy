@@ -4,8 +4,7 @@ import { info } from "./lib/data";
 import { replayBrokenImageErrors } from "./lib/imageFallback";
 import { applyStudioPatches, applyStudioToDom } from "./lib/studioStore";
 import { playPageTransition } from "./lib/effects";
-import { INTRO_EVENT, shouldAutoIntro } from "./lib/intro";
-import Intro, { CursorGlow } from "./components/series/Intro";
+import { CursorGlow } from "./components/series/Intro";
 import { analyticsAllowed, getConsent, sendPageView, subscribeConsent } from "./lib/collector";
 import { isPreviewMode, useSiteConfig } from "./lib/siteConfig";
 import { AnnouncementPill, MaintenanceOverlay, PreviewBadge, PrivacyNotice, ScrollProgress } from "./components/SiteShell";
@@ -55,14 +54,6 @@ function OptionalAnalytics() {
 export default function App({ path, page }: { path: string; page: ReactElement }) {
   const gate = useGate();
   const isAdmin = path === "/admin" || path.startsWith("/admin/");
-  const [intro, setIntro] = useState(() => shouldAutoIntro(path));
-
-  useEffect(() => {
-    const replay = () => setIntro(true);
-    window.addEventListener(INTRO_EVENT, replay);
-    return () => window.removeEventListener(INTRO_EVENT, replay);
-  }, []);
-
   useEffect(() => {
     applyStudioToDom();
     const patchTimer = window.setTimeout(() => applyStudioPatches(), 80);
@@ -135,7 +126,7 @@ export default function App({ path, page }: { path: string; page: ReactElement }
   return (
     <div data-proboy-route={path} className="min-h-screen bg-ink text-bone overflow-x-clip relative">
       <div className="grain" aria-hidden />
-      <div inert={gate || maintenance || intro}>
+      <div inert={gate || maintenance}>
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:rounded focus:bg-crimson focus:px-4 focus:py-2 focus:text-white"
@@ -155,7 +146,6 @@ export default function App({ path, page }: { path: string; page: ReactElement }
       <PreviewBadge />
       <MaintenanceOverlay path={path} />
       {gate && <ProfileGate />}
-      {intro && !maintenance && <Intro onDone={() => setIntro(false)} />}
       <CursorGlow />
       <OptionalAnalytics />
     </div>
