@@ -1,0 +1,23 @@
+@font-face{font-family:Jakarta;src:url(/fonts/jakarta.woff2) format('woff2');font-weight:200 800;font-display:swap}
+html:root{--studio-paper:#faf9f6;--studio-orange:#ff591b;--studio-ink:#191919;accent-color:#c54008}
+html body{font-family:Jakarta,system-ui,sans-serif}
+html body :is(h1,h2){font-family:Jakarta,system-ui,sans-serif;letter-spacing:-.045em;line-height:1.12}
+::selection{color:white;background:#b73b06}
+:focus-visible{outline:2px solid var(--studio-orange);outline-offset:3px}
+/* Preserve the live palettes inside the themed component examples. */
+html[data-portfolio-shell="page"] body{background:var(--studio-paper);color:var(--studio-ink)}
+html[data-portfolio-shell="page"] body main{padding-block:clamp(40px,8vw,110px)}
+html[data-portfolio-shell="page"] body a{color:#ad3908}
+html[data-portfolio-shell="page"] body h1{font-size:clamp(36px,5vw,72px);font-weight:800}
+html[data-portfolio-shell="tool"] body{border-top:3px solid var(--studio-orange)}
+
+html[data-portfolio-shell="page"] body .muted{color:#565451}
+html[data-portfolio-shell="hub"] {
+  & body,& body>header{background:#faf9f6!important;color:#191919!important}
+  & body :is(.text-white,.text-slate-100,.text-slate-200,.text-slate-300){color:#191919!important}
+  & body :is(.text-slate-400,.text-slate-500){color:#545350!important}
+  & body :is(.glow-text,.text-cyan-300,.text-cyan-400,.text-emerald-400){color:#b13904!important;-webkit-text-fill-color:currentColor;background-image:none}
+  & body :is(.glass,.glass-card,.bg-slate-950,[class*="bg-slate-"],input,select){background:white!important;color:#191919!important;border-color:#19191920!important;box-shadow:none}
+  & body :is([class*="bg-cyan-"],[class*="bg-gradient-to-"]){background:#ffe0cd!important;color:#812a06!important}
+  & body :is(button,a):hover{text-decoration:underline;text-underline-offset:4px}
+}
