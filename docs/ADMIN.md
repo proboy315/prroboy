@@ -1,5 +1,7 @@
 # Owner Console — Security, Setup and Limits
 
+> **Status note:** this document describes the retired server-side owner console modules. The active `/admin` page is the GitHub-direct browser console documented in the README section "GitHub-direct owner console"; it requires no environment variables and does not call `/api/admin/*`. The legacy modules and API handlers are retained but are not loaded by the `/admin` route.
+
 The owner console is the private `/admin` interface of this repository. It is not a separate project, CMS or database. It is a server-authenticated control surface over the existing Vite/React build, the existing `src/data/*.json` content, the existing server-side site settings/analytics store, and the actual GitHub repository `proboy315/prroboy`.
 
 This document describes what was implemented, how to configure it, and what remains a real-world limitation. See `.env.example` for the copy-paste environment template.
