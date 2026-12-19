@@ -5,7 +5,7 @@ export const INTRO_EVENT = "pb:play-intro";
 
 export function shouldAutoIntro(path: string): boolean {
   if (typeof window === "undefined") return false;
-  if (path.startsWith("/admin")) return false;
+  if (path === "/" || path.startsWith("/admin")) return false;
   if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return false;
   if (document.body?.dataset.studioMotion === "off") return false;
   try {
