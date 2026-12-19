@@ -6,6 +6,8 @@ import { NotFound } from "./Detail";
 import "./demos.css";
 
 const COMMERCE_EXPORTS = [
+  "stride-lab",
+  "orbit-cinema",
   "luxecart-store",
   "ember-kitchen",
   "haven-properties",
@@ -21,6 +23,8 @@ const COMMERCE_EXPORTS = [
 type CommerceKey = (typeof COMMERCE_EXPORTS)[number];
 
 const COMMERCE_EXPORT_NAME: Record<CommerceKey, string> = {
+  "stride-lab": "StrideLab",
+  "orbit-cinema": "OrbitCinema",
   "luxecart-store": "LuxeCart",
   "ember-kitchen": "EmberKitchen",
   "haven-properties": "Haven",
